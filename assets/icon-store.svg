@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Chrome Web Store icon: 96x96 artwork + 16px transparent padding, subtle light glow for dark backgrounds -->
+  <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius=".6" result="a"/><feGaussianBlur in="a" stdDeviation="1.6" result="b"/><feFlood flood-color="#ffffff" flood-opacity=".35"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#glow)" transform="translate(64 64) scale(0.8) translate(-64 -64)">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#1b1d21"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="25.5" fill="none" stroke="#b5832a" stroke-opacity=".35" stroke-width="3"/>
+  <polygon points="64,14 30,66 64,96" fill="#e0ad4c"/>
+  <polygon points="64,14 98,66 64,96" fill="#b5832a"/>
+  <polygon points="64,14 46,42 64,52" fill="#f0c66e"/>
+  <polygon points="64,52 98,66 64,96" fill="#8f6420"/>
+  <polygon points="30,66 64,52 64,96" fill="#c9953a"/>
+  <rect x="57" y="94" width="14" height="22" rx="4" fill="#7a5532"/>
+  <rect x="53" y="98" width="22" height="5" rx="2.5" fill="#d8c3a0"/>
+</g>
+</svg>

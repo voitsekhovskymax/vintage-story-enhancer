@@ -43,5 +43,5 @@ Commands: `npm run dev` (Chrome + HMR), `npm run dev:firefox`, `npm run compile`
 ## Known gaps / guesses
 - Logged-in pages were checked live on 2026-12-10 (mods editing/settings, account, www settings/editor/messenger/profile). Never opened on purpose: www notifications (marks them read), account `/totpremove`, message conversations.
 - `.mw-translate-fuzzy` colours untested on a real page.
-- Firefox add-on ID is `vintage-story-enhancer@voitsekh.dev` (permanent once uploaded to AMO); icon = knapped flint arrowhead, source `assets/icon.svg` (export 16/32/48/96/128 PNGs into `public/icon/`).
+- Firefox add-on ID is `vintage-story-enhancer@voitsekh.dev` (permanent once uploaded to AMO); icon = knapped flint arrowhead: `assets/icon.svg` (full-bleed) -> 16/32/48/96 PNGs; `assets/icon-store.svg` (96px artwork + 16px transparent padding + light glow, Chrome Web Store rule) -> `public/icon/128.png` and `store/images/store-icon-128.png`.
 - Umami is self-hosted at https://umami.voitsekh.dev; `.env` (not committed) holds the website id. Server details are kept outside the repo.
