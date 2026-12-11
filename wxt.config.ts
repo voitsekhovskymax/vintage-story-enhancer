@@ -25,10 +25,13 @@ export default defineConfig({
             gecko: {
               // Permanent AMO add-on ID: never change it after the first upload.
               id: 'vintage-story-enhancer@voitsekh.dev',
-              strict_min_version: '115.0',
+              // 140 = first desktop release with data_collection_permissions (also the current ESR).
+              strict_min_version: '140.0',
               // Anonymous usage statistics are opt-in (privacy page / popup).
               data_collection_permissions: { required: ['none'], optional: ['technicalAndInteraction'] },
             },
+            // Firefox for Android got data_collection_permissions in 142.
+            gecko_android: { strict_min_version: '142.0' },
           },
         }
       : {}),

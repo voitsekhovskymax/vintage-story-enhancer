@@ -5,7 +5,7 @@ It gives them a consistent modern look with a dark mode, and adds tools for find
 
 > Not affiliated with or endorsed by Anego Studios. "Vintage Story" is a trademark of its owners.
 
-Chrome (Manifest V3) and Firefox (Manifest V2, 115+). The UI is in 25 languages.
+Chrome (Manifest V3) and Firefox (Manifest V2, 140+; Android 142+). The UI is in 25 languages.
 
 ![Mod database with Vintage Story Enhancer](store/images/1-mod-database.jpg)
 
