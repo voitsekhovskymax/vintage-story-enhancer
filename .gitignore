@@ -13,3 +13,4 @@ docs/superpowers/
 releases/
 __pycache__/
 *.pyc
+store/listing.md

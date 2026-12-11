@@ -1,5 +1,7 @@
 /** Public source repository, linked from the popup and privacy page footers. */
 export const REPO_URL = 'https://github.com/voitsekhovskymax/vintage-story-enhancer';
+/** Support channel: GitHub issues (also the store listings' support URL). */
+export const ISSUES_URL = `${REPO_URL}/issues`;
 
 /** GitHub mark (Primer Octicons "mark-github", MIT). lucide-react has no brand icons. */
 export function GithubMark({ size = 14 }: { size?: number }) {

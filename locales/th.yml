@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: ปรับปรุง UI/UX แบบไม่เป็นทางการสำหรับ vintagestory.at - ฐานข้อมูลม็อด วิกิ และหน้าบัญชี
+extDescription: ปรับปรุง UI/UX แบบไม่เป็นทางการสำหรับ vintagestory.at - ฟอรัม ฐานข้อมูลม็อด วิกิ และหน้าบัญชี
 
 theme:
   toggle: เปลี่ยนธีม
@@ -149,6 +149,7 @@ popup:
   reloadHint: การเปลี่ยนแปลงของเว็บไซต์จะมีผลหลังโหลดหน้าใหม่
   open: เปิด
   version: เวอร์ชัน $1
+  support: แจ้งปัญหา
 
 privacy:
   title: ความเป็นส่วนตัวและสถิติ

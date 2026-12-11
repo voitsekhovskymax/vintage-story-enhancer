@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: vintagestory.at の非公式 UI/UX 改善 - MOD データベース、Wiki、アカウントページ。
+extDescription: vintagestory.at の非公式 UI/UX 改善 - フォーラム、MOD データベース、Wiki、アカウントページ。
 
 theme:
   toggle: テーマを変更
@@ -149,6 +149,7 @@ popup:
   reloadHint: サイトへの変更はページを再読み込みすると反映されます。
   open: 開く
   version: バージョン $1
+  support: 問題を報告
 
 privacy:
   title: プライバシーと統計

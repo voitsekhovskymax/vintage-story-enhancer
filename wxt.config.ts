@@ -18,6 +18,7 @@ export default defineConfig({
       { resources: ['fonts/*.woff2'], matches: ['https://*.vintagestory.at/*', 'https://vintagestory.at/*'] },
     ],
     action: { default_title: '__MSG_extName__' },
+    homepage_url: 'https://github.com/voitsekhovskymax/vintage-story-enhancer',
     ...(browser === 'firefox'
       ? {
           browser_specific_settings: {
@@ -39,7 +40,9 @@ export default defineConfig({
   zip: {
     artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip',
     sourcesTemplate: '{{name}}-{{version}}-sources.zip',
+    // .env (Umami website id, not a secret) goes in so AMO reviewers rebuild identical files.
+    includeSources: ['**/*', '.env'],
     // Local-only files (gitignored) must not reach the AMO sources zip.
-    excludeSources: ['docs/superpowers/**', 'releases/**', '**/__pycache__/**'],
+    excludeSources: ['docs/superpowers/**', 'releases/**', 'store/**', '**/__pycache__/**'],
   },
 });

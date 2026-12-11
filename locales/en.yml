@@ -1,7 +1,7 @@
 # Default locale. To add a language, copy this file to e.g. `uk.yml` / `de.yml`
 # and translate the values. Keys must stay identical.
 extName: Vintage Story Enhancer
-extDescription: Unofficial UI/UX improvements for vintagestory.at - mod database, wiki and client area.
+extDescription: Unofficial UI/UX improvements for vintagestory.at - forum, mod database, wiki and client area.
 
 theme:
   toggle: Change theme
@@ -151,6 +151,7 @@ popup:
   reloadHint: Site changes apply after the page reloads.
   open: Open
   version: Version $1
+  support: Report a problem
 
 privacy:
   title: Privacy & statistics

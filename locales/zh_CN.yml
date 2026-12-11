@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: vintagestory.at 的非官方界面与体验改进——模组库、Wiki 和账户中心。
+extDescription: vintagestory.at 的非官方界面与体验改进——论坛、模组库、Wiki 和账户中心。
 
 theme:
   toggle: 切换主题
@@ -149,6 +149,7 @@ popup:
   reloadHint: 网站相关的更改在页面重新加载后生效。
   open: 打开
   version: 版本 $1
+  support: 报告问题
 
 privacy:
   title: 隐私与统计

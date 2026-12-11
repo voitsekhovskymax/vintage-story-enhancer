@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: Nieoficjalne ulepszenia UI/UX dla vintagestory.at - baza modów, wiki i strefa klienta.
+extDescription: Nieoficjalne ulepszenia UI/UX dla vintagestory.at - forum, baza modów, wiki i strefa klienta.
 
 theme:
   toggle: Zmień motyw
@@ -149,6 +149,7 @@ popup:
   reloadHint: Zmiany w serwisach działają po przeładowaniu strony.
   open: Otwórz
   version: Wersja $1
+  support: Zgłoś problem
 
 privacy:
   title: Prywatność i statystyki

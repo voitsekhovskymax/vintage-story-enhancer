@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import {
   ArrowUp, BarChart3, Bell, BookOpen, ExternalLink, Eye, EyeOff, Gamepad2, House, Keyboard, Languages, Link, ListChecks,
-  Mail, MessageSquare, Moon, Package, PanelTop, RefreshCw, Rows3, Search, ShieldCheck, Sparkles, Sun, SunMoon, UserRound, X,
+  LifeBuoy, Mail, MessageSquare, Moon, Package, PanelTop, RefreshCw, Rows3, Search, ShieldCheck, Sparkles, Sun, SunMoon, UserRound, X,
   type LucideIcon,
 } from 'lucide-react';
 import { i18n } from '#i18n';
@@ -14,7 +14,7 @@ import {
   type Features, type Settings, type Site, type ThemeMode,
 } from '../../shared/settings';
 import { useItem, useSettings } from './hooks';
-import { GithubMark, REPO_URL } from '../../shared/repo';
+import { GithubMark, ISSUES_URL, REPO_URL } from '../../shared/repo';
 
 const THEMES: { value: ThemeMode; icon: LucideIcon; label: string }[] = [
   { value: 'auto', icon: SunMoon, label: i18n.t('theme.autoShort') },
@@ -266,6 +266,10 @@ export default function App() {
         <span aria-hidden="true">·</span>
         <a className="foot-link" href={REPO_URL} onClick={(e) => { e.preventDefault(); openTab(REPO_URL); }}>
           <GithubMark size={13} /> GitHub
+        </a>
+        <span aria-hidden="true">·</span>
+        <a className="foot-link" href={ISSUES_URL} onClick={(e) => { e.preventDefault(); openTab(ISSUES_URL); }}>
+          <LifeBuoy size={13} /> {i18n.t('popup.support')}
         </a>
       </div>
     </main>

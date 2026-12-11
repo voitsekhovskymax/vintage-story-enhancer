@@ -25,6 +25,12 @@ Commands: `npm run dev` (Chrome + HMR), `npm run dev:firefox`, `npm run compile`
 - statistics (opt-in, off by default): `@wxt-dev/analytics` + Umami, configured by `.env` (`WXT_UMAMI_WEBSITE_ID`, see `.env.example`; without it nothing is sent). Content scripts call `track()` from `shared/analytics.ts`, which messages the background; the background sends with its own metadata (url = `/<site>`, no title/referrer). Every event must be in `shared/analytics-events.ts` (+ `ev.<name>` locale key): the privacy page (`entrypoints/privacy/`, opened on install with `?welcome=1`, linked from the popup) renders that list. Never put URLs, titles, search text, names or ids in event props. Consent: `shared/consent.ts` (Firefox: optional `technicalAndInteraction` data collection permission).
 - mods scrolls `<body>`, not the window (`html{overflow:hidden}`), so `window.scrollY` stays 0: scroll listeners there must listen on `body`.
 
+## Publishing
+- Version lives in `package.json`. `npm run zip:all` makes the store zips and the AMO sources zip (includes `.env`, excludes `store/`, `docs/superpowers/`, `releases/`).
+- `PRIVACY.md` is the public privacy policy (store link); regenerate its event table with `python3 tools/privacy_md.py` after changing `shared/analytics-events.ts`.
+- `store/listing.md` (local only, gitignored): store texts (en, uk), permission justifications, data-usage answers, AMO reviewer notes. `store/images/`: 1280x800 screenshots + 440x280 promo tile (JPEG, guest pages only), also shown in README.
+- Support = GitHub issues (`ISSUES_URL` in `shared/repo.tsx`, popup footer); the Umami vhost on the server has `access_log off` (PRIVACY.md promises no IP logs).
+
 ## Style guide
 `docs/styleguide/`: cross-site component spec (`spec.py`), guest-crawl inventory of all four sites (`inventory/*.json`), `build.py` -> `site/` (published as a review artifact). Restyle work follows approved components there.
 

@@ -2,7 +2,7 @@
   "name": "vintage-story-enhancer",
   "description": "UI/UX improvements for vintagestory.at (mods, wiki, account)",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "type": "module",
   "scripts": {

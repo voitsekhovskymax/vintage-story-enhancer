@@ -7,6 +7,13 @@ It gives them a consistent modern look with a dark mode, and adds tools for find
 
 Chrome (Manifest V3) and Firefox (Manifest V2, 115+). The UI is in 25 languages.
 
+![Mod database with Vintage Story Enhancer](store/images/1-mod-database.jpg)
+
+| | |
+|---|---|
+| ![Mod page in dark mode](store/images/2-mod-page-dark.jpg) | ![Quick search (Ctrl/Cmd+K) on the wiki](store/images/3-quick-search.jpg) |
+| ![Wiki page](store/images/4-wiki.jpg) | ![Extension settings](store/images/5-settings.jpg) |
+
 ## Features
 
 Every site and every feature can be switched off in the popup.
@@ -34,6 +41,12 @@ Every site and every feature can be switched off in the popup.
 - **Opt-in statistics:** anonymous usage statistics are off by default. They are sent to a self-hosted [Umami](https://umami.is) instance only if you allow them.
 - **Event list:** the extension's privacy page lists every event and what it carries. The source is [`shared/analytics-events.ts`](shared/analytics-events.ts). No URLs, page titles, search text, names or ids are ever sent.
 - **Builds from source:** a build without a `.env` file sends nothing at all.
+
+Full details: [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Found a bug or have an idea? [Open an issue](https://github.com/voitsekhovskymax/vintage-story-enhancer/issues). The popup links there too ("Report a problem").
 
 ## Build from source
 

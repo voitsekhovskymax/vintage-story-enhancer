@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: Nem hivatalos UI/UX-fejlesztések a vintagestory.at oldalhoz – moddatabázis, wiki és ügyfélterület.
+extDescription: Nem hivatalos UI/UX-fejlesztések a vintagestory.at oldalhoz – fórum, moddatabázis, wiki és ügyfélterület.
 
 theme:
   toggle: Téma váltása
@@ -149,6 +149,7 @@ popup:
   reloadHint: A változtatások az oldal újratöltése után lépnek életbe.
   open: Megnyitás
   version: Verzió $1
+  support: Hiba bejelentése
 
 privacy:
   title: Adatvédelem és statisztika

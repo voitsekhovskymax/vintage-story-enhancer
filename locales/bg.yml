@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: Неофициални подобрения в интерфейса на vintagestory.at – база с модове, уики и клиентска зона.
+extDescription: Неофициални подобрения в интерфейса на vintagestory.at – форум, база с модове, уики и клиентска зона.
 
 theme:
   toggle: Смяна на темата
@@ -149,6 +149,7 @@ popup:
   reloadHint: Промените по сайтовете влизат в сила след презареждане на страницата.
   open: Отваряне
   version: Версия $1
+  support: Съобщи за проблем
 
 privacy:
   title: Поверителност и статистика

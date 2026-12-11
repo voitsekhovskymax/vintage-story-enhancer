@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: Melhorias não oficiais de UI/UX para vintagestory.at - base de mods, wiki e área do cliente.
+extDescription: Melhorias não oficiais de UI/UX para vintagestory.at - fórum, base de mods, wiki e área do cliente.
 
 theme:
   toggle: Mudar tema
@@ -149,6 +149,7 @@ popup:
   reloadHint: As mudanças nos sites valem depois que a página for recarregada.
   open: Abrir
   version: Versão $1
+  support: Relatar um problema
 
 privacy:
   title: Privacidade e estatísticas

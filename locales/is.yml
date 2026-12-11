@@ -1,5 +1,5 @@
 extName: Vintage Story Enhancer
-extDescription: Óopinberar UI/UX-endurbætur fyrir vintagestory.at – mod-gagnagrunnur, wiki og notendasvæði.
+extDescription: Óopinberar UI/UX-endurbætur fyrir vintagestory.at – spjallborð, mod-gagnagrunnur, wiki og notendasvæði.
 
 theme:
   toggle: Skipta um þema
@@ -149,6 +149,7 @@ popup:
   reloadHint: Breytingar á vefsvæðum taka gildi þegar síðan er endurhlaðin.
   open: Opna
   version: Útgáfa $1
+  support: Tilkynna vandamál
 
 privacy:
   title: Persónuvernd og tölfræði
