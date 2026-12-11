@@ -39,5 +39,7 @@ export default defineConfig({
   zip: {
     artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip',
     sourcesTemplate: '{{name}}-{{version}}-sources.zip',
+    // Local-only files (gitignored) must not reach the AMO sources zip.
+    excludeSources: ['docs/superpowers/**', 'releases/**', '**/__pycache__/**'],
   },
 });
