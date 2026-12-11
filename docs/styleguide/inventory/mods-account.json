@@ -1,0 +1,1740 @@
+[
+ {
+  "id": "mods-page-shell",
+  "site": "mods",
+  "name": "Page shell / background",
+  "category": "Shell",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/<slug>",
+   "/show/mod/<id>",
+   "/show/user/<hash>",
+   "/terms",
+   "404/401 pages"
+  ],
+  "selectors": [
+   "body",
+   "body.opaque-desc",
+   "div.content",
+   "a[name=top]"
+  ],
+  "variants": [
+   "default",
+   "body.opaque-desc (localStorage 'opaque-desc' makes card descriptions opaque)"
+  ],
+  "markup": "<body class=\"\"><a name=\"top\"></a><div class=\"content\"><a href=\"/\" class=\"logo\">…</a><nav id=\"main-nav\">…</nav><div id=\"message-container\"></div><main class=\"innercontent padded\">…</main></div><footer>…</footer></body>",
+  "original": "Fixed full-bleed game screenshot background (account.vintagestory.at/public/images/background.jpg) over #80786e; Roboto 16px/1.2, text #333. html{overflow:hidden} and body is the scroll container (max-height:100vh; overflow:auto).",
+  "coverage": "full",
+  "notes": "Mods does NOT use .top/.menuBar: skeleton is .content > a.logo + nav#main-nav + #message-container + main.innercontent, footer outside .content. CLAUDE.md claim that mods shares account's .top/.menuBar skeleton is wrong. Because body (not window) scrolls, window.scrollY stays 0 - affects back-to-top and any scroll listeners on window."
+ },
+ {
+  "id": "mods-logo",
+  "site": "mods",
+  "name": "Logo",
+  "category": "Shell",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/<slug>",
+   "/show/mod/<id>",
+   "/show/user/<hash>",
+   "/terms",
+   "404/401 pages"
+  ],
+  "selectors": [
+   "a.logo",
+   "a.logo img"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<a href=\"/\" class=\"logo\"><img src=\"/web/img/vsmoddb-logo-s.png\" align=\"left\"></a>",
+  "original": "PNG wordmark 280px wide in a 60px-high block, floated left via align attribute.",
+  "coverage": "full",
+  "notes": "Uses deprecated align=\"left\" attribute; extension caps height at 48px."
+ },
+ {
+  "id": "mods-main-nav",
+  "site": "mods",
+  "name": "Main navigation bar",
+  "category": "Navigation",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/<slug>",
+   "/show/mod/<id>",
+   "/show/user/<hash>",
+   "/terms",
+   "404/401 pages"
+  ],
+  "selectors": [
+   "nav#main-nav",
+   "#main-nav > a",
+   "#main-nav > a.active",
+   "#main-nav > a.external",
+   "#main-nav > span.flex-spacer"
+  ],
+  "variants": [
+   "link",
+   "active (current section)",
+   "external (wiki, opens new tab, icon via ::before)",
+   "flex-spacer (inline style max-width:6em; flex-grow:.5)"
+  ],
+  "markup": "<nav id=\"main-nav\"><a href=\"/home\" class=\"active\">Home</a><a href=\"/list/mod\">All Mods</a><a href=\"/list/mod?c=s\">Server Tweaks</a><span class=\"flex-spacer\" style=\"max-width: 6em; flex-grow: .5\"></span><a class=\"external\" href=\"https://wiki.vintagestory.at/Troubleshooting_Mods\" target=\"_blank\">Mod Troubleshooting</a><span class=\"flex-spacer\"></span><a href=\"/login\" class=\"strikethrough-when-readonly\"><img src=\"/web/img/login.png\"><span>Log in</span></a></nav>",
+  "original": "Flex bar, 125% font, brown translucent gradient (rgba(104,80,55,.65)->rgba(179,154,121,.65)), white text, rounded top corners; each item has white 20% overlay, active item uses cream content bg with dark text so it merges with the panel below.",
+  "coverage": "full",
+  "notes": "Logged-in markup (span.submenu.notifications, #account-menu, .notificationcount, .icon-only) exists only in site CSS - not seen; extension rules for it are guesses. Active class is only set on Home/All Mods, not on mod pages."
+ },
+ {
+  "id": "mods-nav-login",
+  "site": "mods",
+  "name": "Log in link (guest user area)",
+  "category": "Navigation",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/<slug>",
+   "/show/mod/<id>",
+   "/show/user/<hash>",
+   "/terms",
+   "404/401 pages"
+  ],
+  "selectors": [
+   "#main-nav > a[href=\"/login\"]",
+   ".strikethrough-when-readonly",
+   "#main-nav img"
+  ],
+  "variants": [
+   "guest 'Log in'",
+   "body.readonly -> red strikethrough (CSS only)"
+  ],
+  "markup": "<a href=\"/login\" class=\"strikethrough-when-readonly\"><img src=\"/web/img/login.png\"><span>Log in</span></a>",
+  "original": "Right-most nav item with a small white PNG icon (0.8em) before text.",
+  "coverage": "full",
+  "notes": "/login redirects to account.vintagestory.at/?loginredir=mods (account login page). Extension swaps the PNG for a Lucide LogIn icon when navIcons is on."
+ },
+ {
+  "id": "mods-content-panel",
+  "site": "mods",
+  "name": "Main content panel",
+  "category": "Containers",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/<slug>",
+   "/show/mod/<id>",
+   "/show/user/<hash>",
+   "/terms",
+   "404/401 pages"
+  ],
+  "selectors": [
+   "main.innercontent.padded"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<main class=\"innercontent padded\"><h2>…</h2>…</main>",
+  "original": "Cream panel (hsl(42 100% 98%)), 1em padding, min-height calc(100vh - 80px - 6em), square corners, flush under the nav.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "mods-footer",
+  "site": "mods",
+  "name": "Footer",
+  "category": "Shell",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/<slug>",
+   "/show/mod/<id>",
+   "/show/user/<hash>",
+   "/terms",
+   "404/401 pages"
+  ],
+  "selectors": [
+   "footer",
+   "footer > ul.no-mark",
+   "footer li"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<footer><ul class=\"no-mark\"><li style=\"text-align: center;\">Copyright © 2021-2026 Anego Studios | <span style=\"white-space: nowrap;\">Currently hosting <b>11996 Mods</b></span></li><li><a href=\"https://www.vintagestory.at/impressum.html/\">Impressum</a></li><li><a href=\"/terms\">Terms of use</a></li>…</ul></footer>",
+  "original": "Flex row of links spaced between, on a 60% white strip (footer>ul background hsl(0 0% 100%/.6)).",
+  "coverage": "partial",
+  "notes": "Extension makes <footer> transparent but the white strip is on footer > ul, so it stays light in dark mode."
+ },
+ {
+  "id": "mods-flash-messages",
+  "site": "mods",
+  "name": "Flash / alert messages",
+  "category": "Feedback",
+  "pages": [
+   "all mods pages (JS)"
+  ],
+  "selectors": [
+   "#message-container",
+   "#message-container > .bg-success.text-success",
+   "#message-container > .bg-warning",
+   "#message-container > .bg-error.text-error",
+   "#message-container .dismiss",
+   ".permanent"
+  ],
+  "variants": [
+   "success (check mark)",
+   "warning",
+   "error (cross)",
+   "permanent (no icon)",
+   "dismissible"
+  ],
+  "markup": "<div id=\"message-container\"><div class=\"bg-error text-error\">Request failed<span class=\"dismiss\"></span></div></div>",
+  "original": "Sticky top stack on cream bg; each message bordered #aaa, radius .25em, pastel bg (#e1f6ca / #f6f1ca / #f6d2ca), coloured text, big ✓/✖ glyph on the left via ::before, ✖ dismiss top-right, bounce-in animation.",
+  "coverage": "none",
+  "notes": "Empty for guests; created by script.js R.addMessage() after AJAX failures etc. Class names come from MSG_CLASS_OK/WARN/ERROR constants."
+ },
+ {
+  "id": "mods-filter-panel",
+  "site": "mods",
+  "name": "Filter panel (mod search form)",
+  "category": "Forms",
+  "pages": [
+   "/list/mod",
+   "/list/mod?…"
+  ],
+  "selectors": [
+   "main form.flex-list",
+   "form.flex-list > span[data-label]",
+   "[data-label]::before",
+   "#tags-box",
+   "#contributor-box"
+  ],
+  "variants": [
+   "expanded",
+   "collapsed (.vse-collapsed, extension)"
+  ],
+  "markup": "<form method=\"get\" class=\"flex-list\" style=\"margin-bottom: 1em;\"><input type=\"hidden\" name=\"sortby\" value=\"lastReleased\">…<span data-label=\"Text\" title=\"Searches mod names, summaries and descriptions.\"><input type=\"text\" name=\"text\" value=\"\" style=\"width:12em;\"></span><span data-label=\"Side\"><select name=\"side\" style=\"width:10em;\">…</select></span><span id=\"tags-box\" data-label=\"Tags\"><select name=\"tagids[]\" multiple data-placeholder=\"Search Tags\" data-url=\"/api/v2/tags/by-name/{name}\">…</select></span><span data-label=\"\"><button type=\"submit\" class=\"button shine\">Search</button></span></form>",
+  "original": "Wrapping flex row (gap .5em) of fields; each label is rendered from data-label via absolutely positioned ::before 1.25rem above the control. Fields: Text, Side, Tags, Contributor, Game Version, Game Version Exact, Category, Mod Type, Search button.",
+  "coverage": "full",
+  "notes": "Fixed widths are inline styles (width:10em/12em/14em/20em) on inputs/selects - need !important to override. No separate 'active filters' or reset UI on the site; selected values are only visible inside the controls."
+ },
+ {
+  "id": "mods-text-input",
+  "site": "mods",
+  "name": "Text input",
+  "category": "Forms",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "input[type=text]",
+   "input[name=text]"
+  ],
+  "variants": [
+   "empty",
+   "filled",
+   "focus"
+  ],
+  "markup": "<span data-label=\"Text\" title=\"Searches mod names, summaries and descriptions.\"><input type=\"text\" name=\"text\" value=\"\" style=\"width:12em;\"></span>",
+  "original": "1.75rem high, square corners, cream input bg (hsl(40 67.7% 95%)), 1px #aaa border, border #333 on focus, no outline.",
+  "coverage": "full",
+  "notes": "Site has no placeholder; extension adds 'Search mods... (press /)'."
+ },
+ {
+  "id": "mods-chosen-single",
+  "site": "mods",
+  "name": "Single select (Chosen)",
+  "category": "Forms",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "select[name=side]",
+   "select[name=mv][noSearch]",
+   "select[name=a]",
+   "select[name=c]",
+   "select[name=t]",
+   ".chosen-container-single",
+   ".chosen-single",
+   ".chosen-drop",
+   ".chosen-search-input",
+   ".chosen-results li.highlighted",
+   ".chosen-container-single-nosearch"
+  ],
+  "variants": [
+   "default",
+   "open (.chosen-with-drop)",
+   "active",
+   "no-search (mv)",
+   "remote search (Contributor)",
+   "has value"
+  ],
+  "markup": "<span data-label=\"Side\"><select name=\"side\" style=\"width:10em;\"><option value=\"\">Any</option><option value=\"both\">Both</option><option value=\"client\">Client side mod</option><option value=\"server\">Server side mod</option></select></span>",
+  "original": "Chosen jQuery plugin replaces each <select>; site gives .chosen-single a cream striped gradient, square border, 1.75rem height; dropdown is Chosen's default white list with blue highlight.",
+  "coverage": "full",
+  "notes": "Third-party: chosen.jquery.min.js v1.x + /web/css/chosen.min.css (sprite arrows). Chosen markup is generated at runtime (not in HTML). Contributor box hits /api/v2/users/by-name via attachRemoteSearchHandler. Original <select> keeps inline width."
+ },
+ {
+  "id": "mods-chosen-multi",
+  "site": "mods",
+  "name": "Multi-select with chips (Chosen)",
+  "category": "Forms",
+  "pages": [
+   "/list/mod",
+   "/list/mod?tagids[]=3"
+  ],
+  "selectors": [
+   "select[name='tagids[]'][multiple]",
+   "select[name='gv[]'][multiple]",
+   ".chosen-container-multi",
+   ".chosen-choices",
+   "li.search-choice",
+   ".search-choice-close",
+   "li.search-field"
+  ],
+  "variants": [
+   "empty",
+   "with chips",
+   "remote tag search",
+   "active"
+  ],
+  "markup": "<span id=\"tags-box\" data-label=\"Tags\"><select style=\"width:20em;\" name=\"tagids[]\" multiple data-placeholder=\"Search Tags\" data-url=\"/api/v2/tags/by-name/{name}\"><option value=\"3\" title=\"Mods that affect or add new world generation mechanics\" selected=\"selected\">Worldgen</option></select></span>",
+  "original": "Chosen multi box with cream background; selected values become Chosen's default grey gradient chips with sprite close icon.",
+  "coverage": "full",
+  "notes": "Tags options are loaded by remote search; placeholder_text_multiple is ' '. Game Version Exact (gv[]) has ~150 options."
+ },
+ {
+  "id": "mods-filter-search-button",
+  "site": "mods",
+  "name": "Search (submit) button",
+  "category": "Buttons",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "button.button.shine[type=submit]",
+   ".shine::after"
+  ],
+  "variants": [
+   "default",
+   "hover",
+   "active"
+  ],
+  "markup": "<span data-label=\"\"><button type=\"submit\" class=\"button shine\" name=\"\">Search</button></span>",
+  "original": "Light grey (hsl(0 0% 80%)) flat button, dark text, with a glossy white gradient overlay (.shine::after, 17px).",
+  "coverage": "full",
+  "notes": "Extension adds Search icon and turns it into primary accent button; .shine pseudo hidden."
+ },
+ {
+  "id": "mods-filter-note",
+  "site": "mods",
+  "name": "Filter footnote",
+  "category": "Feedback",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "p#warn-missing-data",
+   "sup"
+  ],
+  "variants": [
+   "hidden (display:none inline)",
+   "shown when Mod Type selected"
+  ],
+  "markup": "<p id=\"warn-missing-data\" style=\"display: none;\"><small><sup>*</sup> Mod releases from before July 1st 2025 do not have this information available…</small></p>",
+  "original": "Small 0.8em plain text, shown/hidden by inline script.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "mods-sort-bar",
+  "site": "mods",
+  "name": "Sort options",
+  "category": "Navigation",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "div.sort",
+   "div.sort small > span > a",
+   "a.vse-active (extension)"
+  ],
+  "variants": [
+   "option link",
+   "current sort shows the reversed-direction label (e.g. 'Name descending' while sorted asc)",
+   "active (extension: .vse-active + arrow icon)"
+  ],
+  "markup": "<div class=\"sort\" style=\"margin-bottom: 1em;\"><small>Sort by: <span style=\"margin-right: 5px;\"><a href=\"?&sortby=trendingPoints&sortdir=d\">Most trending</a></span><span style=\"margin-right: 5px;\"><a href=\"?&sortby=downloads&sortdir=d\">Most downloaded</a></span>…<span style=\"margin-right: 5px;\"><a href=\"?&sortby=lastReleased&sortdir=a\">Least updated</a></span></small></div>",
+  "original": "Plain small (0.8em) inline text links separated by inline margin-right:5px; no visible active state.",
+  "coverage": "full",
+  "notes": "Six options: trendingPoints, downloads, comments, name, lastReleased, created. Site has no pagination - infinite scroll instead."
+ },
+ {
+  "id": "mods-list-summary",
+  "site": "mods",
+  "name": "Result summary line",
+  "category": "Content",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "main > p"
+  ],
+  "variants": [
+   "'List of mods, ordered by Recently updated'"
+  ],
+  "markup": "<p>List of mods, ordered by Name ascending</p>",
+  "original": "Plain paragraph text.",
+  "coverage": "full",
+  "notes": "Extension mutes all main > p."
+ },
+ {
+  "id": "mods-mod-grid",
+  "site": "mods",
+  "name": "Mod card grid",
+  "category": "Lists",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/show/user/<hash>"
+  ],
+  "selectors": [
+   "div.mods",
+   "div.mods > h3"
+  ],
+  "variants": [
+   "with section heading (home: 'Latest 10 Mods')",
+   "list",
+   "profile"
+  ],
+  "markup": "<div class=\"mods\"><h3>Latest 10 Mods</h3><div class=\"mod published\">…</div><div class=\"mod published\">…</div></div>",
+  "original": "CSS grid repeat(auto-fill, minmax(300px,1fr)), gap 1em; h3 spans full row; 1 column under 450px.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "mods-mod-card",
+  "site": "mods",
+  "name": "Mod card",
+  "category": "Containers",
+  "pages": [
+   "/",
+   "/home",
+   "/list/mod",
+   "/show/user/<hash>"
+  ],
+  "selectors": [
+   "div.mod.published",
+   "div.mod.legacy",
+   "div.mod.draft (CSS only)",
+   ".mod > a > img",
+   ".moddesc",
+   ".moddesc h4",
+   ".moddesc p",
+   ".mod .stats",
+   ".stats img"
+  ],
+  "variants": [
+   "published",
+   "legacy (old 'contain' thumbnail)",
+   "default thumbnail /web/img/mod-default.png",
+   "with 'New!' ribbon",
+   "hover"
+  ],
+  "markup": "<div class=\"mod published\"><a href=\"/cassettlements\"><img src=\"https://moddbcdn.vintagestory.at/…png\" alt=\"Mod Thumbnail\" loading=\"lazy\"></a><div class=\"moddesc\"><p class=\"stats\"><a href=\"/cassettlements#tab-files\"><img src=\"/web/img/download.png\"> 3</a><br><a href=\"/cassettlements#comments\"><img src=\"/web/img/comments.png\"> 0</a></p><a href=\"/cassettlements\"><h4>Cascadian&#039;s Settlements</h4><p>Villages to populate the world…</p></a></div><span class=\"ribbon-tr\" style=\"background: #ffe300\">New!</span></div>",
+  "original": "Square (aspect-ratio 1) white card, 1px white border, radius .25rem, shadow 1px 1px 4px #aaa; image fills top, .moddesc absolutely overlays bottom third with 80% white; stats floated right with 16px PNG icons.",
+  "coverage": "full",
+  "notes": "Stats icons are dark PNGs (need filter in dark mode - extension does). No author, tags, side or version on cards. No grid/list view toggle exists on the site."
+ },
+ {
+  "id": "mods-new-ribbon",
+  "site": "mods",
+  "name": "'New!' corner ribbon",
+  "category": "Feedback",
+  "pages": [
+   "/",
+   "/list/mod"
+  ],
+  "selectors": [
+   ".ribbon-tr",
+   ".ribbon-tr.d2 (CSS only)"
+  ],
+  "variants": [
+   "New! (yellow)"
+  ],
+  "markup": "<span class=\"ribbon-tr\" style=\"background: #ffe300\">New!</span>",
+  "original": "Diagonal 45deg ribbon across the top-right corner of the card; background colour is an inline style (#ffe300), dark text.",
+  "coverage": "partial",
+  "notes": "Extension only raises z-index; yellow inline bg is kept in both themes (needs !important to retheme). Also used in comment.deleted (CSS)."
+ },
+ {
+  "id": "mods-infinite-scroll",
+  "site": "mods",
+  "name": "Infinite-scroll loader",
+  "category": "Feedback",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "div#scroll-trigger"
+  ],
+  "variants": [
+   "'Loading More...' text",
+   "fallback 'Load More' <button> when no IntersectionObserver"
+  ],
+  "markup": "<div id=\"scroll-trigger\" style=\"text-align: center; margin-top: 1em;\">Loading More...</div>",
+  "original": "Centered plain text under the grid; IntersectionObserver (root: document.body) fetches more cards via cursor.",
+  "coverage": "none",
+  "notes": "Replaces pagination entirely; there is no pagination component on mods. New .mod cards are appended by inline script."
+ },
+ {
+  "id": "mods-empty-state",
+  "site": "mods",
+  "name": "Empty search result",
+  "category": "Feedback",
+  "pages": [
+   "/list/mod?text=<no match>"
+  ],
+  "selectors": [
+   "main (bare text node after div.sort)"
+  ],
+  "variants": [
+   "'No mods found :('"
+  ],
+  "markup": "<div class=\"sort\">…</div><p>&nbsp;</p>No mods found :(",
+  "original": "Unstyled bare text node directly in <main>, preceded by an empty paragraph.",
+  "coverage": "none",
+  "notes": "No wrapping element - can only be styled via main or by JS wrapping."
+ },
+ {
+  "id": "mods-latest-comments-table",
+  "site": "mods",
+  "name": "Latest comments table (home)",
+  "category": "Lists",
+  "pages": [
+   "/",
+   "/home"
+  ],
+  "selectors": [
+   "table.stdtable.latestcomments",
+   "th.textCol",
+   "td.textCol > div[onclick]"
+  ],
+  "variants": [
+   "zebra rows",
+   "hover",
+   "comment excerpt with spoiler"
+  ],
+  "markup": "<table class=\"stdtable latestcomments\" style=\"width:100%;\"><thead><tr><th style=\"width:200px;\">On</th><th class=\"textCol\">Text</th><th style=\"width:140px;\">By</th><th style=\"width:120px;\">Date</th></tr></thead><tbody><tr><td><a href=\"/show/mod/73863\">Dragonology</a></td><td class=\"textCol\"><div onclick=\"location.href='/show/mod/73863#cmt-273323'\"><p>Heya…</p></div></td><td><a href=\"/show/mod/73863#comments\">KittyBee</a></td><td><a href=\"/show/mod/73863#comments\"><span title=\"Dec 9th 2026, 14:58:05\">4 minutes ago</span></a></td></tr></tbody></table>",
+  "original": "Bordered gray table, header 50% white, zebra rows in beige rgba(230,223,208,.9)/rgba(255,248,234,.9), #ddd hover; text cell max-height 100px scroll.",
+  "coverage": "partial",
+  "notes": "Site paints stripes on <tr>; extension makes <td> transparent and only sets even td bg, so beige tr stripes remain visible in dark mode. Cells can contain full rich text (spoilers, pre)."
+ },
+ {
+  "id": "mods-status-page",
+  "site": "mods",
+  "name": "Error / status page (404, 401)",
+  "category": "Feedback",
+  "pages": [
+   "/this-does-not-exist",
+   "/notifications (401)",
+   "/list/user (401)",
+   "/edit/mod (401)"
+  ],
+  "selectors": [
+   "main.innercontent h2",
+   "a[href='javascript:window.history.back();']"
+  ],
+  "variants": [
+   "404 - Requested page was not found.",
+   "401 - You need to log in."
+  ],
+  "markup": "<main class=\"innercontent padded\"><h2>404 - Requested page was not found.</h2><p></p><p><a href=\"javascript:window.history.back();\">Go back</a></p></main>",
+  "original": "Plain h2 and a 'Go back' link inside the content panel.",
+  "coverage": "full",
+  "notes": "Covered by generic main/h2 styles; no dedicated empty-state visual."
+ },
+ {
+  "id": "mods-mod-title",
+  "site": "mods",
+  "name": "Mod page title / breadcrumb",
+  "category": "Content",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   ".edit-asset.mod-published",
+   ".edit-asset.mod-draft",
+   ".edit-asset > h2"
+  ],
+  "variants": [
+   "published",
+   "draft (.mod-draft: dashed tab underline)"
+  ],
+  "markup": "<div class=\"edit-asset mod-published\"><h2><span><a href=\"/list/mod\">Mods</a></span> / <span>BetterRuins</span></h2>…</div>",
+  "original": "Large default h2 'Mods / Name' with link; no author or stats in header (they live in the infobox).",
+  "coverage": "full",
+  "notes": "No dedicated header with follow/download buttons for guests."
+ },
+ {
+  "id": "mods-draft-notice",
+  "site": "mods",
+  "name": "Draft notice",
+  "category": "Feedback",
+  "pages": [
+   "/combatoverhaul (draft)"
+  ],
+  "selectors": [
+   ".showmod-draftnotice"
+  ],
+  "variants": [
+   "draft"
+  ],
+  "markup": "<div class=\"showmod-draftnotice\"><h2 style=\"margin-bottom: 0;\">Draft</h2><small>Set to published to be listed. A draft mod is still visible …</small></div>",
+  "original": "Absolutely positioned top-right, right-aligned text, no background.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "mods-tabs",
+  "site": "mods",
+  "name": "Mod page tabs",
+  "category": "Navigation",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   "input.tab-trigger#tab-description",
+   "input.tab-trigger#tab-files",
+   "ul.tabs.no-mark",
+   "ul.tabs > li > label[for]",
+   "ul.tabs > li > a.external",
+   ".tab-container",
+   ".tab-content.description",
+   ".tab-content.files"
+  ],
+  "variants": [
+   "Description (active by default)",
+   "Files (#tab-files hash)",
+   "external link tabs: Homepage / Wiki / Issue tracker / Source (brand icon per domain)",
+   "draft: dashed underline"
+  ],
+  "markup": "<input class=\"tab-trigger\" id=\"tab-description\" type=\"radio\" name=\"tab\" checked=\"true\" autocomplete=\"off\"><input class=\"tab-trigger\" id=\"tab-files\" type=\"radio\" name=\"tab\" autocomplete=\"off\"><ul class=\"tabs no-mark\"><li><label for=\"tab-description\" onclick=\"location.hash = 'tab-description'\">Description</label></li><li><label for=\"tab-files\" onclick=\"location.hash = 'tab-files'\">Files</label></li><li><a class=\"external\" rel=\"external nofollow\" target=\"_blank\" href=\"https://github.com/…\">Source</a></li></ul><div class=\"tab-container\">…</div>",
+  "original": "Radio-hack tabs: flex row of grey (hsl(0 0% 80%)) boxed tabs, bold black text, 1px #aaa border + inner white border, 2px #888 bottom rule; active tab lighter (90%).",
+  "coverage": "partial",
+  "notes": "Extension styles the <label> tabs but not li > a.external: site rule ul.tabs>li>* still gives those links a 1px white border and bold black text (bad in dark mode). Comments are outside the tab container (always visible)."
+ },
+ {
+  "id": "mods-mod-actions",
+  "site": "mods",
+  "name": "Mod action area (Follow / Report)",
+  "category": "Buttons",
+  "pages": [
+   "/<slug>"
+  ],
+  "selectors": [
+   ".tab-content > div[style*='float: right']",
+   ".vse-actions-bar (extension)",
+   "#report-mod-btn (JS/CSS only)",
+   ".interactbox (CSS only)"
+  ],
+  "variants": [
+   "empty for guests"
+  ],
+  "markup": "<div style=\"float: right; margin-bottom: 1em;\">\n</div>",
+  "original": "Floated right container at the top of each tab; empty for guests.",
+  "coverage": "partial",
+  "notes": "Logged-in contents not seen. Site CSS/JS reference .interactbox (.on/.off/.count), #report-mod-btn, #report-mod-mdl dialog, .followed-star - extension styling is a guess."
+ },
+ {
+  "id": "mods-gallery",
+  "site": "mods",
+  "name": "Screenshot / video gallery",
+  "category": "Media",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   ".gallery",
+   ".gallery > .viewport",
+   ".viewport > .stage",
+   ".stage > div > img",
+   ".stage > div > iframe",
+   "button.ctrl.arr.prev",
+   "button.ctrl.arr.next",
+   "button.ctrl.fullscreen",
+   ".gallery > nav",
+   "nav button[data-i]",
+   "button.video-thumb",
+   ".indicator",
+   ".gallery.is-fullscreen",
+   ".gallery.video",
+   ".stage.manually-dragging"
+  ],
+  "variants": [
+   "single image (only fullscreen control)",
+   "multi image with prev/next + thumbnail strip",
+   "with YouTube video slide",
+   "fullscreen",
+   "hover shows controls"
+  ],
+  "markup": "<div class=\"gallery\" style=\"--gallery-w:800px; --gallery-h:450px; float: left; margin-right: 20px;\"><div class=\"viewport\"><div class=\"stage\"><div><iframe src=\"https://www.youtube-nocookie.com/embed/…\" allowfullscreen></iframe></div><div><img src=\"…jpg\" loading=\"lazy\"></div></div><button class=\"ctrl arr prev\" title=\"Previous\"></button><button class=\"ctrl arr next\" title=\"Next\"></button><button class=\"ctrl fullscreen\" title=\"Fullscreen\"></button></div><nav><div><button class=\"video-thumb\" data-i=\"0\"><img></button><button data-i=\"1\"><img …></button><div class=\"indicator\"></div></div></nav></div>",
+  "original": "Custom scroll-snap carousel (no fancybox): stage bg rgba(166,159,125,.3), invisible half-width click zones with small white CSS-triangle arrows (drop-shadow), base64 sprite fullscreen icon, 64px thumbnail strip with 2px #00afea sliding indicator; fullscreen = fixed black overlay.",
+  "coverage": "partial",
+  "notes": "Size comes from inline CSS vars --gallery-w/--gallery-h and float:left. initGallery() in script.js toggles is-fullscreen and pushes history. fancybox CSS is loaded on every page but no data-fancybox markup was found. Extension only rounds the viewport."
+ },
+ {
+  "id": "mods-infobox",
+  "site": "mods",
+  "name": "Mod info box (metadata)",
+  "category": "Containers",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   "dl.infobox",
+   "dl.infobox > dt",
+   "dl.infobox > dd",
+   "dd.tags",
+   "dd.full-width",
+   "a.username",
+   ".vse-dl-label/.vse-dl-value (extension)"
+  ],
+  "variants": [
+   "Tags",
+   "Authors (comma list of a.username)",
+   "Side",
+   "Created",
+   "Last modified",
+   "Downloads",
+   "download block (full-width)"
+  ],
+  "markup": "<dl class=\"infobox\"><dt>Tags:</dt><dd class=\"tags\"><a href=\"/list/mod?tagids[]=3\" class=\"tag\" style=\"background-color:#92C96AFF\" title=\"…\">Worldgen</a></dd><dt>Authors:</dt><dd><a class=\"username\" href=\"/show/user/251037AF4F27FF395CE6\">NiclAss</a>, …</dd><dt>Side:</dt><dt>Both</dt><dt>Created:</dt><dt><span title=\"Aug 21st 2022, 17:56:11\">Aug 21st 2022 at 5:56 PM</span></dt><dt>Downloads:</dt><dt>1265939</dt><dd class=\"full-width\">…</dd></dl>",
+  "original": "Floated 2-column grid (auto / 1fr, gap .5em) next to the gallery; labels grey (#6f6f6f).",
+  "coverage": "full",
+  "notes": "Site bug: most values are in <dt>, not <dd> - extension pairs children with vse-dl-label/vse-dl-value. Dates show relative text with exact time in title tooltip."
+ },
+ {
+  "id": "mods-tag",
+  "site": "mods",
+  "name": "Tag pill",
+  "category": "Content",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   "a.tag",
+   ".tags",
+   "a.tag[title]",
+   ".tag.hidden + #more-tags-trigger (CSS only)",
+   ".tags.votable .tag .add/.rem (logged-in JS)"
+  ],
+  "variants": [
+   "default (inline background-color, e.g. #92C96AFF)",
+   "with description tooltip (title)",
+   "hover (opacity .5)",
+   "+N more (extension)"
+  ],
+  "markup": "<dd class=\"tags\"><a href=\"/list/mod?tagids[]=290\" class=\"tag\" style=\"background-color:#92C96AFF\" title=\"\">Structures</a><a href=\"/list/mod?tagids[]=3\" class=\"tag\" style=\"background-color:#92C96AFF\" title=\"Mods that affect or add new world generation mechanics\">Worldgen</a></dd>",
+  "original": "Small rounded (.25em) box, 90% font, 13px line-height, 1px gray border, dark #333 text, bg from inline style; hover halves opacity.",
+  "coverage": "full",
+  "notes": "Colour is inline per tag. No .tag.hidden / #more-tags-trigger was found on guest pages fetched (7 tags max), so the extension '+N more' pill never appeared there. Tag vote UI (span.add/span.rem, data-vote) is logged-in only."
+ },
+ {
+  "id": "mods-version-badge",
+  "site": "mods",
+  "name": "Game version badge (release table)",
+  "category": "Content",
+  "pages": [
+   "/<slug>#tab-files"
+  ],
+  "selectors": [
+   "td > div.tags > span.tag",
+   ".release-table.gv tr > td:nth-child(3) .tag"
+  ],
+  "variants": [
+   "single range e.g. '1.21.0-pre.1 - 1.21.6'",
+   "multiple spans"
+  ],
+  "markup": "<td><div class=\"tags\"><span class=\"tag\">1.22.0 - 1.22.7</span></div></td>",
+  "original": "Same .tag box with default grey #ccc background and gray border, nowrap.",
+  "coverage": "none",
+  "notes": "Extension tag rules target only a.tag, so span.tag keeps light grey bg in dark mode. No 'side' badge exists - side is plain text in the infobox."
+ },
+ {
+  "id": "mods-download-block",
+  "site": "mods",
+  "name": "Primary download block",
+  "category": "Content",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   "dd.full-width > strong",
+   "dd.full-width a.mod-dl",
+   "dd.full-width a.one-click-dl"
+  ],
+  "variants": [
+   "Recommended download (for VS x - y)",
+   "Latest release (… outdated)"
+  ],
+  "markup": "<dd class=\"full-width\"><strong>Recommended download (for Vintage Story 1.22.0 - 1.22.7):</strong><br><a class=\"button square ico-button mod-dl\" href=\"/download/141066/BetterRuinsv0.6.5.zip\">BetterRuinsv0.6.5.zip</a>&nbsp;<a class=\"button square ico-button one-click-dl\" href=\"vintagestorymodinstall://betterruins@0.6.5\" target=\"_blank\"><abbr title=\"Requires game version v1.18.0-rc.1 or later, currently not supported on MacOS.\">1-click install</abbr></a></dd>",
+  "original": "Bold label line then two square buttons side by side inside the infobox.",
+  "coverage": "partial",
+  "notes": "Buttons covered as primary; label/outdated variant not specially styled."
+ },
+ {
+  "id": "mods-outdated-warning",
+  "site": "mods",
+  "name": "Outdated version warning",
+  "category": "Feedback",
+  "pages": [
+   "/combatoverhaul"
+  ],
+  "selectors": [
+   "abbr[style*='color:#b00']",
+   "i.ico.alert"
+  ],
+  "variants": [
+   "outdated"
+  ],
+  "markup": "<abbr style=\"color:#b00;\" title=\"This mod did not specify that is is compatible with gameversion 1.22.7…\"><i class=\"ico alert\"></i>outdated</abbr>",
+  "original": "Inline dark-red (#b00) text with ⚠ glyph (i.ico.alert::before) and dotted abbr underline; explanation only in title tooltip.",
+  "coverage": "none",
+  "notes": "Colour is inline style."
+ },
+ {
+  "id": "mods-download-button",
+  "site": "mods",
+  "name": "Download button",
+  "category": "Buttons",
+  "pages": [
+   "/<slug>",
+   "/<slug>#tab-files"
+  ],
+  "selectors": [
+   "a.button.square.ico-button.mod-dl",
+   ".button.ico-button::before"
+  ],
+  "variants": [
+   "default",
+   "hover",
+   "release-table (width 100%, text replaced by 'Download' under 1050px)"
+  ],
+  "markup": "<a class=\"button square ico-button mod-dl\" href=\"/download/78379/combatoverhaul_0.16.16.zip\">combatoverhaul_0.16.16.zip</a>",
+  "original": "Blue (hsl(217,45%,51%)) square button, white text 120%, shadow 1px 1px 3px #aaa, white download PNG icon at left via ::before.",
+  "coverage": "partial",
+  "notes": "Extension's main .button forces accent bg + accent-contrast text; in dark theme the text becomes dark (#1a1406) while the ::before icon stays a white PNG. Guest download may open #download-consent-mdl first."
+ },
+ {
+  "id": "mods-one-click-button",
+  "site": "mods",
+  "name": "1-click install button",
+  "category": "Buttons",
+  "pages": [
+   "/<slug>",
+   "/<slug>#tab-files"
+  ],
+  "selectors": [
+   "a.button.square.ico-button.one-click-dl",
+   "abbr[title]"
+  ],
+  "variants": [
+   "default",
+   "hover"
+  ],
+  "markup": "<a class=\"button square ico-button one-click-dl\" href=\"vintagestorymodinstall://combatoverhaul@0.16.16\"><abbr title=\"Requires game version v1.18.0-rc.1 or later, currently not supported on MacOS.\">1-click install</abbr></a>",
+  "original": "Grey square button (input-btn grey) with the VS favicon at left; text wrapped in <abbr> (dotted underline, tooltip).",
+  "coverage": "partial",
+  "notes": "Extension makes it the same accent primary as Download - per contract it should probably be neutral/ghost to distinguish from Download."
+ },
+ {
+  "id": "mods-description",
+  "site": "mods",
+  "name": "Description rich text",
+  "category": "Content",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   ".tab-content.description",
+   "h2",
+   "h3",
+   "hr",
+   "p",
+   "ul/ol/li",
+   "img",
+   "iframe (YouTube)",
+   "strong/em",
+   "span[style*=font-size]",
+   "code",
+   "pre",
+   "blockquote",
+   "a.htmllink",
+   "a.external"
+  ],
+  "variants": [
+   "headings",
+   "inline-styled spans (font-size:14pt, font-family:verdana)",
+   "embedded images (external hosts)",
+   "YouTube iframes",
+   "code/pre",
+   "line-through spans",
+   "floated layout around gallery/infobox"
+  ],
+  "markup": "<div class=\"tab-content description\"><div style=\"float: right; margin-bottom: 1em;\"></div><div class=\"gallery\" …>…</div><dl class=\"infobox\">…</dl><div style=\"clear:both;\"><br></div><h2><span style=\"font-family: verdana, geneva, sans-serif; font-size: 12pt;\">You can support me on Patreon: …</span></h2><hr><p><span style=\"font-size: 14pt;\">Requires <a href=\"https://mods.vintagestory.at/overhaullib\"><strong>Overhaul lib</strong></a></span></p></div>",
+  "original": "TinyMCE author HTML with site resets: p margin-bottom .5em, headings margin-top 1.5em, blockquote italic with 0.5em left border, Courier code; content inherits from author inline styles.",
+  "coverage": "partial",
+  "notes": "Heavy inline styles from authors (font sizes, colours, fonts). Dependencies are free text/links in the description - there is no structured dependency list component. No tables seen in fetched descriptions. Third-party pasted classes appear."
+ },
+ {
+  "id": "mods-external-link",
+  "site": "mods",
+  "name": "External link with brand icon",
+  "category": "Content",
+  "pages": [
+   "all mods pages"
+  ],
+  "selectors": [
+   "a.external",
+   "a.external::before",
+   "a[href*='github.com'].external"
+  ],
+  "variants": [
+   "generic (externallink.png)",
+   "GitHub",
+   "GitLab",
+   "Patreon",
+   "Ko-fi",
+   "Discord"
+  ],
+  "markup": "<a class=\"external\" rel=\"external nofollow\" target=\"_blank\" href=\"https://discord.gg/3PZ3qSZvEW\">Homepage</a>",
+  "original": "1.1em icon image before the text chosen by href domain.",
+  "coverage": "partial",
+  "notes": "Extension replaces it with Lucide icon only inside #main-nav; elsewhere brand PNG/SVGs stay (dark logos invisible-ish in dark mode)."
+ },
+ {
+  "id": "mods-spoiler",
+  "site": "mods",
+  "name": "Spoiler",
+  "category": "Content",
+  "pages": [
+   "/<slug> (description + comments)",
+   "/ (latest comments)"
+  ],
+  "selectors": [
+   ".spoiler",
+   ".spoiler-toggle",
+   ".spoiler-toggle.expanded",
+   ".spoiler-text"
+  ],
+  "variants": [
+   "collapsed (►)",
+   "expanded (▼)",
+   "custom title text"
+  ],
+  "markup": "<div class=\"spoiler\"><div class=\"spoiler-toggle\">Spoiler!</div><div class=\"spoiler-text\">How to find Morland's shop? …</div></div>",
+  "original": "1px gray bordered box, radius 5px, bg #f5f5f599, bold 12px toggle with ►/▼ glyph; content hidden until .expanded.",
+  "coverage": "partial",
+  "notes": "From TinyMCE spoiler plugin (/web/js/tinymce/plugins/spoiler/css/spoiler.css). Toggling is attachSpoilerToggle in script.js. Extension only sets text colour in dark; light bg remains."
+ },
+ {
+  "id": "mods-crash-report",
+  "site": "mods",
+  "name": "Crash report spoiler",
+  "category": "Content",
+  "pages": [
+   "/<slug> comments"
+  ],
+  "selectors": [
+   ".spoiler.crash-report",
+   ".spoiler-toggle",
+   "pre.spoiler-text[contenteditable]"
+  ],
+  "variants": [
+   "collapsed",
+   "expanded (monospace, scroll-x)"
+  ],
+  "markup": "<div class=\"spoiler crash-report\"><div class=\"spoiler-toggle\">Crash Report</div><pre class=\"spoiler-text\" contenteditable=\"true\">9/25/2026 4:31:36 PM: Critical error occurred<br>Loaded Mods: …</pre></div>",
+  "original": "Spoiler variant whose content is Courier monospace with horizontal scroll.",
+  "coverage": "partial",
+  "notes": "Auto-wrapped by JS (couldBeCrashReport/wrapAsSpoilerForTMCE). Inherits main pre styling from extension."
+ },
+ {
+  "id": "mods-releases-table",
+  "site": "mods",
+  "name": "Releases / files table",
+  "category": "Lists",
+  "pages": [
+   "/<slug>#tab-files"
+  ],
+  "selectors": [
+   "div[style*='overflow-x:auto'] > table.stdtable.release-table.gv.oc",
+   "th.version",
+   "th.gameversion",
+   "th.downloads",
+   "th.releasedate",
+   "th.changelog",
+   "th.download",
+   "tr[data-assetid]"
+  ],
+  "variants": [
+   "gv/no-gv",
+   "oc/no-oc (1-click column)",
+   "zebra",
+   "hover",
+   "retracted row",
+   "changelog row expanded"
+  ],
+  "markup": "<table class=\"stdtable release-table gv oc\"><thead><tr><th class=\"version\">Mod Version</th><th>Mod Identifier</th><th class=\"gameversion\">For Game version</th><th class=\"downloads\">Downloads</th><th class=\"releasedate\">Released</th><th class=\"changelog\">Changelog</th><th class=\"download\">Download</th><th><abbr title=\"…\">1-click…</abbr></th></tr></thead><tbody><tr data-assetid=\"43105\"><td>0.16.16</td><td>combatoverhaul</td><td><div class=\"tags\"><span class=\"tag\">1.21.0-pre.1 - 1.21.6</span></div></td><td>39170</td><td><span title=\"…\">Mar 1st at 8:20 AM</span></td>…</tr></tbody></table>",
+  "original": "min-width 900px, 1px gray borders, centered cells, header 50% white, beige zebra rows, #ddd hover; each release row is followed by a hidden changelog row.",
+  "coverage": "partial",
+  "notes": "Because every release has a hidden changelog <tr>, zebra nth-child is effectively per release pair. Site stripes are on <tr> (not overridden). Can be hundreds of rows (281 on combatoverhaul)."
+ },
+ {
+  "id": "mods-retracted-release",
+  "site": "mods",
+  "name": "Retracted release row",
+  "category": "Feedback",
+  "pages": [
+   "/overhaullib#tab-files"
+  ],
+  "selectors": [
+   "tr.retracted",
+   "td[colspan='2']",
+   "h4 'Retraction Reason:'"
+  ],
+  "variants": [
+   "retracted"
+  ],
+  "markup": "<tr data-assetid=\"46201\" class=\"retracted\"><td>1.21.1</td><td>overhaullib</td><td><div class=\"tags\"><span class=\"tag\">1.22.0-pre.1 - 1.22.0-rc.8</span></div></td><td>431</td><td><span title=\"…\">Apr 11th at 6:36 PM</span></td><td><label for=\"cl-trigger-46201\" class=\"button square cl-trigger\">Show</label></td><td colspan=\"2\">Release Retracted</td></tr>",
+  "original": "Whole row red-pink #d68989 !important, version and identifier struck through; download cells replaced by 'Release Retracted'.",
+  "coverage": "none",
+  "notes": "!important background on the site rule. Extension badge count on the Files tab excludes rows containing td[colspan] (so retracted releases are not counted)."
+ },
+ {
+  "id": "mods-changelog-toggle",
+  "site": "mods",
+  "name": "Changelog toggle + collapsible",
+  "category": "Buttons",
+  "pages": [
+   "/<slug>#tab-files"
+  ],
+  "selectors": [
+   "label.button.square.cl-trigger",
+   "td.collapsable.cl-changelog",
+   "input#cl-trigger-<id>[type=checkbox]",
+   ".release-changelog"
+  ],
+  "variants": [
+   "Show / Hide (label text swapped by inline JS)",
+   "collapsed",
+   "expanded (grid-rows 0fr->1fr animation)",
+   "mobile: absolute overlay"
+  ],
+  "markup": "<td><label for=\"cl-trigger-43105\" class=\"button square cl-trigger\">Show</label></td>…<tr><td class=\"collapsable cl-changelog\"><input type=\"checkbox\" id=\"cl-trigger-43105\" autocomplete=\"off\"><div><div><div class=\"release-changelog\"><p>Spears can be attached to elks now</p></div></div></div></td></tr>",
+  "original": "Grey square 'Show' button; changelog row animates open via grid-template-rows; content padded .25em.",
+  "coverage": "partial",
+  "notes": "Extension turns the Show label into an accent primary button (contract says neutral should be ghost). The collapsible changelog td has no colspan in markup. On <=767px the changelog becomes an absolute overlay with cream bg (not themed)."
+ },
+ {
+  "id": "mods-consent-dialog",
+  "site": "mods",
+  "name": "Download consent modal",
+  "category": "Feedback",
+  "pages": [
+   "/<slug>"
+  ],
+  "selectors": [
+   "dialog#download-consent-mdl",
+   "form.with-buttons-bottom.text-section",
+   ".buttons",
+   "button.button.large.shine.btn-submit",
+   "dialog::backdrop",
+   "dialog h1"
+  ],
+  "variants": [
+   "closed",
+   "open (first download click for guests)"
+  ],
+  "markup": "<dialog id=\"download-consent-mdl\"><form class=\"with-buttons-bottom text-section\" action=\"/api/v2/settings/consent\" method=\"dialog\" data-method=\"PATCH\"><h1>Disclaimer</h1><p>By downloading a mod you consent to our <a href=\"/terms\">Terms of Use</a>.</p>…<div class=\"buttons\"><button class=\"button large shine btn-submit\">Proceed</button><button class=\"button large shine\" style=\"margin-left:auto;\">Cancel</button></div></form></dialog>",
+  "original": "Native <dialog>, cream bg, 2px #333 border, max-width 40em, centered sticky h1 with underline, sticky bottom button bar with top border; backdrop hsl(0 0% 35%/.85).",
+  "coverage": "partial",
+  "notes": "Opened by attachConsentPromptDownload() for users without consent cookie. Extension styles only the buttons (both become accent primary; Cancel should be ghost). Dialog bg/border/backdrop not themed."
+ },
+ {
+  "id": "mods-comments-header",
+  "site": "mods",
+  "name": "Comments header + order/thread toggles",
+  "category": "Navigation",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   "h3 > a[name=comments]",
+   "a#cmt-ord-asc",
+   "a#cmt-ord-desc",
+   "a#cmt-threaded",
+   "a#cmt-flat"
+  ],
+  "variants": [
+   "oldest/newest first",
+   "threaded/flat (cookie 'commentstructure')"
+  ],
+  "markup": "<h3><a name=\"comments\"></a>932 Comments <span style=\"font-size:70%\">(<a id=\"cmt-ord-asc\" href=\"#\">oldest first</a> | <a id=\"cmt-ord-desc\" href=\"#\">newest first</a>) (<a id=\"cmt-threaded\" href=\"#\">threaded</a> | <a id=\"cmt-flat\" href=\"#\">flat</a>)</span></h3>",
+  "original": "Plain h3 with a 70% inline-styled span of parenthesised text links; no active-state styling.",
+  "coverage": "partial",
+  "notes": "Extension turns links into pills and has an a.vse-active style, but index.ts never sets vse-active on these links, and the literal '(' '|' ')' text nodes remain between pills."
+ },
+ {
+  "id": "mods-comment",
+  "site": "mods",
+  "name": "Comment card",
+  "category": "Containers",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   ".editbox.comment",
+   ".comment > .title",
+   ".title i.bx.bx-link-alt",
+   ".comment > .body",
+   ".comment:target",
+   ".comment.deleted (CSS)",
+   ".comment.comment-editor (JS, logged-in)",
+   ".title .buttons (respond/edit/hide/report, logged-in JS)"
+  ],
+  "variants": [
+   "top-level",
+   "reply (.rsp)",
+   "targeted (#cmt-id)",
+   "edited '(modified …)'",
+   "author flair",
+   "with pasted third-party markup"
+  ],
+  "markup": "<div id=\"cmt-228834\" class=\"editbox comment\" data-order=\"0\" data-stamp=\"1788539153\" data-cldn=\"2\" data-d=\"0\"><div class=\"title\"><span><a style=\"text-decoration:none;\" href=\"#cmt-228834\"><i class=\"bx bx-link-alt\"></i></a> <a href=\"/show/user/EC65C684CA9D825DAEB0\">Urmanin</a>, <span title=\"Sep 4th 2026, 16:25:53\">Sep 4th at 4:25 PM</span> </span></div><div class=\"body\"><p>…</p></div></div>",
+  "original": "Box with translucent tan bg rgba(219,208,182,.7), 1px tan border, radius 2px; body on 40% white; :target turns green-grey #dde5cb.",
+  "coverage": "partial",
+  "notes": "Permalink icon is a Boxicons webfont (unpkg boxicons 2.1.4). Comment bodies often contain pasted foreign classes (tw-*, ng-*, Discord *_hash, ChatGPT tailwind) that can carry odd layout. .body 40% white bg not overridden. No guest comment form/editor (TinyMCE editor appears only when logged in). Comments are not paginated (up to ~1500 in DOM)."
+ },
+ {
+  "id": "mods-comment-thread",
+  "site": "mods",
+  "name": "Threaded conversation",
+  "category": "Lists",
+  "pages": [
+   "/<slug>",
+   "/show/mod/<id>"
+  ],
+  "selectors": [
+   ".comments.threaded",
+   ".comments .convo",
+   ".comment.rsp",
+   "[data-d]"
+  ],
+  "variants": [
+   "threaded (default)",
+   "flat (.threaded removed)",
+   "nesting depth up to ~5"
+  ],
+  "markup": "<div class=\"comments threaded\"><div class=\"convo\"><div id=\"cmt-228834\" class=\"editbox comment\" …>…</div><div id=\"cmt-228881\" class=\"editbox comment rsp\" data-d=\"1\">…</div><div class=\"convo\"><div id=\"cmt-229017\" class=\"editbox comment rsp\" data-d=\"1\">…</div></div></div></div>",
+  "original": "Flex column gap .5em; each .convo has a 1px #aaa left+bottom border and children indented 1rem, forming a tree line.",
+  "coverage": "partial",
+  "notes": "Extension adds margin-left 28px + accent left border on .rsp in addition to site .convo indent, so replies are double-indented; .convo borders keep site colour (#aaa)."
+ },
+ {
+  "id": "mods-comment-reference",
+  "site": "mods",
+  "name": "Reply reference (quoted parent)",
+  "category": "Content",
+  "pages": [
+   "/<slug>"
+  ],
+  "selectors": [
+   "a.reference",
+   "a.reference > span"
+  ],
+  "variants": [
+   "hidden in threaded mode",
+   "visible in flat mode"
+  ],
+  "markup": "<a class=\"reference\" href=\"#cmt-228834\">@Urmanin: <span>more like malware overhaul …</span></a>",
+  "original": "Small weak-grey one-line ellipsis link with ⬐ glyph; hidden when .comments.threaded.",
+  "coverage": "full",
+  "notes": "Extension shows it as a quote block; note site hides it in threaded mode via display:none."
+ },
+ {
+  "id": "mods-flair",
+  "site": "mods",
+  "name": "User flair badge",
+  "category": "Content",
+  "pages": [
+   "/<slug> comments"
+  ],
+  "selectors": [
+   "small.flair.flair-author",
+   "small.flair.flair-moderator",
+   ".flair-admin (CSS only)"
+  ],
+  "variants": [
+   "Author (#535c88)",
+   "Moderator (#2a6b6f)",
+   "Administrator (#0e7239)"
+  ],
+  "markup": "<a href=\"/show/user/251037AF4F27FF395CE6\">NiclAss</a> <small class=\"flair flair-author\"></small>",
+  "original": "Empty <small>; label text comes from ::before content ('Author'/'Moderator'), white text on coloured bg, 1px #3e372f border, radius 5px.",
+  "coverage": "partial",
+  "notes": "Text is CSS generated - restyle via ::before. Extension only aligns it."
+ },
+ {
+  "id": "mods-mention",
+  "site": "mods",
+  "name": "@mention",
+  "category": "Content",
+  "pages": [
+   "/<slug> comments",
+   "descriptions"
+  ],
+  "selectors": [
+   "a.mention.username",
+   "a.mention.username.mceNonEditable",
+   "[data-user-hash]"
+  ],
+  "variants": [
+   "mention"
+  ],
+  "markup": "<a class=\"mention username mceNonEditable\" href=\"/show/user/97EBA0452A3B0EE609C7\" data-user-hash=\"97EBA0452A3B0EE609C7\">Kodlah</a>",
+  "original": "Lime pill rgba(159,207,52,.5), radius 4px, '@' prefix via ::before, no underline.",
+  "coverage": "none",
+  "notes": "Comes from TinyMCE mention plugin; .rte-autocomplete dropdown is logged-in only."
+ },
+ {
+  "id": "mods-user-profile",
+  "site": "mods",
+  "name": "User profile page",
+  "category": "Content",
+  "pages": [
+   "/show/user/<hash>"
+  ],
+  "selectors": [
+   "main > h2 > span",
+   "main > div[style*='float: right']",
+   "pre > i",
+   "h3",
+   "div.mods"
+  ],
+  "variants": [
+   "no bio ('User has not added a bio…')",
+   "with mods grid"
+  ],
+  "markup": "<h2><span>About NiclAss</span></h2><div style=\"float: right;\"></div><pre><i style=\"font-size:80%\">User has not added a bio about themselves yet.</i></pre><h3>Mods NiclAss contributed to</h3><div class=\"mods\">…</div>",
+  "original": "Plain heading, bio in <pre> (monospace preserved), then the standard mod card grid.",
+  "coverage": "partial",
+  "notes": "Extension's main pre rule gives the bio a code-block background. Empty float-right div likely holds logged-in actions."
+ },
+ {
+  "id": "mods-static-text-page",
+  "site": "mods",
+  "name": "Static text page (Terms)",
+  "category": "Content",
+  "pages": [
+   "/terms"
+  ],
+  "selectors": [
+   "main h2",
+   "main h3",
+   "main ol > li",
+   "aside",
+   "sup"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<h2>Terms of use</h2><h3>Mod Uploads</h3><p>In submitting a mod, you as the author<sup>2</sup> agree…</p><ol><li>…</li></ol><aside style=\"margin-top: 2em;\">A general note on copyright: <strong>respect mod licenses</strong>…</aside>",
+  "original": "Default typography in the content panel; aside is unstyled text.",
+  "coverage": "partial",
+  "notes": "<aside> has no styling from site or extension."
+ },
+ {
+  "id": "tooltips-native",
+  "site": "both",
+  "name": "Native tooltips (title / abbr)",
+  "category": "Feedback",
+  "pages": [
+   "/<slug>",
+   "/list/mod",
+   "account /createaccount"
+  ],
+  "selectors": [
+   "abbr[title]",
+   "span[title] (timestamps)",
+   "a.tag[title]",
+   "span[data-label][title]"
+  ],
+  "variants": [
+   "abbr dotted underline",
+   "relative date -> exact date on hover"
+  ],
+  "markup": "<span title=\"Mar 1st 2026, 08:20:23\">Mar 1st at 8:20 AM</span> <abbr title=\"Not publicly shown. You will need this email address to log in.\">E-Mail</abbr>",
+  "original": "Browser-native title tooltips only; abbr gets UA dotted underline.",
+  "coverage": "none",
+  "notes": "No custom tooltip component in guest markup (account CSS defines unused .tooltip/.tooltiptext). Account createaccount has malformed <abbr>…</a>."
+ },
+ {
+  "id": "account-header",
+  "site": "account",
+  "name": "Header (logo + Client Area)",
+  "category": "Shell",
+  "pages": [
+   "/",
+   "/login",
+   "/register",
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   "div.top",
+   "div.logoimg",
+   "div.logoimg img[style*='width:406px']",
+   "div.titleRight"
+  ],
+  "variants": [
+   "guest"
+  ],
+  "markup": "<div class=\"top\"><div class=\"logoimg\"><a href=\"/\"><img src=\"/public/images/logo.png\" style=\"width:406px;\"></a></div><div class=\"titleRight\">Client Area</div></div>",
+  "original": "Fixed 1340px wide; logo inline (inline width 406px); 'Client Area' absolutely positioned top-right, white 140% text on rgba(0,0,0,.2) box.",
+  "coverage": "full",
+  "notes": ".logoutlink exists in CSS (logged-in, inside titleRight presumably) - not seen."
+ },
+ {
+  "id": "account-menu-bar",
+  "site": "account",
+  "name": "Menu bar",
+  "category": "Navigation",
+  "pages": [
+   "/",
+   "/login",
+   "/register",
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   ".menuBar",
+   ".menuBar .menuItem",
+   ".menuItem a",
+   ".menuItem.active (CSS)",
+   ".menuItem.right (CSS)"
+  ],
+  "variants": [
+   "guest: single 'Back to Main site' item"
+  ],
+  "markup": "<div class=\"menuBar\"><div class=\"menuItem\"><a href=\"https://www.vintagestory.at/\">Back to Main site</a></div></div>",
+  "original": "Full-width rgba(0,0,0,.5) strip, 125% font; items padded with 10% white overlay, #ccc link text; active item near-white with #333 text.",
+  "coverage": "full",
+  "notes": "Logged-in items (active/right) not seen; extension icons are matched by URL/text regex."
+ },
+ {
+  "id": "account-content-panel",
+  "site": "account",
+  "name": "Content container",
+  "category": "Containers",
+  "pages": [
+   "/",
+   "/login",
+   "/register",
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   "div.content",
+   "div.innercontent"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<div class=\"content\"><div class=\"menuBar\">…</div><div class=\"innercontent\"><p>Log in here with your game account…</p>…</div></div>",
+  "original": "1340px fixed width centered; innercontent rgba(255,255,255,.9) with 15px padding over the screenshot background.",
+  "coverage": "full",
+  "notes": "Document has a duplicated <head> (malformed) - harmless."
+ },
+ {
+  "id": "account-page-title",
+  "site": "account",
+  "name": "Page title",
+  "category": "Content",
+  "pages": [
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   "div.innercontent > div.title"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<div class=\"title\">Create new game account</div>",
+  "original": "Bold body-size text (not a heading element).",
+  "coverage": "none",
+  "notes": "Collides by name with mods .comment > .title only across sites; on account it is a plain div."
+ },
+ {
+  "id": "account-form-field",
+  "site": "account",
+  "name": "Form field (label + input)",
+  "category": "Forms",
+  "pages": [
+   "/",
+   "/login",
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   ".inputname",
+   ".input",
+   "input[type=text]",
+   "input[type=email]",
+   "input[type=password]",
+   "input[placeholder]",
+   "input[readonly] (CSS)"
+  ],
+  "variants": [
+   "text",
+   "email",
+   "password",
+   "with placeholder (reset form)",
+   "inline width (gamekeycode width:350px)"
+  ],
+  "markup": "<div class=\"inputname\">E-Mail Address</div><div class=\"input\"><input type=\"text\" name=\"email\" value=\"\" autofocus></div>",
+  "original": "Label div with 15px top margin; input 3px padding, 1px #bbb border, radius 2px, browser default size.",
+  "coverage": "full",
+  "notes": "/createaccount injects inline <style>.input{padding-top:2px}</style>. No textarea/select/file inputs on guest account pages."
+ },
+ {
+  "id": "account-submit-button",
+  "site": "account",
+  "name": "Submit button",
+  "category": "Buttons",
+  "pages": [
+   "/",
+   "/login",
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   ".confirmbutton",
+   ".confirmbutton input[type=submit]"
+  ],
+  "variants": [
+   "Sign In",
+   "Request password reset",
+   "Create game account",
+   "Set new Password"
+  ],
+  "markup": "<div class=\"confirmbutton\"><input type=\"submit\" value=\"Sign In\"></div>",
+  "original": "Teal #37848b flat button, white text 105%, padding 7px 12px, no border/radius.",
+  "coverage": "full",
+  "notes": "a.downloadbutton (blue #4a75bb, logged-in download page) exists only in CSS."
+ },
+ {
+  "id": "account-recaptcha",
+  "site": "account",
+  "name": "reCAPTCHA widget",
+  "category": "Forms",
+  "pages": [
+   "/",
+   "/login"
+  ],
+  "selectors": [
+   "div.g-recaptcha",
+   "iframe (Google)"
+  ],
+  "variants": [
+   "light widget"
+  ],
+  "markup": "<p><div class=\"g-recaptcha\" data-sitekey=\"…\"></div></p>",
+  "original": "Google reCAPTCHA v2 checkbox iframe.",
+  "coverage": "partial",
+  "notes": "Third-party iframe from recaptcha.net - cannot be themed; only spacing can change (consider a light frame around it in dark mode)."
+ },
+ {
+  "id": "account-help-faq",
+  "site": "account",
+  "name": "Help / FAQ panel",
+  "category": "Content",
+  "pages": [
+   "/",
+   "/login"
+  ],
+  "selectors": [
+   "a[href='#faq']",
+   "div.faq[style]",
+   "div.faq ul[style]",
+   "div.faq ol"
+  ],
+  "variants": [
+   "hidden (default)",
+   "shown (jQuery toggle)",
+   "#help hash: highlighted border 2px #2f3acf (inline JS)"
+  ],
+  "markup": "<p><a href=\"#faq\">Need Help?</a></p><div class=\"faq\" style=\"display:none; border: 1px solid gray; padding: 5px; background-color:#eee;\"><ul style=\"list-style-type:none; padding-left: 0px;\"><li><b>I can't log in</b><p><ol style=\"padding-left:15px\"><li>…</li></ol></p></li></ul></div>",
+  "original": "Toggleable #eee box with 1px gray border and 5px padding, all inline styles.",
+  "coverage": "full",
+  "notes": "Display is toggled by inline jQuery; extension must not force display."
+ },
+ {
+  "id": "account-links-row",
+  "site": "account",
+  "name": "Secondary links row",
+  "category": "Navigation",
+  "pages": [
+   "/",
+   "/login"
+  ],
+  "selectors": [
+   "p > a[href*=requestresetpwd]",
+   "p > a[href*=createaccount]"
+  ],
+  "variants": [
+   "inline links separated by '|'"
+  ],
+  "markup": "<p><br><a href=\"https://account.vintagestory.at/requestresetpwd\">Reset your password</a> | <a href=\"https://account.vintagestory.at/createaccount\">Redeem a game key</a></p>",
+  "original": "Default links #3c6994, hover #ad1457.",
+  "coverage": "full",
+  "notes": "Register (/register) just serves the login page; account creation is 'Redeem a game key' (/createaccount)."
+ },
+ {
+  "id": "account-footer",
+  "site": "account",
+  "name": "Footer",
+  "category": "Shell",
+  "pages": [
+   "/",
+   "/login",
+   "/register",
+   "/requestresetpwd",
+   "/createaccount",
+   "/resetpwd"
+  ],
+  "selectors": [
+   "ul.footer",
+   "ul.footer li"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<ul class=\"footer\"><li style=\"float:left;\"></li><li style=\"margin-left:10px;\"><a href=\"https://www.vintagestory.at/privacy/\">Privacy Policy</a></li><li><a rel=\"nofollow\" href=\"mailto:office@anegostudios.com\">Contact Us</a></li></ul>",
+  "original": "1340px strip, 60% white bg, right-aligned inline links.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "account-flash-messages",
+  "site": "account",
+  "name": "Error / notice / ok messages",
+  "category": "Feedback",
+  "pages": [
+   "(after form POST; not reached as guest)"
+  ],
+  "selectors": [
+   ".errormessage",
+   ".noticemessage",
+   ".okmessage"
+  ],
+  "variants": [
+   "error (red)",
+   "notice (amber)",
+   "ok (green)"
+  ],
+  "markup": "<div class=\"errormessage\">…</div>",
+  "original": "Translucent coloured boxes (rgba(192,36,28,.6) / rgba(202,165,45,.8) / rgba(51,153,24,.7)), white text with text-shadow, radius 3px.",
+  "coverage": "none",
+  "notes": "Markup inferred from vintagestory.css class names only - not seen in fetched HTML (requires a failed POST). Extension has no rules for these."
+ },
+ {
+  "id": "vse-theme-toggle",
+  "site": "both",
+  "name": "Theme toggle (extension)",
+  "category": "Buttons",
+  "pages": [
+   "all mods pages",
+   "all account pages"
+  ],
+  "selectors": [
+   ".vse-theme-toggle",
+   "#main-nav > .vse-theme-toggle",
+   ".menuBar > .vse-theme-toggle",
+   ".vse-spacer"
+  ],
+  "variants": [
+   "auto (SunMoon)",
+   "light (Sun)",
+   "dark (Moon)",
+   "hover",
+   "focus-visible"
+  ],
+  "markup": "<button type=\"button\" class=\"vse-theme-toggle\" data-vse-injected=\"\" title=\"…\" aria-label=\"…\"><svg class=\"vse-icon\" width=\"18\" height=\"18\">…</svg></button>",
+  "original": "n/a (extension-injected). Mods: inserted in #main-nav before the Log in link; account: appended to .menuBar after a .vse-spacer.",
+  "coverage": "full",
+  "notes": "38px square in mods nav (override of --vse-control-h 40px)."
+ },
+ {
+  "id": "vse-back-to-top",
+  "site": "mods",
+  "name": "Back-to-top button (extension)",
+  "category": "Buttons",
+  "pages": [
+   "all mods pages"
+  ],
+  "selectors": [
+   ".vse-back-to-top",
+   ".vse-back-to-top.vse-visible"
+  ],
+  "variants": [
+   "hidden",
+   "visible (scrollY > 600)",
+   "hover (accent)"
+  ],
+  "markup": "<button type=\"button\" class=\"vse-back-to-top vse-visible\" data-vse-injected=\"\" title=\"…\"><svg class=\"vse-icon\" width=\"20\" height=\"20\">…</svg></button>",
+  "original": "n/a (extension-injected). Fixed bottom-right 44px circle.",
+  "coverage": "full",
+  "notes": "Likely never becomes visible on mods: site sets html{overflow:hidden} and scrolls <body>, so window.scrollY stays 0 and window.scrollTo does nothing (unverified in a browser). Not added on account."
+ },
+ {
+  "id": "vse-toast",
+  "site": "both",
+  "name": "Toast (extension)",
+  "category": "Feedback",
+  "pages": [
+   "(not used on mods/account)"
+  ],
+  "selectors": [
+   ".vse-toast",
+   ".vse-toast.vse-visible"
+  ],
+  "variants": [
+   "hidden",
+   "visible"
+  ],
+  "markup": "<div class=\"vse-toast vse-visible\" data-vse-injected=\"\" role=\"status\">Copied</div>",
+  "original": "n/a (extension-injected). Inverted pill bottom-center.",
+  "coverage": "full",
+  "notes": "shared/features.ts toast() is only called from wiki.content; mods/account never show it."
+ },
+ {
+  "id": "vse-nav-icons",
+  "site": "both",
+  "name": "Lucide icons on links (extension)",
+  "category": "Content",
+  "pages": [
+   "all mods pages",
+   "all account pages"
+  ],
+  "selectors": [
+   ".vse-icon",
+   "[data-vse-has-icon]",
+   "#main-nav > a.vse-external"
+  ],
+  "variants": [
+   "nav icons (Home/All Mods/Server Tweaks/Log in/external)",
+   "tab icons (Description/Files)",
+   "account menu icons by regex",
+   "sort arrow",
+   "filter Search icon"
+  ],
+  "markup": "<a href=\"/list/mod\" data-vse-has-icon=\"\"><svg class=\"vse-icon\" width=\"16\" height=\"16\">…</svg>All Mods</a>",
+  "original": "n/a (extension-injected).",
+  "coverage": "full",
+  "notes": "Gated by settings.features.navIcons. External link in nav gets an appended ExternalLink icon while the site ::before icon is kept (filtered) - possible double icon."
+ },
+ {
+  "id": "vse-filter-controls",
+  "site": "mods",
+  "name": "Filter collapse / reset + active count badge (extension)",
+  "category": "Buttons",
+  "pages": [
+   "/list/mod"
+  ],
+  "selectors": [
+   "span.vse-actions",
+   ".vse-btn-ghost",
+   "form.flex-list.vse-collapsed",
+   ".vse-badge"
+  ],
+  "variants": [
+   "expanded ('Collapse' + ChevronUp)",
+   "collapsed ('Filters' + Funnel)",
+   "with active-filter count badge",
+   "Reset (RotateCcw, navigates to pathname)"
+  ],
+  "markup": "<span data-label=\"\" class=\"vse-actions\"><button type=\"submit\" class=\"button shine\">…Search</button><button type=\"button\" class=\"vse-btn-ghost\" data-vse-injected=\"\" aria-expanded=\"true\">…Collapse<span class=\"vse-badge\" title=\"…\">2</span></button><button type=\"button\" class=\"vse-btn-ghost\" data-vse-injected=\"\">…Reset</button></span>",
+  "original": "n/a (extension-injected).",
+  "coverage": "full",
+  "notes": "Collapsed state persisted (modsFiltersCollapsed). Count ignores sortby/sortdir hidden inputs. Chosen refresh is done by dispatching native 'chosen:updated'."
+ },
+ {
+  "id": "vse-count-badge",
+  "site": "mods",
+  "name": "Count badge (extension)",
+  "category": "Feedback",
+  "pages": [
+   "/list/mod",
+   "/<slug>"
+  ],
+  "selectors": [
+   ".vse-badge",
+   "ul.tabs label .vse-badge"
+  ],
+  "variants": [
+   "active filters count",
+   "release count on Files tab (excludes retracted)"
+  ],
+  "markup": "<label for=\"tab-files\" data-vse-has-icon=\"\"><svg class=\"vse-icon\">…</svg>Files<span class=\"vse-badge\" data-vse-injected=\"\">281</span></label>",
+  "original": "n/a (extension-injected). Accent pill 18px high, 11px bold.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "vse-tags-more",
+  "site": "mods",
+  "name": "Tags '+N more' pill (extension)",
+  "category": "Buttons",
+  "pages": [
+   "/<slug> (only if a.tag.hidden exists)"
+  ],
+  "selectors": [
+   "button.vse-tag-more",
+   "dd.tags.vse-tags-open"
+  ],
+  "variants": [
+   "collapsed '+N more'",
+   "open 'less'"
+  ],
+  "markup": "<button type=\"button\" class=\"vse-tag-more\" data-vse-injected=\"\" aria-expanded=\"false\"><svg class=\"vse-icon\">…</svg>+3 more</button>",
+  "original": "n/a (extension-injected). Dashed-border pill matching a.tag.",
+  "coverage": "full",
+  "notes": "Depends on site markup a.tag.hidden / #more-tags-trigger which was not present on any fetched guest page - feature may be dormant."
+ }
+]

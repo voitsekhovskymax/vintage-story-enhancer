@@ -1,0 +1,1169 @@
+/* =========================================================
+   www.vintagestory.at - Invision Community 4 (forum, store, CMS pages)
+   Scoped to html[data-vse-site="www"] at build time (postcss.config.js).
+
+   Follows the approved style guide (docs/styleguide/spec.py); sections are
+   ordered like the guide: foundations, frame, containers, actions, content,
+   forms, feedback, media.
+
+   Ground rules for this file:
+   - no overflow:hidden on anything a menu can open inside (.ipsBox,
+     .ipsWidget, header, search, side menu, menus themselves);
+   - never set position/top/left/display/transform/z-index on IPS menus,
+     dialogs or the sticky header: IPS JS owns them (menus z 10000,
+     modal 15000, dialog 20000);
+   - custom.css paints almost everything with cream rgba(255,242,211,...);
+     every such layer is reset here to a token surface or transparent.
+   ========================================================= */
+
+/* =========================================================
+   1. FOUNDATIONS
+   ========================================================= */
+
+/* ---------- Colour, type, page background ---------- */
+html, body {
+  background: var(--vse-bg) !important;
+  background-image: none !important;          /* custom.css: fixed bg117.jpg photo */
+  color: var(--vse-text) !important;
+  font-family: var(--vse-font) !important;
+}
+body { font-size: var(--vse-fs-body); transition: background-color .15s ease, color .15s ease; }
+/* IPS strong = bolder: inside 600 text that becomes Inter Black (900) */
+strong, b { font-weight: 700; }
+h1, h2, h3, h4, .ipsType_pageTitle, .ipsType_sectionTitle, .ipsType_sectionHead, .ipsType_minorHeading {
+  color: var(--vse-text); font-family: var(--vse-font);
+}
+.ipsType_reset, .ipsType_normal, .ipsType_medium, .ipsType_large { color: var(--vse-text); }
+.ipsType_light, .ipsType_light a, .ipsFaded, .ipsType_blendLinks.ipsType_light a { color: var(--vse-text-muted) !important; }
+.ipsType_minorHeading { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+hr, .ipsHr { border-color: var(--vse-border) !important; background: none; }
+.ipsBorder, .ipsBorder_bottom, .ipsBorder_top, .ipsBorder_left, .ipsBorder_right,
+.ipsBorder_horizontal, .ipsBorder_vertical { border-color: var(--vse-border) !important; }
+
+/* ---------- Links ---------- */
+/* Plain text links only: every IPS control below sets its own colour. */
+a:where(:not([class*="ipsButton"]):not([class*="ipsNavBar"]):not(.ipsTabs_item):not(.ipsMenu_item):not([data-mentionid])),
+a:where(:not([class*="ipsButton"]):not([class*="ipsNavBar"]):not(.ipsTabs_item):not(.ipsMenu_item):not([data-mentionid])):visited {
+  color: var(--vse-link); text-underline-offset: 2px;
+}
+a:where(:not([class*="ipsButton"]):not([class*="ipsNavBar"]):not(.ipsTabs_item):not(.ipsMenu_item):not([data-mentionid])):hover { color: var(--vse-accent-hover); }
+.ipsType_richText a:not(.ipsButton):not([data-mentionid]):not(.ipsAttachLink):hover { text-decoration: underline; }
+abbr[title] { text-decoration: underline dotted var(--vse-text-muted); text-underline-offset: 2px; }
+
+/* ---------- States ---------- */
+a:focus-visible, button:focus-visible, summary:focus-visible, .ipsButton:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--vse-accent) !important; outline-offset: 2px;
+}
+input[type="checkbox"], input[type="radio"], progress, meter { accent-color: var(--vse-accent); }
+
+/* =========================================================
+   2. FRAME
+   ========================================================= */
+
+/* ---------- Page layout ---------- */
+#ipsLayout_body, main#ipsLayout_body, #ipsLayout_contentArea, #ipsLayout_contentWrapper, #ipsLayout_mainArea,
+#elCmsPageWrap, #ipsLayout_footer,
+#ipsLayout_mainArea > form.ipsForm.ipsForm_vertical, #elTopicActionsBottom, .lightHeader,
+body[data-pagecontroller="billingagreements"] #ipsLayout_mainArea,
+body[data-pagecontroller="addresses"] .ipsPad {
+  background: transparent !important;                /* custom.css cream veils */
+}
+.ipsLayout_container { max-width: 1320px; }
+#ipsLayout_body { padding-left: 24px !important; padding-right: 24px !important; box-sizing: border-box; }
+.ipsList_inline.ipsPos_right { background-color: transparent !important; }  /* custom.css leaks cream to every right-floated list */
+
+/* ---------- Site header ---------- */
+#ipsLayout_header {
+  background: transparent !important;
+  --primary-navigation--height: var(--vse-control-h);
+  --secondary-navigation--height: 46px;              /* room IPS reserves under the primary row */
+}
+#ipsLayout_header > header {
+  background: var(--vse-surface) !important;
+  border-bottom: 1px solid var(--vse-border);
+  box-shadow: var(--vse-shadow);
+}
+#ipsLayout_header > header > .ipsLayout_container {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: auto !important; min-height: 68px !important; padding: 10px 16px !important;
+}
+/* logo + social icons wrapper (an unnamed div with inline styles) */
+#ipsLayout_header > header > .ipsLayout_container > div:first-child { display: flex !important; align-items: center; gap: 20px; }
+a.mainlogo { display: inline-flex; align-items: center; }
+a.mainlogo img { max-height: 44px; width: auto !important; }
+:root[data-vse-theme="dark"] a.mainlogo img { filter: brightness(1.5) contrast(.9); }
+
+/* ---------- Social icons ---------- */
+/* White SVG sprite: inverted on the <a> in light mode; the hover fill lives on the <li> so it is not inverted. */
+.social ul { display: flex !important; align-items: center; gap: 2px; width: auto !important; padding: 0 !important; margin: 0 !important; list-style: none; }
+.social li { border-radius: var(--vse-radius-sm); transition: background-color .15s; }
+.social li:hover, .social li:focus-within { background-color: var(--vse-hover-bg); }
+.social li a { opacity: .7; filter: var(--vse-icon-filter-rev); background-color: transparent !important; transition: opacity .15s; }
+.social li a:hover, .social li a:focus-visible { opacity: 1; }
+
+/* ---------- User menu ---------- */
+#elUserNav {
+  display: flex !important; align-items: center; gap: 4px; margin: 0;
+  position: static !important; padding: 0 !important; background: transparent !important;
+}
+#elUserNav > li { margin: 0 !important; display: flex; align-items: center; }
+#elUserNav .vse-theme-toggle { margin: 0; }
+#elUserNav > li > a, #elUserNav > li > a:visited {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  height: var(--vse-control-h); padding: 0 12px !important; box-sizing: border-box;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font) !important;
+  color: var(--vse-text) !important; background: transparent !important;
+  border-radius: var(--vse-radius-sm); text-decoration: none !important;
+  transition: background-color .15s;
+}
+#elUserNav > li > a:hover, #elUserNav > li > a:focus-visible, #elUserNav > li > a.ipsMenu_active {
+  background: var(--vse-hover-bg) !important; color: var(--vse-text) !important;
+}
+#elUserNav > li > a .fa { font-size: 17px !important; line-height: 1; }
+#elUserNav > li > a .fa-caret-down, #elUserNav > li > a .fa-plus { font-size: 12px !important; }
+#elUserNav > li > a .fa-caret-down { opacity: .6; }
+#elUserNav .ipsUserPhoto, #elUserNav .ipsUserPhoto img { width: 28px !important; height: 28px !important; border-radius: 50% !important; box-shadow: none !important; }
+#elUserNav .ipsNotificationCount {
+  position: absolute; top: 4px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box;
+  font: 700 10px/16px var(--vse-font); border-radius: 999px;
+  background: var(--vse-danger) !important; color: #fff !important;
+}
+#elUserNav .elUserNav_sep { height: 24px; width: 0; border-right: 1px solid var(--vse-border-strong); opacity: 1; margin: 0 4px; }
+#elUserNav > li.ipsHide { display: none !important; }   /* empty cart + its separator (our flex beat ipsHide) */
+/* guest: "Sign In" = ghost, "Sign Up" = primary */
+#elUserNav > li > a#elUserSignIn { padding: 0 14px !important; font-weight: 500 !important; border: 1px solid var(--vse-border-strong); }
+#elUserNav > li > a.ipsButton_primary, #elUserNav > li > a.ipsButton_important {
+  padding: 0 18px !important; border: 0 !important;
+  background: var(--vse-accent) !important; color: var(--vse-on-accent) !important;
+}
+#elUserNav > li > a.ipsButton_primary:hover, #elUserNav > li > a.ipsButton_important:hover,
+#elUserNav > li > a.ipsButton_primary:focus-visible { background: var(--vse-accent-hover) !important; color: var(--vse-on-accent) !important; }
+#elUserNav .ipsMenu { line-height: 1.5; }               /* custom.css line-height 30px leaks into the sign-in panel */
+
+/* ---------- Primary navigation ---------- */
+#ipsLayout_header nav { background: var(--vse-surface-2) !important; border-bottom: 1px solid var(--vse-border); }
+#ipsLayout_header nav::after { display: none !important; }   /* empty peach band reserved for the secondary bar */
+nav.ipsNavBar_primary, .ipsNavBar_primary { background: transparent !important; }
+.ipsNavBar_primary { padding: 0 16px !important; gap: 16px; }
+.ipsNavBar_primary > ul { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 8px 0 !important; }
+.ipsNavBar_primary > ul > li { margin: 0 !important; }
+.ipsNavBar_primary > ul > li > a {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: var(--vse-control-h); padding: 0 14px !important; box-sizing: border-box;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font) !important;
+  color: var(--vse-text) !important; background: transparent !important;
+  border-radius: var(--vse-radius-sm) !important; text-decoration: none !important;
+  transition: background-color .15s;
+}
+.ipsNavBar_primary > ul > li > a:hover, .ipsNavBar_primary > ul > li > a:focus-visible { background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; }
+.ipsNavBar_primary > ul > li.ipsNavBar_active > a,
+.ipsNavBar_primary > ul > li.ipsNavBar_active > a:hover { background: var(--vse-accent) !important; color: var(--vse-on-accent) !important; }
+.ipsNavBar_active__identifier { display: none !important; }
+#elNavSecondary_74 { filter: none !important; }        /* custom.css white drop-shadow */
+.ipsLayout_minimal .ipsNavBar_primary.ipsNavBar_noSubBars { padding: 0 16px !important; font-size: inherit; }
+/* IPS reserves 46px under the bar for the secondary row even when the active item has none (Forums) */
+.ipsNavBar_primary:not(:has(> ul > li.ipsNavBar_active > ul.ipsNavBar_secondary)) { margin-bottom: 0 !important; }
+
+/* ---------- Secondary navigation ---------- */
+ul.ipsNavBar_secondary { background: transparent !important; padding: 6px 0 8px !important; left: 16px !important; right: 16px !important; }
+ul.ipsNavBar_secondary > li { margin: 0 2px 0 0 !important; }
+ul.ipsNavBar_secondary > li > a {
+  display: inline-flex !important; align-items: center; gap: 6px; float: none !important;
+  height: var(--vse-control-h-sm); padding: 0 14px !important; box-sizing: border-box;
+  font: 500 var(--vse-fs-ui)/1 var(--vse-font) !important;
+  color: var(--vse-text-muted) !important; border-radius: var(--vse-radius-xs);
+  text-decoration: none !important; transition: background-color .15s, color .15s;
+}
+ul.ipsNavBar_secondary > li > a:hover { color: var(--vse-text) !important; background: var(--vse-hover-bg) !important; }
+ul.ipsNavBar_secondary > li.ipsNavBar_active > a,
+ul.ipsNavBar_secondary > li.ipsNavBar_active > a:hover { color: var(--vse-text) !important; background: var(--vse-accent-soft) !important; font-weight: 600 !important; }
+
+/* ---------- Sidebar navigation (.ipsSideMenu) ---------- */
+.ipsSideMenu { padding: 8px !important; }
+.ipsBox .ipsSideMenu, .ipsWidget .ipsSideMenu { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.ipsSideMenu_mainTitle { color: var(--vse-text) !important; }
+.ipsSideMenu_title, .ipsSideMenu_subTitle {
+  padding: 8px 12px 6px !important; color: var(--vse-text-muted) !important;
+  font: 600 var(--vse-fs-sm)/1.4 var(--vse-font) !important; text-transform: none !important;
+}
+.ipsSideMenu_list + .ipsSideMenu_title { margin-top: 16px; padding-top: 16px !important; border-top: 1px solid var(--vse-border) !important; }
+.ipsSideMenu_item a, a.ipsSideMenu_item, span.ipsSideMenu_item {
+  padding-top: 8px !important; padding-bottom: 8px !important; padding-right: 12px; min-height: 36px; box-sizing: border-box;
+  margin-bottom: 4px !important; line-height: 20px; font-size: var(--vse-fs-ui);
+  color: var(--vse-text) !important; border-radius: var(--vse-radius-xs) !important; text-decoration: none !important;
+  transition: background-color .15s;
+}
+.ipsSideMenu:not(.ipsSideMenu_withChecks):not(.ipsSideMenu_withRadios) .ipsSideMenu_item a,
+.ipsSideMenu:not(.ipsSideMenu_withChecks):not(.ipsSideMenu_withRadios) a.ipsSideMenu_item,
+.ipsSideMenu:not(.ipsSideMenu_withChecks):not(.ipsSideMenu_withRadios) span.ipsSideMenu_item { padding-left: 12px !important; }
+.ipsSideMenu_item .fa:first-child { width: 16px !important; margin-right: 10px; font-size: 16px !important; text-align: center; }
+.ipsSideMenu_item:not(.ipsSideMenu_itemActive) a:hover, a.ipsSideMenu_item:not(.ipsSideMenu_itemActive):hover,
+span.ipsSideMenu_item:not(.ipsSideMenu_itemActive):hover { background: var(--vse-hover-bg) !important; }
+.ipsSideMenu_itemActive a, a.ipsSideMenu_itemActive, span.ipsSideMenu_itemActive,
+.ipsSideMenu_withChecks .ipsSideMenu_item > input[type="checkbox"]:checked ~ a,
+.ipsSideMenu_withChecks .ipsSideMenu_item > input[type="checkbox"]:checked ~ span,
+.ipsSideMenu_withRadios .ipsSideMenu_item > input[type="radio"]:checked ~ a,
+.ipsSideMenu_withRadios .ipsSideMenu_item > input[type="radio"]:checked ~ span {
+  background: var(--vse-accent-soft) !important; color: var(--vse-text) !important; font-weight: 600;
+}
+.ipsSideMenu_withChecks .ipsSideMenu_item a::after, .ipsSideMenu_withRadios .ipsSideMenu_item a::after,
+.ipsSideMenu_withChecks a.ipsSideMenu_item::after, .ipsSideMenu_withRadios a.ipsSideMenu_item::after,
+.ipsSideMenu_withChecks span.ipsSideMenu_item::after, .ipsSideMenu_withRadios span.ipsSideMenu_item::after { color: var(--vse-border-strong) !important; }
+.ipsSideMenu_itemActive a::after, a.ipsSideMenu_itemActive::after, span.ipsSideMenu_itemActive::after,
+.ipsSideMenu_item > input:checked ~ a::after, .ipsSideMenu_item > input:checked ~ span::after { color: var(--vse-accent) !important; }
+.ipsSideMenu_item + .ipsSideMenu_list { border-color: var(--vse-border) !important; }
+.ipsSideMenu_itemCount, .ipsMenu_itemCount {
+  background: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important;
+  font: 600 12px/18px var(--vse-font) !important; border-radius: var(--vse-radius-2xs) !important;
+}
+.ipsSideMenu [data-action="openSideMenu"] { color: var(--vse-text) !important; }
+
+/* ---------- Header search ---------- */
+#elSearchWrapper { background: transparent !important; display: flex; align-items: center; }
+#elSearch {
+  height: var(--vse-control-h) !important; width: 320px; max-width: 100%;
+  margin: 0 !important; top: 0 !important; padding: 0 !important; box-sizing: border-box;
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border-strong) !important; border-radius: 999px !important;
+  box-shadow: none !important;                       /* no overflow:hidden: the filter popup opens inside */
+}
+#elSearch:focus-within { border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft) !important; }
+#elSearchField, #elSearch input[type="search"], #elSearch input[type="text"] {
+  height: 100% !important; min-height: 0 !important; padding: 0 16px !important;
+  font: 400 var(--vse-fs-ui) var(--vse-font) !important;
+  background: transparent !important; color: var(--vse-text) !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 999px 0 0 999px !important;
+}
+#elSearchField::placeholder { color: var(--vse-text-muted); opacity: 1; }
+.cSearchSubmit, #elSearch button { background: transparent !important; color: var(--vse-text-muted) !important; padding: 0 14px !important; border-radius: 0 999px 999px 0; }
+.cSearchSubmit:hover, #elSearch button:hover { color: var(--vse-accent) !important; }
+.cSearchFilter__text, .cSearchFilter__menuText { color: var(--vse-text-muted) !important; }
+.cSearchFilter__menu {
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm) !important;
+  box-shadow: var(--vse-shadow-hover) !important; padding: 4px !important;
+}
+.cSearchFilter__menu label { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: var(--vse-radius-2xs); cursor: pointer; }
+.cSearchFilter__menu label:hover { background: var(--vse-hover-bg); }
+.cSearchFilter__menu label:hover .cSearchFilter__menuText,
+.cSearchFilter__menu input:checked + .cSearchFilter__menuText { color: var(--vse-text) !important; }
+#elSearchExpanded { background: var(--vse-surface) !important; }
+
+/* ---------- Breadcrumb ---------- */
+.ipsBreadcrumb, ul.ipsBreadcrumb {
+  color: var(--vse-text-muted) !important; background: transparent !important;
+  font-size: var(--vse-fs-ui); padding: 10px 4px !important; gap: 16px;
+}
+.ipsBreadcrumb_top { margin: 0 0 16px !important; }
+.ipsBreadcrumb_bottom { margin: 16px 0 0 !important; }
+.ipsBreadcrumb > ul, .ipsBreadcrumb .ipsList_inline.ipsPos_right { background: transparent !important; padding: 0 !important; }
+.ipsBreadcrumb .ipsList_inline.ipsPos_right { display: flex; align-items: center; gap: 20px; }
+.ipsBreadcrumb .ipsList_inline.ipsPos_right > li { margin: 0 !important; }
+.ipsBreadcrumb [data-role="breadcrumbList"] { gap: 2px; }
+.ipsBreadcrumb a { color: var(--vse-text-muted) !important; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.ipsBreadcrumb a:hover { color: var(--vse-accent) !important; }
+.ipsBreadcrumb [data-role="breadcrumbList"] > li:last-child, .ipsBreadcrumb [data-role="breadcrumbList"] > li:last-child a { color: var(--vse-text) !important; }
+.ipsBreadcrumb .fa-angle-right { font-size: 14px; opacity: .6; margin: 0 2px; }
+
+/* ---------- Footer ---------- */
+#ipsLayout_body { padding-bottom: 8px; }
+#ipsLayout_footer {
+  color: var(--vse-text-muted) !important;
+  margin: 48px 0 0 !important; padding: 28px 16px 40px;
+  border-top: 1px solid var(--vse-border);
+}
+#elFooterLinks, ul#elFooterLinks {
+  background: transparent !important; color: var(--vse-text-muted) !important;
+  border: 0; padding: 0 !important; margin: 0 auto !important;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px;
+}
+#elFooterLinks li { margin: 0 !important; }
+#elFooterLinks a, #ipsLayout_footer a { color: var(--vse-text-muted) !important; text-decoration: none; }
+#elFooterLinks a { font-size: var(--vse-fs-ui) !important; }
+#elFooterLinks a:hover, #ipsLayout_footer a:hover { color: var(--vse-accent) !important; }
+#ipsLayout_footer #elCopyright {
+  background: transparent !important; opacity: 1 !important;
+  margin: 16px 0 0 !important; padding: 0; line-height: 1.7;
+  color: var(--vse-text-muted) !important;
+}
+#ipsLayout_footer #elCopyright, #ipsLayout_footer #elCopyright a, #ipsLayout_footer #elCopyright span { font-size: var(--vse-fs-sm) !important; }
+#elCopyright_userLine > span { padding: 0 !important; }
+
+/* ---------- Mobile navigation ---------- */
+.ipsMobileHamburger > li > a, #elMobileNav > li:not(#elMobileBreadcrumb) > a {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--vse-radius-sm);
+  color: var(--vse-text) !important; font-size: 18px; text-decoration: none !important;
+  transition: background-color .15s;
+}
+.ipsMobileHamburger > li > a:hover, #elMobileNav > li > a:hover { background: var(--vse-hover-bg) !important; }
+#elMobileNav { background: transparent !important; color: var(--vse-text); }
+#elMobileBreadcrumb a { color: var(--vse-text-muted) !important; }
+.ipsModal.ipsDrawer_modal { background: rgba(0, 0, 0, .4) !important; }
+.ipsDrawer_menu {
+  width: min(320px, 85vw) !important; max-width: none !important;
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+}
+.elMobileDrawer__rank { width: min(320px, 85vw) !important; box-sizing: border-box; }   /* IPS 340px: stuck out of our 320px drawer */
+.ipsDrawer_close {
+  background: var(--vse-surface-2) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius-sm) !important;
+}
+.ipsDrawer_list > li > a:not(.ipsButton), .ipsDrawer_list > li:not(.ipsDrawer_itemParent) > a:not(.ipsButton),
+.ipsDrawer_itemParent > h4 {
+  display: flex !important; align-items: center; min-height: 44px; box-sizing: border-box;
+  padding-top: 0 !important; padding-bottom: 0 !important;
+  color: var(--vse-text) !important; font: 500 15px/1.3 var(--vse-font) !important; text-decoration: none !important;
+}
+.ipsDrawer_itemParent > h4 > a { flex: 1; }
+.ipsDrawer_list > li > a:not(.ipsButton):hover, .ipsDrawer_list > li > a:active, .ipsDrawer_itemParent > h4:hover { background: var(--vse-hover-bg) !important; }
+.ipsDrawer_list [data-action="back"] a { background: var(--vse-surface-2) !important; color: var(--vse-text-muted) !important; }
+.ipsDrawer_listTitle { background: var(--vse-surface-3) !important; color: var(--vse-text) !important; border-radius: var(--vse-radius-xs) !important; font-size: var(--vse-fs-ui) !important; }
+.ipsDrawer_section { color: var(--vse-text-muted) !important; font: 600 var(--vse-fs-sm)/1.4 var(--vse-font) !important; text-transform: none !important; }
+.ipsDrawer_menu .ipsButton { border-color: var(--vse-border-strong) !important; }
+.ipsDrawer_menu .ipsButton_primary, .ipsDrawer_menu .ipsButton_important { border-color: transparent !important; }
+
+/* ---------- Cookie / guest-terms banner ---------- */
+#elGuestTerms {
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border-top: 1px solid var(--vse-border); box-shadow: var(--vse-shadow-hover) !important;
+  font-size: var(--vse-fs-ui);
+}
+.cGuestTerms { background: transparent !important; color: var(--vse-text) !important; }
+.cGuestTerms .ipsType_sectionHead { color: var(--vse-text) !important; font: 650 16px/1.3 var(--vse-font) !important; }
+.cGuestTerms_contents { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-ui) !important; }
+.cGuestTerms a:not(.ipsButton) { color: var(--vse-link) !important; border: 0 !important; text-decoration: underline; text-underline-offset: 2px; }
+
+/* =========================================================
+   3. CONTAINERS
+   ========================================================= */
+
+/* ---------- Card ---------- */
+.ipsBox, .ipsWidget, .ipsSideMenu {
+  background-color: var(--vse-surface) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow) !important;
+  /* deliberately no overflow:hidden (dropdown rule): inner strips round their own corners */
+}
+.ipsBox--child, .ipsBox .ipsBox { box-shadow: none !important; }
+.ipsBox_alt { background: transparent !important; padding: 0 !important; }
+.ipsWidget.ipsWidget_horizontal:not(.ipsWidgetHide), .ipsWidget.ipsBox, #elCmsPageWrap .ipsBox, #elCmsPageWrap .ipsWidget { margin-bottom: 16px; }
+.ipsWidget.ipsWidget_horizontal[data-blockid^="app_cms"]:not([data-blockid^="app_cms_RecordFeed"]),
+body[data-pagecontroller="page"] .ipsWidget { background-color: var(--vse-surface) !important; }
+.ipsWidget.ipsWidget_horizontal[data-blockid^="app_cms"]:not([data-blockid^="app_cms_RecordFeed"]) { padding: 16px 20px !important; }
+.ipsWidget.ipsWidget_horizontal[data-blockid^="app_cms"]:not([data-blockid^="app_cms_RecordFeed"]) > .ipsWidget_title { margin: -16px -20px 16px; }
+.ipsAreaBackground, .ipsAreaBackground_light, .ipsAreaBackground_reset { background: var(--vse-surface-2) !important; color: var(--vse-text); box-shadow: none; }
+.ipsAreaBackground_dark { background: var(--vse-surface-3) !important; }
+.ipsPad, .ipsPad_half { color: var(--vse-text); }
+/* inner rows must not poke square corners out of the rounded card */
+.ipsBox > .ipsDataList:last-child > .ipsDataItem:last-child,
+.ipsBox > ol:last-child > li:last-child,
+.ipsWidget_inner > .ipsDataList:last-child > .ipsDataItem:last-child { border-radius: 0 0 calc(var(--vse-radius) - 1px) calc(var(--vse-radius) - 1px); }
+
+/* ---------- Card title ---------- */
+.ipsWidget_title, h2.ipsWidget_title, h3.ipsWidget_title,
+.ipsBox > .ipsType_sectionTitle, .ipsType_sectionTitle, .cForumTitle, .ipsBox_titleBar,
+.ipsBox > span.ipsTabs_item {                          /* product page: a lone tab used as a heading */
+  margin: 0;
+  background: var(--vse-surface-2) !important; color: var(--vse-text) !important;
+  border: 0 !important; border-bottom: 1px solid var(--vse-border) !important;
+  padding: 12px 16px !important;
+  font: 650 var(--vse-fs-body)/1.35 var(--vse-font) !important; text-align: left;
+  border-radius: 0 !important;
+}
+.ipsWidget > .ipsWidget_title:first-child, .ipsBox > .ipsType_sectionTitle:first-child, .ipsBox > .cForumTitle:first-child,
+.ipsBox > .ipsBox_titleBar:first-child, .ipsBox > span.ipsTabs_item:first-child, li.cForumRow.ipsBox > :first-child {
+  border-radius: calc(var(--vse-radius) - 1px) calc(var(--vse-radius) - 1px) 0 0 !important;
+}
+.ipsBox > span.ipsTabs_item { display: block !important; }
+.cForumToggle, .cForumToggle::after { color: var(--vse-text-muted) !important; opacity: 1 !important; }
+.ipsType_sectionHead { color: var(--vse-text) !important; }
+
+/* ---------- Page header ---------- */
+.ipsPageHeader:not(.ipsBox) { background: transparent !important; padding: 0 0 8px !important; border: 0 !important; box-shadow: none !important; }
+.ipsPageHeader.ipsBox { padding: 16px 20px !important; }
+body[data-pagecontroller="topic"] .ipsPageHeader { border-radius: var(--vse-radius) !important; }
+.ipsType_pageTitle, .ipsType_largeTitle { font-size: var(--vse-fs-title) !important; line-height: 1.2 !important; font-weight: 700 !important; color: var(--vse-text); }
+.ipsPageHeader__meta, .ipsPageHeader_info, .ipsPageHeader .ipsType_light { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+.ipsPageHeader .ipsFollow, .ipsHeaderButtons .ipsButton { min-height: var(--vse-control-h-sm); }
+
+/* Profile header: cover with rounded top, avatar ring, neutral stats bar */
+#elProfileHeader { border-radius: var(--vse-radius) var(--vse-radius) 0 0; }
+.ipsPageHead_special { border-radius: var(--vse-radius) var(--vse-radius) 0 0 !important; }
+#elProfilePhoto .ipsUserPhoto { box-shadow: 0 0 0 3px var(--vse-surface) !important; }
+.ipsPageHead_barText, .ipsPageHead_barText_small { background: rgba(0, 0, 0, .55) !important; color: #fff !important; border-radius: var(--vse-radius-2xs); }
+#elProfileStats {
+  background: var(--vse-surface-2) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border); border-top: 0; border-radius: 0 0 var(--vse-radius) var(--vse-radius);
+}
+#elProfileStats a:not(.ipsButton) { color: var(--vse-text) !important; }
+#elProfileStats .ipsType_minorHeading { color: var(--vse-text-muted) !important; }
+.cProfileSidebarBlock { color: var(--vse-text); }
+
+/* ---------- Collapsible (spoiler) ---------- */
+.ipsSpoiler, .ipsStyle_spoiler {
+  background: var(--vse-surface-2) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm) !important;
+  padding: 12px 14px !important;
+}
+.ipsSpoiler_header {
+  display: flex !important; align-items: center; gap: 8px;
+  min-height: 40px; box-sizing: border-box; margin: -12px -14px 12px !important; padding: 0 14px !important;
+  background: transparent !important; color: var(--vse-text) !important;
+  font: 600 var(--vse-fs-ui)/1.3 var(--vse-font) !important;
+  border-bottom: 1px solid var(--vse-border); border-radius: var(--vse-radius-sm) var(--vse-radius-sm) 0 0 !important;
+}
+.ipsSpoiler_header.ipsSpoiler_closed { margin-bottom: -12px !important; border-bottom: 0; border-radius: var(--vse-radius-sm) !important; }
+.ipsSpoiler_header:hover { background: var(--vse-hover-bg) !important; }
+.ipsSpoiler_header [data-action="toggleSpoiler"] { color: var(--vse-text-muted); opacity: 1 !important; margin: 0 !important; }
+
+/* ---------- Dialog ---------- */
+.ipsModal:not(.ipsDrawer_modal) { background: rgba(0, 0, 0, .45) !important; }
+.ipsDialog > div {
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+}
+.ipsDialog .ipsDialog_loading { background-color: var(--vse-surface) !important; }
+.ipsDialog_title { color: var(--vse-text) !important; font: 650 16px/1.3 var(--vse-font) !important; }
+.ipsDialog_title ~ .ipsHr { border-color: var(--vse-border) !important; }
+.ipsDialog_close {
+  width: 32px !important; height: 32px !important; line-height: 30px !important; font-size: 24px !important;
+  color: var(--vse-text-muted) !important; border-radius: var(--vse-radius-xs); transition: background-color .15s;
+}
+.ipsDialog_close:hover { background: var(--vse-hover-bg); color: var(--vse-text) !important; }
+
+/* ---------- Dropdown (.ipsMenu) ---------- */
+/* Look only: IPS JS positions menus (z-index 10000) - nothing here touches position, offsets, display or z-index. */
+.ipsMenu, .ipsMenu.ipsMenu_auto, .cUserNav .ipsMenu {
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm) !important;
+  box-shadow: var(--vse-shadow-hover) !important; padding: 4px;
+}
+.ipsMenu::before, .ipsMenu::after { display: none !important; }   /* IPS stem triangles (white on dark menus) */
+.ipsMenu_item { line-height: 20px; }
+.ipsMenu_item > a:not(.ipsMenu_itemInline), .ipsMenu_item > span:not(.ipsMenu_itemInline), .ipsMenu_item > button:not(.ipsMenu_itemInline) {
+  padding-top: 8px; padding-bottom: 8px; padding-right: 12px; min-height: 36px; box-sizing: border-box;
+  color: var(--vse-text) !important; font-size: var(--vse-fs-ui);
+  border-radius: var(--vse-radius-2xs) !important; text-decoration: none !important;
+}
+.ipsMenu:not(.ipsMenu_selectable) .ipsMenu_item > a:not(.ipsMenu_itemInline),
+.ipsMenu:not(.ipsMenu_selectable) .ipsMenu_item > span:not(.ipsMenu_itemInline),
+.ipsMenu:not(.ipsMenu_selectable) .ipsMenu_item > button:not(.ipsMenu_itemInline) { padding-left: 12px; }
+ul:not(.ipsMenu_keyNav) .ipsMenu_item:not(.ipsMenu_itemClicked):not(.ipsMenu_itemDisabled) a:not(.ipsMenu_itemInline):hover,
+.ipsMenu_item[data-selected] a, .ipsMenu_item[data-selected] span, .ipsMenu_item.ipsMenu_hover > a,
+.ipsMenu_item > button:not(.ipsMenu_itemInline):hover, .ipsMenu_item form > .ipsButton:hover { background-color: var(--vse-hover-bg) !important; }
+.ipsMenu_selectable .ipsMenu_item a::before, .ipsMenu_selectable .ipsMenu_item > span::before, .ipsMenu_selectable .ipsMenu_item button::before { color: var(--vse-border-strong) !important; }
+.ipsMenu_selectable .ipsMenu_itemChecked a::before, .ipsMenu_selectable .ipsMenu_itemChecked > span::before,
+.ipsMenu_selectable .ipsMenu_itemChecked button::before { color: var(--vse-accent) !important; }
+.ipsMenu_item.ipsType_negative a { color: var(--vse-danger) !important; }
+.ipsMenu_itemDisabled > a, .ipsMenu_itemDisabled > span { color: var(--vse-text-muted) !important; }
+.ipsMenu_title {
+  background: transparent !important; color: var(--vse-text-muted) !important;
+  padding: 8px 12px 4px !important; font: 600 12px/1.4 var(--vse-font) !important; text-transform: none !important;
+}
+.ipsMenu_sep { border-top-color: var(--vse-border) !important; margin: 4px 0 !important; }
+.ipsMenu_headerBar, .ipsMenu_footerBar { border-color: var(--vse-border) !important; }
+.ipsMenu_subItems > a, .ipsMenu_subItems > span { padding-right: 28px !important; }
+.ipsMenu_subItems > a::after { color: var(--vse-text-muted); }
+/* items that are buttons inside forms (footer theme picker): an item, not a bordered button */
+.ipsMenu_item form > .ipsButton, .ipsMenu_item > .ipsButton_link {
+  display: block !important; width: 100%; min-height: 36px; box-sizing: border-box;
+  padding: 8px 12px !important; border: 0 !important; border-radius: var(--vse-radius-2xs) !important;
+  background: transparent !important; color: var(--vse-text) !important;
+  font: 400 var(--vse-fs-ui)/20px var(--vse-font) !important; text-align: left; justify-content: flex-start;
+}
+.ipsMenu_selectable .ipsMenu_item form > .ipsButton { padding-left: 30px !important; }
+.ipsMenu .ipsDataItem_title a { color: var(--vse-text) !important; }
+#elUserSignIn_menu .ipsAreaBackground_light { border-radius: 0 calc(var(--vse-radius-sm) - 2px) calc(var(--vse-radius-sm) - 2px) 0; }
+.ipsMenu .ipsPad.ipsForm.ipsForm_vertical { padding: 12px 12px 4px !important; }
+
+/* ---------- Tooltip / hovercard ---------- */
+.ipsTooltip {
+  background: var(--vse-text) !important; border-color: var(--vse-text) !important; color: var(--vse-bg) !important;
+  font: 500 12px/1.4 var(--vse-font) !important;
+  padding: 6px 8px !important; border-radius: var(--vse-radius-2xs) !important;
+}
+.ipsHovercard {
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+}
+.ipsHovercard:not(.ipsHovercard_noStem) .ipsHovercard_stem { color: var(--vse-surface) !important; border-color: var(--vse-border) !important; }
+
+/* =========================================================
+   4. ACTIONS
+   ========================================================= */
+
+/* ---------- Buttons: shared geometry ---------- */
+.ipsButton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: auto; min-height: var(--vse-control-h); padding: 0 18px !important; box-sizing: border-box;
+  border: 1px solid transparent !important; border-radius: var(--vse-radius-sm) !important;
+  font: 600 var(--vse-fs-ui) var(--vse-font) !important; line-height: 1.2 !important;
+  text-decoration: none !important; text-shadow: none !important; text-transform: none !important;
+  box-shadow: none !important; transform: none !important;
+  cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
+}
+input.ipsButton, button.ipsButton { line-height: 1.2 !important; }
+
+/* ---------- Primary ---------- */
+.ipsButton_primary, .ipsButton_important, .ipsButton_positive, .ipsButton_alternate,
+.ipsButton_primary:visited, .ipsButton_important:visited, .ipsButton_positive:visited {
+  background: var(--vse-accent) !important; background-image: none !important; color: var(--vse-on-accent) !important;
+}
+.ipsButton_primary:hover, .ipsButton_important:hover, .ipsButton_positive:hover, .ipsButton_alternate:hover,
+.ipsButton_primary:focus, .ipsButton_important:focus, .ipsButton_positive:focus {
+  background: var(--vse-accent-hover) !important; color: var(--vse-on-accent) !important;
+}
+/* CMS content buttons (e.g. /selfhosting/ "Official Game Server hosting", store logos) */
+a.linkbutton, a.buyembedded, a.linkbutton:visited, a.buyembedded:visited {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: var(--vse-control-h); padding: 6px 20px 6px 14px !important; box-sizing: border-box;
+  background: var(--vse-accent) !important; color: var(--vse-on-accent) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  font: 600 var(--vse-fs-body)/1.2 var(--vse-font) !important; text-decoration: none !important;
+  transform: none !important; transition: background-color .15s;
+}
+a.linkbutton:hover, a.buyembedded:hover, a.linkbutton:focus-visible, a.buyembedded:focus-visible {
+  background: var(--vse-accent-hover) !important; color: var(--vse-on-accent) !important; transform: none !important;
+}
+a.linkbutton img, a.buyembedded img {
+  max-height: 30px; width: auto;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important;
+  background: none !important; border-radius: var(--vse-radius-2xs); vertical-align: middle;
+}
+.alsobuyat, .alsobuyat:hover, .alsobuyat img, .alsobuyat:hover img { transform: none !important; }
+
+/* ---------- Secondary (ghost) ---------- */
+/* custom.css repaints ipsButton_veryLight in the green "important" colour: it is a neutral button. */
+.ipsButton_normal, .ipsButton_light, .ipsButton_veryLight, .ipsButton_overlay,
+.ipsButton_normal:visited, .ipsButton_light:visited, .ipsButton_veryLight:visited {
+  background: transparent !important; background-image: none !important;
+  color: var(--vse-text) !important; border-color: var(--vse-border-strong) !important; font-weight: 600 !important;
+}
+.ipsButton_normal:hover, .ipsButton_light:hover, .ipsButton_veryLight:hover, .ipsButton_overlay:hover,
+.ipsButton_normal:focus, .ipsButton_light:focus, .ipsButton_veryLight:focus {
+  background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; border-color: var(--vse-border-strong) !important;
+}
+/* Sign Up carries both ipsButton_normal and ipsButton_primary: primary wins */
+.ipsButton_normal.ipsButton_primary, .ipsButton_normal.ipsButton_important {
+  background: var(--vse-accent) !important; color: var(--vse-on-accent) !important; border-color: transparent !important;
+}
+.ipsButton_normal.ipsButton_primary:hover, .ipsButton_normal.ipsButton_important:hover { background: var(--vse-accent-hover) !important; color: var(--vse-on-accent) !important; }
+/* selected option in a group (store currency switcher) */
+button[name="currency"].ipsButton_positive, button[name="currency"].ipsButton_positive:hover {
+  background: var(--vse-accent-soft) !important; color: var(--vse-text) !important; border-color: var(--vse-accent) !important;
+}
+button[name="currency"].ipsButton_veryLight .fa-check { display: none; }
+
+/* ---------- Danger ---------- */
+.ipsButton_negative, .ipsButton_negative:visited { background: transparent !important; color: var(--vse-danger) !important; border-color: var(--vse-danger) !important; }
+.ipsButton_negative:hover, .ipsButton_negative:focus { background: var(--vse-danger) !important; color: var(--vse-on-accent) !important; }
+
+/* ---------- Text button ---------- */
+.ipsButton_link, .ipsButton_link--light, .ipsButton_link_secondary, .ipsButton_link:visited {
+  background: transparent !important; border-color: transparent !important;
+  color: var(--vse-link) !important; min-height: var(--vse-control-h-sm); padding: 0 8px !important;
+  border-radius: var(--vse-radius-xs) !important;
+}
+.ipsButton_link--light, .ipsButton_link_secondary, .ipsApp .ipsButton_link--light { color: var(--vse-text-muted) !important; }
+.ipsButton_link:hover, .ipsButton_link--light:hover, .ipsButton_link_secondary:hover { background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; }
+
+/* ---------- Sizes and modifiers ---------- */
+.ipsButton.ipsButton_verySmall, .ipsButton.ipsButton_small, .ipsButton.ipsButton_veryVerySmall {
+  min-height: var(--vse-control-h-sm); padding: 0 12px !important; font-size: var(--vse-fs-sm) !important;
+}
+.ipsButton.ipsButton_large, .ipsButton.ipsButton_veryLarge {
+  min-height: var(--vse-control-h-lg); padding: 0 24px !important; font-size: var(--vse-fs-body) !important;
+}
+.ipsButton.ipsButton_fullWidth { display: flex; width: 100%; }
+.ipsButton_disabled, .ipsButton[disabled] { opacity: .55; pointer-events: none; }
+
+/* ---------- Social sign-in (ghost, brand icon only) ---------- */
+.ipsSocial, .ipsButton.ipsSocial {
+  display: flex !important; justify-content: flex-start; gap: 10px; width: 100%;
+  min-height: var(--vse-control-h) !important; padding: 0 14px !important;
+  background: transparent !important; background-color: transparent !important;   /* beats the inline brand colour */
+  color: var(--vse-text) !important; border: 1px solid var(--vse-border-strong) !important;
+  line-height: 1.2 !important;
+}
+.ipsSocial:hover { background: var(--vse-hover-bg) !important; }
+.ipsSocial .ipsSocial_icon {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: 24px; min-width: 24px !important; height: 24px !important;
+  border-radius: var(--vse-radius-2xs) !important; font-size: 18px;
+}
+.ipsSocial:not(.ipsSocial_twitter):not(.ipsSocial_google) .ipsSocial_icon { background: transparent !important; }
+.ipsSocial .ipsSocial_text { display: inline !important; width: auto !important; font: 600 var(--vse-fs-ui)/1.2 var(--vse-font) !important; text-align: left; }
+.ipsSocial_facebook .ipsSocial_icon { color: #1877f2; }
+.brilliantdiscord_discordButton .ipsSocial_icon { color: #5865f2; }
+.ipsSocial_microsoft .ipsSocial_icon, .ipsSocial_internal .ipsSocial_icon { color: #008b00; }
+.ipsSocial_linkedIn .ipsSocial_icon { color: #0a66c2; }
+/* X and Google ship their logo as an image on a black / white tile: keep the tile, just smaller */
+.ipsSocial_twitter .ipsSocial_icon, .ipsSocial_google .ipsSocial_icon { background-size: 14px 14px !important; }
+
+/* ---------- Toolbar (.ipsButtonBar / .ipsButtonRow) ---------- */
+.ipsButtonBar {
+  background: var(--vse-surface-2) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm) !important; padding: 6px !important;
+}
+.ipsBox > .ipsButtonBar { margin: 8px; }
+.ipsButtonRow { gap: 4px; border-radius: 0 !important; }
+.ipsButtonRow::before { display: none !important; }
+.ipsButtonRow li > a, .ipsButtonRow li > button, .ipsButtonRow li > span,
+.ipsButtonBar .ipsButtonRow li > a, .ipsButtonBar .ipsButtonRow li > button, .ipsButtonBar .ipsButtonRow li > span {
+  display: inline-flex !important; align-items: center; gap: 6px;
+  height: var(--vse-control-h-sm); padding: 0 12px !important; box-sizing: border-box;
+  background: transparent !important; color: var(--vse-text) !important;
+  font: 600 var(--vse-fs-sm)/1 var(--vse-font) !important; text-transform: none !important;
+  border: 1px solid transparent !important; border-radius: var(--vse-radius-xs) !important; text-decoration: none !important;
+  transition: background-color .15s;
+}
+.ipsButtonRow li > a:hover, .ipsButtonRow li > button:hover { background: var(--vse-hover-bg) !important; }
+.ipsButtonRow li > a.ipsButtonRow_active, .ipsButtonRow li > button.ipsButtonRow_active,
+.ipsButtonBar .ipsButtonRow li > a.ipsButtonRow_active { background: var(--vse-accent-soft) !important; color: var(--vse-text) !important; }
+.ipsButtonRow li > span.ipsButtonRow_noBackground { background: transparent !important; }
+.ipsButtonRow li .ipsIcon { top: 0 !important; }
+
+/* ---------- Tabs ---------- */
+.ipsTabs {
+  background: transparent !important; color: var(--vse-text-muted) !important;
+  border-bottom: 1px solid var(--vse-border) !important; padding: 8px 8px 0 !important;
+}
+.ipsTabs_panels, .ipsTabs_panel, .ipsWidget.ipsWidget_horizontal .ipsTabs_panel { background: transparent !important; color: var(--vse-text); }
+.ipsTabs_item, a.ipsTabs_item {
+  color: var(--vse-text-muted) !important; font: 600 var(--vse-fs-ui)/1.4 var(--vse-font) !important;
+  padding: 10px 16px !important; margin-bottom: -1px;
+  background: transparent !important;
+  border: 0 !important; border-bottom: 3px solid transparent !important;
+  border-radius: var(--vse-radius-sm) var(--vse-radius-sm) 0 0 !important;
+  text-decoration: none !important; transition: background-color .15s, color .15s;
+}
+.ipsTabs_item:not(.ipsTabs_activeItem):hover { background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; }
+.ipsTabs_item.ipsTabs_activeItem, .ipsTabs_item.ipsTabs_activeItem:hover, .ipsTabs_activeItem {
+  color: var(--vse-text) !important; background: var(--vse-accent-soft) !important;
+  border-bottom-color: var(--vse-tab-indicator) !important; font-weight: 600 !important;
+}
+.ipsWidget .ipsTabs_small .ipsTabs_item:not(.ipsTabs_activeItem) { border-bottom: 3px solid transparent !important; }
+
+/* ---------- Pagination ---------- */
+.ipsPagination { background: transparent !important; color: var(--vse-text) !important; gap: 4px; line-height: 1; font-size: var(--vse-fs-ui); }
+.ipsPagination a::before { display: none !important; }        /* IPS hover wash */
+.ipsPagination:not(.ipsPagination_mini) > li { margin: 0 !important; }
+.ipsPagination:not(.ipsPagination_mini) > li:not(.ipsPagination_pageJump) > a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 34px; height: 34px; padding: 0 10px !important; box-sizing: border-box;
+  color: var(--vse-text) !important; background: var(--vse-surface) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-xs) !important;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font); text-decoration: none !important; text-transform: none;
+  transition: background-color .15s;
+}
+.ipsPagination:not(.ipsPagination_mini) > li:not(.ipsPagination_pageJump) > a:hover { background: var(--vse-hover-bg) !important; }
+.ipsPagination_first > a, .ipsPagination_prev > a, .ipsPagination_next > a, .ipsPagination_last > a {
+  background: transparent !important; border-color: var(--vse-border-strong) !important; text-transform: none !important;
+}
+.ipsPagination .ipsPagination_page.ipsPagination_active a,
+.ipsButtonBar .ipsPagination .ipsPagination_page.ipsPagination_active a,
+.ipsPagination li.ipsPagination_active > a:hover {
+  background: var(--vse-accent) !important; color: var(--vse-on-accent) !important; border-color: var(--vse-accent) !important;
+}
+.ipsPagination .ipsPagination_pageJump, .ipsPagination .ipsPagination_pageJump a { color: var(--vse-text-muted) !important; font-weight: 500; }
+.ipsPagination:not(.ipsPagination_mini) { align-items: center; }   /* "Page 1 of 4" sat on the top edge */
+/* mini pager in topic rows: <span class="ipsPagination_page"><a>: text only, 24px, always visible */
+.ipsPagination.ipsPagination_mini { opacity: 1 !important; display: inline-flex; gap: 2px; vertical-align: middle; }
+.ipsPagination_mini .ipsPagination_page { display: inline; min-width: 0; height: auto; padding: 0; margin: 0 !important; background: none !important; border: 0 !important; }
+.ipsPagination.ipsPagination_mini a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 24px; padding: 0 6px !important; box-sizing: border-box;
+  color: var(--vse-text-muted) !important; font: 600 var(--vse-fs-sm)/1 var(--vse-font);
+  border-radius: var(--vse-radius-2xs); text-decoration: none !important;
+}
+.ipsPagination.ipsPagination_mini a:hover { background: var(--vse-hover-bg); color: var(--vse-text) !important; }
+
+/* Item pager ("Go to topic listing") */
+.ipsPager { background: transparent !important; color: var(--vse-text) !important; }
+.ipsPager_next a, .ipsPager_prev a { padding: 10px 2em !important; border-radius: var(--vse-radius-sm); color: var(--vse-text) !important; text-decoration: none !important; transition: background-color .15s; }
+.ipsPager_next a:hover, .ipsPager_prev a:hover { background: var(--vse-hover-bg); }
+.ipsPager_next a::after, .ipsPager_prev a::after { color: var(--vse-text-muted); font-size: 20px !important; }
+.ipsPager_type { color: var(--vse-text-muted); font-size: var(--vse-fs-sm) !important; }
+.ipsPager_title { font: 650 var(--vse-fs-body)/1.35 var(--vse-font); }
+
+/* =========================================================
+   5. CONTENT
+   ========================================================= */
+
+/* ---------- Typography (rich text: posts, CMS pages) ---------- */
+.ipsType_richText { color: var(--vse-text); font-size: var(--vse-fs-prose); line-height: 1.65 !important; }
+.ipsDataItem .ipsType_richText, .ipsStreamItem_snippet .ipsType_richText, .ipsStreamItem_snippet,
+.ipsMenu .ipsType_richText, .ipsHovercard .ipsType_richText {
+  font-size: var(--vse-fs-ui); line-height: 1.5 !important;
+}
+.ipsType_richText h2 { font-size: var(--vse-fs-h2); line-height: 1.3; font-weight: 650; margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--vse-border); }
+.ipsType_richText h3 { font-size: var(--vse-fs-h3); line-height: 1.35; font-weight: 650; margin: 20px 0 10px; }
+.ipsType_richText h4 { font-size: var(--vse-fs-body); font-weight: 650; }
+.ipsType_richText h2:first-child, .ipsType_richText h3:first-child { margin-top: 0; }
+.ipsType_richText ul, .ipsType_richText ol { padding-left: 24px; }
+.ipsType_richText li::marker { color: var(--vse-text-muted); }
+.ipsType_richText dt { font-weight: 600; }
+.ipsType_richText hr { margin: 24px 0; }
+.ipsType_richText table:not(.ipsTable) { border-collapse: collapse; border: 1px solid var(--vse-border); max-width: 100%; }
+.ipsType_richText table:not(.ipsTable) th, .ipsType_richText table:not(.ipsTable) td { border: 1px solid var(--vse-border); padding: 8px 12px; }
+.ipsType_richText table:not(.ipsTable) th { background: var(--vse-surface-3); font-size: var(--vse-fs-sm); font-weight: 650; }
+body[data-pagecontroller="privacy"] .ipsType_richText { text-align: left; }
+/* old CMS pull quotes */
+div.quote, div.compactQuote { background: var(--vse-accent-soft) !important; color: var(--vse-text) !important; }
+
+/* ---------- Quote ---------- */
+.ipsQuote, blockquote.ipsQuote {
+  background: var(--vse-surface-2) !important; color: var(--vse-text) !important;
+  border: 0 !important; border-left: 3px solid var(--vse-accent) !important;
+  border-radius: 0 var(--vse-radius-sm) var(--vse-radius-sm) 0 !important; padding: 10px 14px !important;
+}
+.ipsQuote_contents { background: transparent !important; border: 0 !important; }
+.ipsQuote_citation {
+  background: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important;
+  margin: -10px -14px 10px !important; padding: 8px 14px !important;
+  font: 600 var(--vse-fs-sm)/1.4 var(--vse-font) !important; border-radius: 0 var(--vse-radius-sm) 0 0;
+}
+.ipsQuote_citation.ipsQuote_closed { margin-bottom: -10px !important; border-radius: 0 var(--vse-radius-sm) var(--vse-radius-sm) 0; }
+.ipsQuote_citation a { color: inherit !important; }
+.ipsQuote_contents.ipsTruncate::after { background: linear-gradient(transparent, var(--vse-surface-2)) !important; }
+
+/* ---------- Code ---------- */
+code, .ipsType_richText code {
+  font: 13px var(--vse-font-mono); background: var(--vse-surface-3) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius-2xs); padding: 1px 5px;
+}
+pre, pre.ipsCode, pre.prettyprint, .ipsCode {
+  font: 13px/1.55 var(--vse-font-mono) !important;
+  background: var(--vse-surface-3) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-width: 1px !important;
+  border-radius: var(--vse-radius-sm) !important; padding: 12px 14px !important; overflow-x: auto;
+}
+pre code { background: none !important; border: 0 !important; padding: 0 !important; font-size: inherit; }
+.ipsQuote .ipsCode { background: var(--vse-surface-3) !important; }
+/* Google Prettify: token palette from the shared tokens, works in both themes */
+.prettyprint .pln, .ipsCode .pln { color: var(--vse-text) !important; }
+.prettyprint .pun, .prettyprint .opn, .prettyprint .clo, .ipsCode .pun, .ipsCode .opn, .ipsCode .clo { color: var(--vse-text-muted) !important; }
+.prettyprint .kwd, .prettyprint .tag, .ipsCode .kwd, .ipsCode .tag { color: var(--vse-info) !important; }
+.prettyprint .str, .prettyprint .atv, .ipsCode .str, .ipsCode .atv { color: var(--vse-success) !important; }
+.prettyprint .com, .ipsCode .com { color: var(--vse-text-muted) !important; font-style: italic; }
+.prettyprint .typ, .prettyprint .atn, .prettyprint .fun, .ipsCode .typ, .ipsCode .atn, .ipsCode .fun { color: var(--vse-warning) !important; }
+.prettyprint .lit, .prettyprint .dec, .prettyprint .var, .ipsCode .lit, .ipsCode .dec, .ipsCode .var { color: var(--vse-danger) !important; }
+
+/* ---------- Mention ---------- */
+a[data-mentionid], a[data-mentionid]:visited {
+  display: inline; padding: 0 6px !important; font-size: inherit !important; font-weight: 600;
+  background: var(--vse-accent-soft) !important; color: var(--vse-link) !important;
+  border-radius: var(--vse-radius-2xs) !important; text-decoration: none !important; filter: none !important;
+}
+a[data-mentionid]:hover { text-decoration: underline !important; text-underline-offset: 2px; filter: none !important; }
+
+/* ---------- Tags and topic prefix ---------- */
+.ipsTags .ipsTag, .ipsTag, .ipsTags a.ipsTag, ul.ipsTags a {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px !important; box-sizing: border-box;
+  background: var(--vse-surface-3) !important; background-image: none !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: 999px !important;
+  font: 500 var(--vse-fs-sm)/1 var(--vse-font) !important; text-decoration: none !important; opacity: 1 !important;
+  transition: background-color .15s;
+}
+.ipsTags .ipsTag:hover, ul.ipsTags a:hover { background: var(--vse-hover-bg) !important; }
+.ipsTag_prefix, a.ipsTag_prefix, .ipsTags .ipsTag_prefix {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px !important; box-sizing: border-box;
+  background: var(--vse-accent-soft) !important; background-image: none !important; color: var(--vse-link) !important;
+  border: 0 !important; border-radius: 999px !important; font: 600 12px/1 var(--vse-font) !important; vertical-align: middle;
+}
+.ipsTags a mark, .ipsTag_prefix mark { background: var(--vse-accent-soft) !important; color: inherit; }
+
+/* ---------- Badges ---------- */
+.ipsBadge {
+  --badge--background: var(--vse-surface-3); --badge--color: var(--vse-text-muted);
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 7px; box-sizing: border-box;
+  background: var(--badge--background) !important; color: var(--badge--color) !important;
+  border-radius: var(--vse-radius-2xs) !important; font: 600 12px/20px var(--vse-font) !important;
+}
+.ipsBadge_new, .ipsBadge_style1, .ipsBadge_recommended, .ipsBadge_popular, .ipsBadge_highlightedGroup, .ipsComment .ipsComment_authorBadge {
+  --badge--background: var(--vse-accent-soft); --badge--color: var(--vse-link);
+}
+.ipsBadge_positive, .ipsBadge_style4 { --badge--background: color-mix(in srgb, var(--vse-success) 14%, transparent); --badge--color: var(--vse-success); }
+.ipsBadge_negative, .ipsBadge_style5, .ipsBadge_warning, .ipsBadge_style3 { --badge--background: color-mix(in srgb, var(--vse-danger) 14%, transparent); --badge--color: var(--vse-danger); }
+.ipsBadge_style2 { --badge--background: color-mix(in srgb, var(--vse-info) 14%, transparent); --badge--color: var(--vse-info); }
+.ipsBadge_intermediary, .ipsBadge_style7 { --badge--background: color-mix(in srgb, var(--vse-warning) 14%, transparent); --badge--color: var(--vse-warning); }
+.ipsBadge_icon { width: 20px; padding: 0; justify-content: center; }
+.ipsRepBadge_positive, .cProfileRepScore_positive { color: var(--vse-success) !important; }
+.ipsRepBadge_neutral, .cProfileRepScore_neutral { color: var(--vse-text-muted) !important; }
+.ipsRepBadge_negative, .cProfileRepScore_negative { color: var(--vse-danger) !important; }
+/* comment/follower counters */
+.ipsCommentCount {
+  background: var(--vse-surface-3) !important; border-color: var(--vse-surface-3) !important; color: var(--vse-text) !important;
+  font: 600 var(--vse-fs-sm)/24px var(--vse-font) !important; min-width: 24px; border-radius: 999px !important;
+}
+.ipsCommentCount_hot { background: var(--vse-accent-soft) !important; border-color: transparent !important; color: var(--vse-link) !important; }
+.ipsFollow .ipsCommentCount { margin: 0 0 0 4px !important; line-height: 22px !important; }
+.ipsFollow .ipsCommentCount::before { display: none !important; }
+
+/* ---------- Avatar ---------- */
+.ipsUserPhoto { background: var(--vse-surface-3) !important; border-radius: 999px !important; opacity: 1 !important; }
+.ipsUserPhoto img, .ipsDataItem_lastPoster .ipsUserPhoto, .ipsUserPhoto_large { opacity: 1 !important; border-radius: 999px; }
+
+/* ---------- Comment / post ---------- */
+.ipsComment, .cPost, .ipsComment_content, .ipsComment_meta { background: transparent !important; color: var(--vse-text); border-color: var(--vse-border) !important; }
+article.ipsComment.ipsBox, .ipsComment.ipsBox { background: var(--vse-surface) !important; }
+article.ipsComment > .ipsColumn_fluid { background: transparent !important; }   /* custom.css cream post body */
+aside.ipsComment_author, aside.cAuthorPane {
+  background: var(--vse-surface-2) !important; color: var(--vse-text);
+  border-right: 1px solid var(--vse-border);
+  border-radius: calc(var(--vse-radius) - 1px) 0 0 calc(var(--vse-radius) - 1px);
+}
+h3.ipsComment_author { background: transparent !important; }    /* product reviews: a heading, not a pane */
+@media (min-width: 980px) {
+  article.cPost > aside.cAuthorPane.ipsColumn_medium { width: 160px !important; }
+}
+.cAuthorPane_author, .cAuthorPane_author a { color: var(--vse-text) !important; font-weight: 650; }
+.cAuthorPane_badge:not(.cAuthorPane_badge--rank) { background: var(--vse-accent) !important; color: var(--vse-on-accent) !important; border: 2px solid var(--vse-surface-2) !important; }
+.cAuthorPane_info, .cAuthorPane_stats { color: var(--vse-text-muted); }
+.ipsComment_header { border-bottom: 1px solid var(--vse-border); }
+.ipsComment_meta, .ipsComment_meta a, .ipsComment_tools a, .ipsItemControls a:not(.ipsButton) { color: var(--vse-text-muted) !important; text-decoration: none; }
+.ipsComment_tools a:hover, .ipsComment_meta a:hover, .ipsItemControls a:not(.ipsButton):hover { color: var(--vse-accent) !important; }
+.ipsItemControls { border-color: var(--vse-border) !important; }
+.ipsApp .ipsModerated:not(.ipsComment_selected):not(.ipsDataItem_selected), .ipsModerated {
+  background-color: color-mix(in srgb, var(--vse-warning) 10%, var(--vse-surface)) !important;
+}
+.ipsComment_selected, .ipsApp .ipsDataItem_selected { background-color: var(--vse-accent-soft) !important; }
+.ipsComposeArea_dummy, [data-ipseditor], .ipsApp .cke_wysiwyg_frame, .ipsApp .cke_wysiwyg_div { background: var(--vse-surface) !important; color: var(--vse-text); }
+.ipsApp .cke_top { background-color: var(--vse-surface-2) !important; border-color: var(--vse-border) !important; }
+/* CKEditor 4 (IPS skin): inner white panel, separators, combo text and the dark PNG icon sprite */
+.ipsApp .cke_inner { background: var(--vse-surface) !important; }
+.ipsApp .cke_toolbar_separator { background: var(--vse-border) !important; }
+.ipsApp .cke_combo_text { color: var(--vse-text-muted) !important; }
+.ipsApp .cke_combo_arrow, .ipsApp .cke_button_arrow { border-top-color: var(--vse-text-muted) !important; }
+.ipsApp a.cke_button, .ipsApp a.cke_combo_button { border-radius: 6px !important; }
+.ipsApp a.cke_button:not(.cke_button_disabled):hover, .ipsApp a.cke_combo_button:hover, .ipsApp .cke_combo_on a.cke_combo_button {
+  background: var(--vse-hover-bg) !important; border-color: transparent !important; box-shadow: none !important;
+}
+.ipsApp a.cke_button_on { background: var(--vse-accent-soft) !important; border-color: transparent !important; box-shadow: none !important; }
+:root[data-vse-theme="dark"] .ipsApp .cke_button_icon { filter: invert(1) hue-rotate(180deg) brightness(.9); }
+/* Editor frame: IPS paints it blue with a blue 4px ring on focus */
+.ipsComposeArea_editor > .ipsType_richText { border-color: var(--vse-border-strong) !important; border-radius: var(--vse-radius-sm); }
+.ipsComposeArea_editor > .ipsType_richText:focus-within { border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft) !important; }
+
+/* IPS switch (ipsToggle): same look as the mods toggle (track surface-3 / accent, knob muted / on-accent) */
+.ipsToggle { background: var(--vse-surface-3) !important; box-shadow: inset 0 0 0 1px var(--vse-border-strong) !important; }
+.ipsToggle > span { background: var(--vse-text-muted) !important; box-shadow: none !important; }
+.ipsToggle.ipsToggle_on { background: var(--vse-accent) !important; box-shadow: none !important; }
+.ipsToggle.ipsToggle_on > span { background: var(--vse-on-accent) !important; }
+.ipsToggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--vse-accent-soft) !important; }
+
+/* Messenger: IPS pulls the sidebar up -15px to merge it with the header; here they are separate cards */
+#elMessageSidebar { margin-top: 0 !important; }
+/* Buttons on the profile cover photo: a bit darker than IPS .5 so white text holds on light covers */
+.ipsButton_overlaid { background-color: rgba(0, 0, 0, .65) !important; }
+.ipsTopicMeta__item { background-color: var(--vse-surface-2) !important; }
+
+/* ---------- Reactions and rating ---------- */
+.ipsReact_reactCount > a, .ipsReact_reactCount > span {
+  display: inline-flex !important; align-items: center; height: 28px; box-sizing: border-box;
+  background: var(--vse-surface-2) !important; border: 1px solid var(--vse-border) !important;
+  border-radius: 999px !important; text-decoration: none !important;
+}
+.ipsReact_reactCount > a:hover { border-color: var(--vse-border-strong) !important; box-shadow: none !important; }
+.ipsReact_reactCount img { max-width: 16px !important; max-height: 16px !important; }
+.ipsReact_reactCount > span > span:last-child, .ipsReact_reactCount > a > span:last-child {
+  color: var(--vse-text) !important; font: 600 var(--vse-fs-sm)/26px var(--vse-font) !important;
+}
+.ipsReact_reactCountOnly { color: var(--vse-text); font-size: var(--vse-fs-sm) !important; }
+.ipsReact_blurb, .ipsReact_reactions { color: var(--vse-text-muted); }
+.ipsReact_types { background: var(--vse-surface) !important; border: 1px solid var(--vse-border); border-radius: var(--vse-radius-sm); box-shadow: var(--vse-shadow-hover) !important; }
+.ipsRating .ipsRating_on .fa-star, .ipsRating .ipsRating_half .fa-star-half:not(.fa-flip-horizontal),
+.ipsRating .ipsRating_mine .ipsRating_on .fa-star, .ipsRating .ipsRating_hover .fa-star { color: var(--vse-accent) !important; }
+.ipsRating .ipsRating_off .fa-star-o, .ipsRating .ipsRating_off .fa-star,
+.ipsRating .ipsRating_half .fa-star-half.fa-flip-horizontal { color: var(--vse-border-strong) !important; opacity: 1 !important; }
+.ipsRating .ipsRating_hover .fa-star { transform: none !important; }
+.ipsRating.ipsRating_large { font-size: 16px; }
+
+/* ---------- Data rows (forum index, topic lists, CMS listings) ---------- */
+ol.ipsDataList, .ipsDataList, .ipsDataItem, .ipsDataItem_main, .ipsDataItem_stats, .ipsDataItem_lastPoster,
+li.cForumRow.ipsDataItem, .cTopicList .ipsDataItem,
+.ipsDataList_readStatus .ipsDataItem:not(.ipsDataItem_unread):not(.ipsDataItem_selected):not(.ipsModerated) {
+  background: transparent !important; color: var(--vse-text);
+}
+.ipsDataItem { border-color: var(--vse-border) !important; transition: background-color .15s; }
+.ipsDataItem:hover, .ipsDataList_readStatus .ipsDataItem:not(.ipsDataItem_unread):not(.ipsDataItem_selected):not(.ipsModerated):hover { background: var(--vse-hover-bg) !important; }
+.ipsDataItem_main, .ipsDataItem_stats, .ipsDataItem_lastPoster, .ipsDataItem_generic, .ipsDataItem_modCheck, .ipsDataItem_icon {
+  padding-top: 12px !important; padding-bottom: 12px !important;
+}
+.ipsDataItem > :first-child { padding-left: 16px !important; }
+.ipsDataItem > :last-child { padding-right: 16px !important; }
+.ipsDataItem_title { font: 650 var(--vse-fs-body)/1.35 var(--vse-font) !important; }
+.ipsDataItem_title a { color: var(--vse-text) !important; text-decoration: none; }
+.ipsDataItem_title a:hover { color: var(--vse-accent) !important; }
+.ipsDataItem_unread .ipsDataItem_title { font-weight: 700 !important; }
+.ipsDataItem_unread .ipsDataItem_title > a:first-of-type::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: middle;
+  border-radius: 999px; background: var(--vse-accent);
+}
+.ipsDataItem_meta, .ipsDataItem_meta a, .ipsDataItem_stats_type, .ipsDataItem_lastPoster .ipsType_light { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+.ipsDataItem_stats { font-size: var(--vse-fs-sm); }
+.ipsDataItem_stats_number { color: var(--vse-text) !important; font-weight: 600; }
+.ipsDataItem_subList a { color: var(--vse-text-muted) !important; }
+.ipsDataItem_subList a:hover { color: var(--vse-accent) !important; }
+.cMessage.ipsDataItem_unread { background: var(--vse-accent-soft) !important; }
+.cMessage_active { background: var(--vse-hover-bg) !important; }
+/* forum status icons: olive circle -> accent-soft; read = neutral */
+.ipsItemStatus:not(.ipsItemStatus_large) { color: var(--vse-accent) !important; }
+.ipsItemStatus.ipsItemStatus_large { background: var(--vse-accent-soft) !important; color: var(--vse-accent) !important; }
+.ipsItemStatus.ipsItemStatus_large.ipsItemStatus_read, .ipsItemStatus.ipsItemStatus_read {
+  opacity: 1 !important; background: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important;
+}
+.ipsItemStatus.ipsItemStatus_read:not(.ipsItemStatus_large) { background: none !important; }
+
+/* Activity stream (search results, profile activity) */
+.ipsStreamItem, .ipsStreamItem.ipsAreaBackground_reset {
+  background: var(--vse-surface) !important; color: var(--vse-text);
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius) !important; box-shadow: var(--vse-shadow) !important;
+}
+.ipsStreamItem_contentType, .ipsStreamItem_status, .ipsStreamItem_meta { color: var(--vse-text-muted) !important; }
+.ipsStreamItem_title { font-weight: 650; }
+.ipsStreamItem_title a { color: var(--vse-text) !important; }
+.ipsStreamItem_title a:hover { color: var(--vse-accent) !important; }
+
+/* ---------- Content cards ---------- */
+.cBlog_grid_item, .cNexusProduct, .cNexusCategoryBlock {
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius) !important;
+  background-color: var(--vse-surface) !important; box-shadow: var(--vse-shadow);
+  transition: box-shadow .15s, border-color .15s; transform: none !important;
+}
+.cBlog_grid_item:hover, .cNexusProduct:hover, .cNexusCategoryBlock:hover { box-shadow: var(--vse-shadow-hover) !important; border-color: var(--vse-border-strong) !important; }
+.cBlog_grid_item__image { border-radius: calc(var(--vse-radius) - 1px) calc(var(--vse-radius) - 1px) 0 0; }
+.cBlog_grid_catBadge { background: var(--vse-accent) !important; color: var(--vse-on-accent) !important; border-radius: var(--vse-radius-2xs); }
+.cBlog_grid_item__title { font: 650 var(--vse-fs-body)/1.35 var(--vse-font); }
+.cBlog_grid_item__snippet, .cBlog_grid_item__stats { color: var(--vse-text-muted); font-size: var(--vse-fs-sm); }
+/* Devlog listing: entries separated by a hairline */
+article.cCmsCategoryFeaturedEntry + article.cCmsCategoryFeaturedEntry { border-top: 1px solid var(--vse-border); padding-top: 20px; }
+/* Home feature list icons are dark line PNGs: lighten them in dark mode without touching the heading text */
+:root[data-vse-theme="dark"] .fpIcon { position: relative; background-image: none !important; }
+:root[data-vse-theme="dark"] .fpIcon::before {
+  content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px;
+  background: no-repeat left top / contain; filter: var(--vse-icon-filter);
+}
+:root[data-vse-theme="dark"] .fpIcon.ethical::before { background-image: url(https://media.vintagestory.at/monthly_2022_05/Page-Ethical.png.a913faa80fafbe33f5e67f08595b5e90.png); }
+:root[data-vse-theme="dark"] .fpIcon.handmade::before { background-image: url(https://media.vintagestory.at/monthly_2022_05/Page-Handmade.png.830b5d2dee0566c31f9542896a93b8aa.png); }
+:root[data-vse-theme="dark"] .fpIcon.social::before { background-image: url(https://media.vintagestory.at/monthly_2022_05/Page-Social.png.b5dd0c959afc46a60347b138dbc5e5f5.png); }
+:root[data-vse-theme="dark"] .fpIcon.open::before { background-image: url(https://media.vintagestory.at/monthly_2022_05/Page-Open.png.5aafc8bafc577b592be465152aaa6b86.png); }
+.ipsNoThumb { background-color: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important; }
+
+/* ---------- Store ---------- */
+.cNexusCategoryBlock { overflow: hidden; }       /* an image tile: no menus inside */
+.cNexusCategoryBlock > a::before { background: linear-gradient(transparent, rgba(0, 0, 0, .65)) !important; }
+.cNexusCategoryBlock .ipsType_sectionHead { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.cNexusProduct { padding: 12px 14px; }
+.cNexusProduct_title { font: 650 var(--vse-fs-body)/1.35 var(--vse-font) !important; color: var(--vse-text) !important; }
+.cNexusPrice, .ipsStream_price .cNexusPrice { color: var(--vse-text) !important; }
+.cNexusProduct_header .cNexusPrice { font-size: 22px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+.cNexusPrice s, .ipsStream_price .cNexusPrice s { color: var(--vse-text-muted) !important; font-weight: 400; }
+.cNexusPrice_tax { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm) !important; }
+.cNexusProduct_primaryImage img { border-radius: var(--vse-radius-sm); }
+.cNexusPurchaseList .cNexusPurchaseList_image { background-color: var(--vse-surface-3) !important; }
+
+/* ---------- Tables ---------- */
+table.ipsTable, .ipsTable, .ipsTable th, .ipsTable td { color: var(--vse-text); border-color: var(--vse-border) !important; background: transparent; }
+.ipsTable th { background: var(--vse-surface-3) !important; font-size: var(--vse-fs-sm); font-weight: 650; }
+.ipsTable td, .ipsTable th { padding: 8px 12px; }
+
+/* =========================================================
+   6. FORMS
+   ========================================================= */
+
+/* ---------- Input ---------- */
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"],
+input[type="url"], input[type="tel"], input[type="date"], input[type="datetime-local"], input[type="time"], textarea, select,
+.ipsField_select, .ipsApp .ipsField_autocomplete, .ipsApp .ipsField_dummy, .ipsField__checkboxOverflow--active {
+  background-color: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border-strong) !important; border-radius: var(--vse-radius-sm) !important;
+  box-shadow: none !important; font-family: inherit; font-size: var(--vse-fs-body);
+}
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"],
+input[type="url"], input[type="tel"], input[type="date"], input[type="datetime-local"], input[type="time"], select {
+  min-height: var(--vse-control-h); padding: 0 12px; box-sizing: border-box;
+}
+textarea { padding: 10px 12px; min-height: 6.5em; }
+textarea.g-recaptcha-response { min-height: 0; }
+input:focus, textarea:focus, select:focus { outline: none !important; border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft) !important; }
+::placeholder { color: var(--vse-text-muted); opacity: 1; }
+label, .ipsFieldRow_label { color: var(--vse-text); }
+.ipsForm_vertical .ipsFieldRow_label { font: 600 var(--vse-fs-sm)/1.4 var(--vse-font); }
+.ipsFieldRow_desc, .ipsForm_meterAdvice { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+.ipsFieldRow_required { color: var(--vse-danger) !important; font-size: 12px !important; font-weight: 600; text-transform: none !important; }
+.ipsForm_horizontal .ipsFieldRow_required { font-size: 0 !important; }
+.ipsForm_horizontal .ipsFieldRow_required::before { color: var(--vse-danger) !important; }
+.ipsFieldRow_error input, .ipsFieldRow_error textarea, .ipsFieldRow_error select, input.ipsField_error, .ipsFieldRow_error .ipsField_dummy {
+  background-color: var(--vse-surface) !important; border-color: var(--vse-danger) !important;
+}
+.ipsType_warning, .ipsFieldRow_error .ipsType_warning { color: var(--vse-danger) !important; font-size: var(--vse-fs-sm); }
+.g-recaptcha, [data-ipsCaptcha] { margin: 12px 0; }
+
+/* ---------- Select ---------- */
+select, .ipsField_select {
+  appearance: none; -webkit-appearance: none; padding-right: 32px !important;
+  background-image: linear-gradient(45deg, transparent 50%, var(--vse-text-muted) 50%), linear-gradient(135deg, var(--vse-text-muted) 50%, transparent 50%) !important;
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50% !important;
+  background-size: 5px 5px !important; background-repeat: no-repeat !important;
+}
+select[multiple] { background-image: none !important; padding-right: 12px !important; }
+.ipsSelectTree {
+  min-height: var(--vse-control-h); box-sizing: border-box;
+  background: var(--vse-surface) !important; color: var(--vse-text);
+  border: 1px solid var(--vse-border-strong) !important; border-radius: var(--vse-radius-sm) !important;
+}
+.ipsSelectTree_placeholder, .ipsSelectTree_expand { color: var(--vse-text-muted) !important; }
+.ipsSelectTree_nodes {
+  background: var(--vse-surface) !important; color: var(--vse-text);
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm) !important; box-shadow: var(--vse-shadow-hover) !important;
+}
+.ipsSelectTree_item { border-radius: var(--vse-radius-2xs); }
+.ipsSelectTree_item:hover { background: var(--vse-hover-bg) !important; }
+.ipsSelectTree_itemDisabled { color: var(--vse-text-muted) !important; }
+.cToken, .ipsSelectTree [data-role="tokenList"] .cToken {
+  background: var(--vse-accent-soft) !important; background-image: none !important; color: var(--vse-text) !important;
+  border-radius: 999px !important; font: 500 var(--vse-fs-sm)/26px var(--vse-font); padding: 0 10px;
+}
+
+/* ---------- Checkbox / radio (.ipsCustomInput draws the box on its <span>) ---------- */
+.ipsCustomInput { width: 18px !important; height: 18px !important; }
+.ipsCustomInput > span {
+  background: var(--vse-surface) !important; border: 1.5px solid var(--vse-border-strong) !important;
+  transition: background-color .15s, border-color .15s;
+}
+.ipsCustomInput input[type="checkbox"] + span { border-radius: 5px !important; }
+.ipsCustomInput input[type="radio"] + span { border-radius: 999px !important; }
+.ipsCustomInput input:hover:not(:disabled):not(:checked) + span { border-color: var(--vse-accent) !important; }
+.ipsCustomInput input:checked + span, .ipsCustomInput input:active:not(:disabled) + span {
+  background: var(--vse-accent) !important; border-color: var(--vse-accent) !important; color: var(--vse-on-accent) !important;
+}
+.ipsCustomInput input[type="checkbox"]:checked + span::after { font-size: 11px !important; color: var(--vse-on-accent); }
+.ipsCustomInput input[type="radio"]:checked + span::after {
+  width: 8px !important; height: 8px !important; top: 50% !important; left: 50% !important; margin: -4px 0 0 -4px;
+  background: var(--vse-on-accent) !important;
+}
+.ipsCustomInput input:focus-visible + span { box-shadow: 0 0 0 3px var(--vse-accent-soft); border-color: var(--vse-accent) !important; }
+.ipsFieldRow_checkbox .ipsFieldRow_content, .ipsFieldRow_inlineCheckbox { font-size: var(--vse-fs-ui); }
+
+/* ---------- Filter panel (advanced search) ---------- */
+#elSearchFilters .cSearchMainBar, .cSearchWrapper { background: transparent !important; }
+.cSearchPretendButton { background: transparent !important; color: var(--vse-text-muted) !important; border: 0 !important; }
+.cSearchPretendButton:hover { color: var(--vse-accent) !important; }
+#elMainSearchInput { min-height: var(--vse-control-h-lg) !important; font-size: var(--vse-fs-body) !important; }
+.cStreamForm_title { font: 650 var(--vse-fs-ui)/1.4 var(--vse-font); color: var(--vse-text); }
+.ipsType_brandedLinks a, [data-role="hints"] { color: var(--vse-text-muted) !important; }
+#elSearchFilters .ipsFieldRow_desc { color: var(--vse-text-muted) !important; }
+
+/* =========================================================
+   7. FEEDBACK
+   ========================================================= */
+
+/* ---------- Alerts (.ipsMessage) ---------- */
+.ipsMessage, .ipsAnnouncement {
+  --vse-alert: var(--vse-info);
+  background: color-mix(in srgb, var(--vse-alert) 12%, var(--vse-surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--vse-alert) 35%, transparent) !important;
+  border-radius: var(--vse-radius-sm) !important; box-shadow: none !important;
+  color: var(--vse-text) !important; font-size: var(--vse-fs-ui);
+}
+.ipsMessage_success { --vse-alert: var(--vse-success); }
+
+/* Progress bars (profile completion on /settings, rank bar in the user menu): no IPS lime/blue */
+.ipsProgressBar { background: var(--vse-surface-3) !important; border-radius: 999px !important; box-shadow: none !important; overflow: hidden; }
+.ipsProgressBar_progress {
+  background: var(--vse-accent) !important; background-image: none !important;
+  color: var(--vse-on-accent) !important; font-weight: 600 !important; text-shadow: none !important;
+  border-radius: 999px !important;
+}
+.ipsMessage_warning { --vse-alert: var(--vse-warning); }
+.ipsMessage_error { --vse-alert: var(--vse-danger); }
+.ipsMessage::before { color: var(--vse-alert); font-size: 18px !important; }
+.ipsMessage_title { font: 650 var(--vse-fs-ui)/1.3 var(--vse-font) !important; color: var(--vse-text) !important; }
+.ipsMessage a:not(.ipsUserPhoto):not(.ipsButton) { color: var(--vse-link) !important; border-bottom-color: currentColor !important; }
+.ipsMessage_code { background: var(--vse-surface-3) !important; color: var(--vse-text) !important; }
+.cContentMessage a[data-mentionid] { background: var(--vse-accent-soft) !important; }
+
+/* ---------- Empty and error states ---------- */
+.ipsEmptyMessage, .ipsBox.ipsPad.ipsType_center.ipsType_large.ipsType_light { color: var(--vse-text-muted) !important; }
+.ipsBox_alt .ipsType_huge, #elError .ipsType_huge { font-size: 40px !important; color: var(--vse-text-muted) !important; }
+.ipsBox_alt .ipsType_veryLarge, #elError h1, #elError .ipsType_veryLarge { font: 650 var(--vse-fs-h3)/1.35 var(--vse-font) !important; color: var(--vse-text) !important; }
+#elErrorMessage { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-ui); max-width: 420px; margin-left: auto; margin-right: auto; }
+#elError > .ipsType_light, #elError > p { font-size: var(--vse-fs-sm); color: var(--vse-text-muted) !important; }
+
+/* =========================================================
+   8. MEDIA
+   ========================================================= */
+
+/* ---------- Images ---------- */
+.ipsType_richText img.ipsImage, a.ipsAttachLink_image img, img.ipsImage_thumbnailed {
+  max-width: 100%; height: auto; border-radius: var(--vse-radius-sm);
+}
+img.ipsImage_thumbnailed { border: 1px solid var(--vse-border); transition: border-color .15s; }
+a.ipsAttachLink_image:hover img, a.ipsAttachLink:hover img.ipsImage_thumbnailed { border-color: var(--vse-border-strong); }
+.ipsType_richText img.ipsEmoji, .ipsType_richText img[data-emoticon] { border-radius: 0; border: 0; }
+
+/* ---------- Video ---------- */
+.ipsEmbeddedVideo, video.ipsEmbeddedVideo, .ipsEmbeddedVideo iframe, iframe[data-embed-src],
+.cWidgetContainer iframe, #elCmsPageWrap iframe, video[class~="800maxwidth"] {
+  border-radius: var(--vse-radius); max-width: 100%;
+}
+.ipsEmbeddedVideo { overflow: hidden; }
+
+/* =========================================================
+   DARK THEME: inline colours pasted into user content
+   ========================================================= */
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color:#fff"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color: #fff"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background:#fff"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color:white"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color: white"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color:rgb(255,255,255)"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color:rgb(255, 255, 255)"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="background-color: rgb(255, 255, 255)"] { background: var(--vse-surface-2) !important; }
+:root[data-vse-theme="dark"] .ipsType_richText [style*="color:#000"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="color: #000"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="color:black"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="color:rgb(0,0,0)"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="color:rgb(0, 0, 0)"],
+:root[data-vse-theme="dark"] .ipsType_richText [style*="color: rgb(0, 0, 0)"] { color: var(--vse-text) !important; }
+
+/* =========================================================
+   RESPONSIVE + MOTION
+   ========================================================= */
+@media (max-width: 1199px) {
+  /* IPS moves items into "More" by its own (narrower) widths; with 14px padding "More" wrapped to a second row at ~1000px */
+  .ipsNavBar_primary > ul > li > a { padding: 0 10px !important; }
+}
+@media (max-width: 979px) {
+  #ipsLayout_header > header .ipsLayout_container { height: auto !important; min-height: 0 !important; padding: 8px 12px; }
+  /* Our display:flex beat IPS's ipsResponsive_showDesktop: the desktop user bar overflowed the phone header
+     (horizontal scroll). On phones IPS puts these links in the mobile menu. */
+  #elUserNav.ipsResponsive_showDesktop { display: none !important; }
+  /* custom.css moves the logo to top:-45px below 980px, off screen (also on the original site): keep it in the row */
+  a.mainlogo { position: static !important; flex: 0 0 auto; }
+  a.mainlogo img { max-height: 36px; }
+  #ipsLayout_header > header > .ipsLayout_container > div:first-child { gap: 12px; min-width: 0; }
+  #ipsLayout_body { padding-left: 16px !important; padding-right: 16px !important; }
+  .ipsResponsive_pull { margin-left: 0 !important; margin-right: 0 !important; }
+  .elMobileDrawer__rank { box-sizing: border-box !important; }   /* fixed rank box was 340px in a 320px drawer: stuck out 20px */   /* IPS pulls boxes 10px into the gutter: ragged edges next to our 16px padding */
+  aside.ipsComment_author, aside.cAuthorPane { border-right: 0; border-bottom: 1px solid var(--vse-border); border-radius: calc(var(--vse-radius) - 1px) calc(var(--vse-radius) - 1px) 0 0; }
+}
+@media (max-width: 480px) {
+  /* logo + five social icons + the menu button do not fit a phone row: the menu button went off screen */
+  #ipsLayout_header .social { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .ipsButton, .ipsDataItem, .ipsTabs_item, .ipsSideMenu_item a, .social li, .social li a,
+  .ipsNavBar_primary > ul > li > a, ul.ipsNavBar_secondary > li > a, #elUserNav > li > a,
+  .cBlog_grid_item, .cNexusProduct, .cNexusCategoryBlock, .ipsCustomInput > span, .ipsPager_next a, .ipsPager_prev a {
+    transition: none !important;
+  }
+}

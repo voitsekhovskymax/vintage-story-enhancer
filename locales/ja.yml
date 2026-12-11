@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: vintagestory.at の非公式 UI/UX 改善 - MOD データベース、Wiki、アカウントページ。
+
+theme:
+  toggle: テーマを変更
+  auto: テーマ：システム
+  light: テーマ：ライト
+  dark: テーマ：ダーク
+  autoShort: システム
+  lightShort: ライト
+  darkShort: ダーク
+
+common:
+  backToTop: ページの先頭へ
+  searchHint: / キーで検索
+  copied: リンクをコピーしました
+  copyLink: このセクションへのリンクをコピー
+
+mods:
+  searchPlaceholder: MOD を検索…（/ キー）
+  filters: フィルター
+  collapse: 折りたたむ
+  reset: リセット
+  resetTitle: すべてのフィルターを解除
+  sortToggle: クリックで並び順を反転
+  activeFilters: 適用中のフィルター
+  tagsMore: 他 $1 件
+  tagsLess: 表示を減らす
+  gvMatch: $1 対応
+  gvBranch: $1 対応（$2 の表記なし）
+  gvBranchTitle: おそらく動作します
+  gvOther: $1 には非対応
+  gvOtherShort: $1 非対応
+  gvLatestFor: $1 の最新版：
+  gvOnly: $1 のみ
+  fuUpdated: 更新あり
+  fuUpdatedTitle: 前回この MOD を開いてから新しいリリースがあります
+  fuWas: 以前は $1
+  fuWhatsNew: 更新内容
+  fuMarkAll: すべて既読にする
+  mlCopy: MOD リストをコピー
+  mlCopyShort: コピー
+  mlCommands: サーバーコマンド
+  mlCommandsHint: サーバーチャット用の /moddb install 行
+  mlReadable: 読みやすいリスト
+  mlReadableHint: 名前、バージョン、リンク
+  mlResolving: MOD を確認中 $1/$2…
+  mlNoVersion: 最新のゲームバージョンが不明です。後でもう一度お試しください
+  mlCopied: $1 件の MOD をコピーしました
+  mlCopiedSome: $2 件中 $1 件の MOD をコピーしました。残りは $3 向けのリリースがありません
+  mlCopyFailed: クリップボードにコピーできませんでした
+  packTitle: テストパック
+  packOpen: テストパックを開く
+  packAdd: テストパックに追加
+  packIn: テストパックに追加済み
+  packRemove: テストパックから削除
+  packClose: 閉じる
+  packEmpty: テストパックは空です。MOD カードや MOD ページの + で MOD を追加できます。
+  packChecking: 確認中…
+  packNoReleases: リリースはまだありません
+  packLoadFailed: この MOD を読み込めませんでした
+  packClear: クリア
+  packClearConfirm: $1 件の MOD をすべて削除しますか？
+  packClearYes: すべてクリア
+  packClearNo: キャンセル
+  gvOnlyTitle: 最新の安定版ゲーム（$1）向けにリリースされた MOD のみ表示
+  hideMod: この MOD を非表示
+  hideUnhide: この MOD を再表示
+  hideUnhideAuthor: 作者ごと非表示になっています。クリックするとこの作者の MOD を再表示します
+  hideAuthor: $1 の MOD をすべて非表示
+  hideAuthorUndo: $1 の MOD を再表示
+  hideShow: $1 件を非表示中 · 表示
+  hideHideAgain: $1 件を再び非表示
+
+www:
+  searchPlaceholder: 検索…（/ キー）
+
+wiki:
+  searchPlaceholder: Wiki を検索（/ キー）
+  wlAvailable: このページには $1 版があります。
+  wlAvailablePct: このページには $1 版があります（翻訳率 $2%）。
+  wlOpen: 開く
+  wlAlways: 常に開く
+  wlAlwaysTitle: 翻訳が 90% 以上完了していれば、この言語のページを自動で開く
+  wlDismiss: このページでは表示しない
+
+qs:
+  title: クイック検索
+  placeholder: Wiki、MOD、フォーラムを検索
+  hint: "↑ ↓ 移動 · Enter 開く · Ctrl/⌘+Enter 新しいタブ · Esc 閉じる"
+  groupLinks: 移動
+  groupWiki: Wiki
+  groupMods: MOD DB
+  groupMore: すべてを検索
+  loading: 検索中…
+  none: 見つかりませんでした
+  searchWiki: Wiki で「$1」を検索
+  searchMods: 「$1」に一致するすべての MOD
+  searchForum: フォーラムで「$1」を検索
+  linkMods: MOD データベース
+  linkWiki: Wiki メインページ
+  linkForum: フォーラム
+  linkVersions: ゲームのバージョン履歴
+  linkAccount: アカウントページ
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: vintagestory.at をもっと便利に
+  appearance: 外観
+  sites: サイト
+  features: 機能
+  siteWww: メインサイトとフォーラム
+  siteMods: MOD データベース
+  siteWiki: Wiki
+  siteAccount: アカウントページ
+  featShortcuts: キーボードショートカット（/ で検索）
+  featBackToTop: 「ページの先頭へ」ボタン
+  featHeadingLinks: Wiki の見出しにリンクコピーボタン
+  featNavIcons: ナビゲーションのアイコン
+  featGameVersion: MOD DB でゲームバージョンを案内
+  featWikiPreviews: Wiki のリンクプレビュー
+  featModLists: MOD リスト：フォロー中の MOD のコピー、テストパック
+  featFollowedUpdates: 更新されたフォロー中の MOD に印を付ける
+  featHideMods: MOD DB で MOD や作者を非表示
+  featStickyTables: Wiki の長い表で見出し行を固定
+  featWikiLanguage: Wiki ページをあなたの言語で提案
+  featQuickSearch: クイック検索：Ctrl+K / ⌘K
+  featGameUpdates: ゲームの新バージョンを通知
+  featNotifyBadge: ツールバーボタンに未読通知を表示
+  wikiLangSet: 言語：$1
+  wikiLangAuto: 言語：$1（自動で開く）
+  wikiLangReset: リセット
+  gameUpdateTitle: Vintage Story $1 がリリースされました
+  gameUpdateOpen: 更新内容
+  gameUpdateDismiss: OK
+  notifications: 通知
+  notifyForum: フォーラムの通知
+  notifyInbox: フォーラムのメッセージ
+  notifyMods: MOD DB の通知
+  notifyHint: 件数はあなたが開いたページから取得します。拡張機能が自分で確認しに行くことはありません。
+  hidden: MOD DB で非表示
+  hiddenAuthor: $1 のすべての MOD
+  hiddenRemove: 再表示
+  statsLabel: 匿名の利用統計
+  statsSub: どの機能が使われているかだけ。ページ、名前、検索内容は含みません。
+  privacy: プライバシーと統計
+  statsDetails: 詳細
+  latestStable: 最新の安定版ゲーム：$1
+  reloadHint: サイトへの変更はページを再読み込みすると反映されます。
+  open: 開く
+  version: バージョン $1
+
+privacy:
+  title: プライバシーと統計
+  welcomeTitle: Vintage Story Enhancer をインストールしました
+  welcomeBody: vintagestory.at、MOD DB、Wiki を開くと、改善機能が自動で有効になります。すべての設定は拡張機能のツールバーボタンから開けます。
+  askTitle: Vintage Story Enhancer の改善に協力しませんか？
+  askBody: 許可いただくと、拡張機能は匿名の利用統計（どの機能がどのくらいの頻度で使われているかなど）を送信します。あなたが読んだ内容、検索した内容、書いた内容は決して送信しません。この設定はここまたはポップアップでいつでも変更できます。
+  allow: 統計を許可
+  deny: 許可しない
+  answered: ありがとうございます！この設定は下でいつでも変更できます。
+  toggle: 匿名の利用統計を送信
+  statusOn: オン：匿名のイベントが送信されます。
+  statusOff: オフ：何も送信されません。
+  notConfigured: このビルドには統計サーバーが設定されていないため、統計をオンにしても何も送信されません。
+  howTitle: 仕組み
+  how1: 統計はプライバシー重視の解析サービス Umami（$1）に送られます。Cookie なし、広告プロファイルなし、ユーザー ID なし。
+  how2: イベントは拡張機能のバックグラウンドスクリプトが送信します。データがブラウザーの外に出る前に、ページのアドレスとタイトルは削除されます。
+  how3: 統計はあなたが許可するまでオフのままです。オフにすると直ちに送信を停止します。
+  how4: それ以外のすべて（設定、非表示の MOD、テストパック、確認済みの MOD バージョン、Wiki の言語）はブラウザーの拡張機能ストレージに保存されたままです。
+  neverTitle: 決して送信しないもの
+  never1: ページのアドレス、ページのタイトル、検索内容
+  never2: MOD 名、ユーザー名、あなたのアカウントやメールアドレス
+  never3: サイト上で入力した内容すべて
+  never4: 永続的なユーザー ID
+  alwaysTitle: すべてのイベントとともに送信されるもの
+  sentVersion: 拡張機能のバージョン
+  sentBrowser: ブラウザーとそのバージョン
+  sentOs: OS とプロセッサーの種類
+  sentLanguage: ブラウザーの言語
+  sentUrl: どのサイトかのみ（ページは決して送信しません）
+  eventsTitle: すべてのイベント
+  eventsIntro: これがすべてのイベントの一覧です。拡張機能はここにないイベントを送信できません。
+  colEvent: イベント
+  colWhen: タイミング
+  colData: データ
+  areaExtension: 拡張機能
+  areaSearch: クイック検索
+  areaUpdates: 更新と通知
+  areaMods: MOD DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: 匿名統計をオンにしたとき（同意した直後に 1 回だけ送信）。
+  extension_updated: 拡張機能が新しいバージョンに更新されたとき。
+  popup_opened: 拡張機能のポップアップを開いたとき。
+  setting_changed: ポップアップで設定を変更したとき。
+  site_active: 拡張機能が有効な状態で対象サイトのいずれかを開いたとき（サイトごとに 1 日 1 回まで）。
+  theme_toggled: サイト上でテーマボタンを使ったとき。
+  search_shortcut_used: / を押してサイトの検索ボックスに移動したとき。
+  back_to_top_clicked: 「ページの先頭へ」ボタンを使ったとき。
+  quick_search_opened: クイック検索（Ctrl/Cmd+K）を開いたとき。
+  quick_search_result_opened: クイック検索の結果を開いたとき。
+  game_update_detected: バックグラウンドのチェックで新しい安定版ゲームが見つかったとき。
+  game_update_opened: ポップアップでゲームバージョンのお知らせを開いたとき。
+  notifications_opened: ポップアップから通知やメッセージを開いたとき。
+  gv_filter_toggled: MOD 一覧で「1.22.x のみ」チップを使ったとき。
+  gv_latest_download_clicked: MOD ページで「1.22.x の最新版」ダウンロードボタンを使ったとき。
+  followed_whats_new_clicked: 更新されたフォロー中の MOD で「更新内容」を開いたとき。
+  followed_mark_all_seen: Followed Mods で「すべて既読にする」を押したとき。
+  mod_list_copied: MOD リストをコピーしたとき。
+  test_pack_changed: テストパックに MOD を追加または削除したとき。
+  test_pack_opened: テストパックのパネルを開いたとき。
+  mod_hidden: MOD や作者を非表示または再表示したとき。
+  hidden_shown_toggled: 一覧で非表示の MOD を表示または非表示にしたとき。
+  wiki_preview_shown: リンクプレビューカードが表示されたとき（ページごとに 1 回まで）。
+  heading_link_copied: Wiki の見出しへのリンクをコピーしたとき。
+  wiki_translation_prompt: 「このページにはあなたの言語版があります」バーに応答したとき。
+  wiki_translation_redirected: ページがあなたの言語で自動的に開かれたとき。

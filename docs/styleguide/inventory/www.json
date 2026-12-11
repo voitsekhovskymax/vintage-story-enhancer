@@ -1,0 +1,2253 @@
+[
+ {
+  "id": "site-background",
+  "name": "Page background",
+  "category": "Shell",
+  "pages": [
+   "/",
+   "/forums/",
+   "/store/",
+   "/login/",
+   "all"
+  ],
+  "selectors": [
+   "body:not(.ipsLayout_noBackground)",
+   "#ipsLayout_body",
+   "#ipsLayout_footer",
+   "#ipsLayout_mainArea"
+  ],
+  "variants": [
+   "default fixed photo",
+   "home: #ipsLayout_mainArea tinted rgba(255,242,211,.3) (frontpage.css)"
+  ],
+  "markup": "<body class='ipsApp ipsApp_front ipsJS_none ipsClearfix' data-pageapp='forums' data-pagemodule='forums' data-pagecontroller='index'><main id='ipsLayout_body' class='ipsLayout_container'><div id='ipsLayout_contentArea'><div id='ipsLayout_contentWrapper'>...<div id='ipsLayout_mainArea'>",
+  "original": "Full-bleed fixed photo (pages_media/0_bg117.jpg, background-size:cover) under a translucent brown veil (#663f1359 on #ipsLayout_body/footer); every surface on top is a semi-transparent cream rgba(255,242,211,.5-.9). Font Roboto.",
+  "coverage": "full",
+  "notes": "body data-pageapp / data-pagemodule / data-pagecontroller and body classes (cCmsDatabase_news, ipsLayout_minimal) are the hooks custom.css uses for page-specific rules (store, page, topic, privacy). Content width var(--container--width)=1340px; extension uses 1320px."
+ },
+ {
+  "id": "site-header",
+  "name": "Header bar",
+  "category": "Shell",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "#ipsLayout_header",
+   "#ipsLayout_header > header",
+   "#ipsLayout_header header > .ipsLayout_container"
+  ],
+  "variants": [
+   "desktop",
+   "<=980px: logo absolutely positioned (top:-45px,left:76px)"
+  ],
+  "markup": "<div id='ipsLayout_header' class='ipsClearfix'><header><div class='ipsLayout_container' style='height:60px; min-height:60px;'><div style='display:inline-block'><a class='mainlogo' href='/'><img src='//media.vintagestory.at/pages_media/0_anegostudioslogo.svg' style='width: 100px;'></a><div class='social' style='display:inline-block;vertical-align:middle;'>...</div></div><ul id='elUserNav' class='ipsList_inline cSignedOut ipsResponsive_showDesktop'>...</ul><ul class='ipsMobileHamburger ...'>...</ul></div></header><nav>...</nav></div>",
+  "original": "Translucent lime band rgba(103,183,7,.27) over the background photo; container min-height 105px with inline style height:60px fighting it.",
+  "coverage": "full",
+  "notes": "Inline styles on container (height:60px) and on the logo/social wrapper; the logo/social wrapper has no class (extension targets > div:first-child)."
+ },
+ {
+  "id": "logo",
+  "name": "Logo",
+  "category": "Shell",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "a.mainlogo",
+   "a.mainlogo img"
+  ],
+  "variants": [
+   "default"
+  ],
+  "markup": "<a class='mainlogo' href='/'><img src='//media.vintagestory.at/pages_media/0_anegostudioslogo.svg' style='width: 100px;'></a>",
+  "original": "Anego Studios SVG at inline width 100px; repositioned absolutely on <=980px.",
+  "coverage": "full",
+  "notes": "Inline width needs !important to override; dark mode uses brightness filter in extension."
+ },
+ {
+  "id": "social-icons",
+  "name": "Social icon links",
+  "category": "Shell",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   ".social",
+   ".social ul",
+   ".social li a",
+   ".social li a.reddit",
+   ".social li a.twitter",
+   ".social li a.discord",
+   ".social li a.youtube",
+   ".social li a.instagram"
+  ],
+  "variants": [
+   "reddit",
+   "twitter",
+   "discord",
+   "youtube",
+   "instagram",
+   "hover (opacity 1)"
+  ],
+  "markup": "<div class='social' style='display:inline-block;vertical-align:middle;'><ul style='margin:0px;'><li><a href='https://www.reddit.com/r/VintageStory' class='reddit' title='Vintage Story on Reddit'>Reddit</a></li><li><a href='https://discord.gg/CkJjdrB' class='discord' title='Vintage Story on Discord'>Discord</a></li>...</ul></div>",
+  "original": "40x40 tiles cut from one white SVG sprite (0_socialicons3.svg, background-size 550% 200%, per-network background-position), text-indent -9999px, opacity .7 -> 1 on hover.",
+  "coverage": "full",
+  "notes": "Sprite is white; needs invert filter on light surfaces. .patreon position exists in CSS but no patreon link in markup."
+ },
+ {
+  "id": "guest-user-nav",
+  "name": "User nav (signed out)",
+  "category": "Shell",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "#elUserNav",
+   "#elUserNav.cSignedOut",
+   "#elSignInLink",
+   "#elUserSignIn",
+   "#elRegisterButton",
+   "#elCart_container",
+   ".elUserNav_sep"
+  ],
+  "variants": [
+   "signed out: Existing user? Sign In (dropdown) + Sign Up button",
+   "cart/sep items ipsHide"
+  ],
+  "markup": "<ul id='elUserNav' class='ipsList_inline cSignedOut ipsResponsive_showDesktop'><li class='cUserNav_icon ipsHide' id='elCart_container'></li><li id='elSignInLink'><a href='/login/' data-ipsmenu-closeonclick='false' data-ipsmenu id='elUserSignIn'>Existing user? Sign In <i class='fa fa-caret-down'></i></a>...</li><li><a href='/register/' data-ipsdialog data-ipsdialog-size='narrow' id='elRegisterButton' class='ipsButton ipsButton_normal ipsButton_primary'>Sign Up</a></li></ul>",
+  "original": "Pill strip with white 35% bg, line-height 30px, links dark olive rgb(68,79,55); Sign Up is the green primary button (114,143,71).",
+  "coverage": "full",
+  "notes": "Signed-in variant (notifications, inbox, user menu) never seen as guest; extension rules for it are guesses."
+ },
+ {
+  "id": "sign-in-dropdown",
+  "name": "Sign-in dropdown panel",
+  "category": "Navigation",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "#elUserSignIn_menu",
+   ".ipsMenu.ipsMenu_auto",
+   "#elUserSignIn_internal",
+   "#elUserSignIn_external",
+   ".ipsAreaBackground_light",
+   ".ipsSocial",
+   ".brilliantdiscord_discordButton"
+  ],
+  "variants": [
+   "email/password column",
+   "social providers column (Facebook, X, Google, Discord)"
+  ],
+  "markup": "<div id='elUserSignIn_menu' class='ipsMenu ipsMenu_auto ipsHide'><form ...><div class='ipsColumns ipsColumns_noSpacing'><div class='ipsColumn ipsColumn_wide' id='elUserSignIn_internal'><div class='ipsPad ipsForm ipsForm_vertical'><h4 class='ipsType_sectionHead'>Sign In</h4><ul class='ipsList_reset'><li class='ipsFieldRow ipsFieldRow_noLabel ipsFieldRow_fullWidth'><input type='email' placeholder='Email Address' name='auth'></li>...</ul></div></div><div class='ipsColumn ipsColumn_wide'><div id='elUserSignIn_external'><div class='ipsAreaBackground_light'>...</div></div></div></div></form></div>",
+  "original": "Cream menu rgba(255,242,211,.95) with popup shadow, two columns; right column cream area box with full-width coloured social buttons.",
+  "coverage": "partial",
+  "notes": "Menu, fields and primary button covered; .ipsPad.ipsForm.ipsForm_vertical has padding !important in custom.css; social buttons carry inline background-color (brand colours) - keep them, but extension .ipsButton padding !important overrides .ipsSocial padding:0 and can break icon/text layout."
+ },
+ {
+  "id": "primary-nav",
+  "name": "Primary navigation bar",
+  "category": "Navigation",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "#ipsLayout_header nav",
+   ".ipsNavBar_primary",
+   "[data-role=primaryNavBar]",
+   ".ipsNavBar_active",
+   ".ipsNavBar_active__identifier",
+   "#elNavSecondary_74",
+   "#elNavSecondary_57",
+   "#elNavigationMore"
+  ],
+  "variants": [
+   "default",
+   "active (Home/Forums...)",
+   "hover",
+   "external items (Client Area, Wiki, Mods, Chat target=_blank)",
+   "More overflow dropdown (ipsHide)",
+   "#elNavSecondary_74 Client Area bold+drop-shadow",
+   "#elNavSecondary_57 Wiki margin-left 30px"
+  ],
+  "markup": "<nav class=' ipsResponsive_showDesktop'><div class='ipsNavBar_primary ipsLayout_container '><ul class='ipsClearfix'><li class='ipsNavBar_active' data-active id='elNavSecondary_18'><a href='https://www.vintagestory.at' data-navDefault>Home<span class='ipsNavBar_active__identifier'></span></a><ul class='ipsNavBar_secondary '>...</ul></li><li id='elNavSecondary_19' data-role='navBarItem'><a href='/forums/'>Forums<span class='ipsNavBar_active__identifier'></span></a></li>...</ul><div id='elSearchWrapper'>...</div></div></nav>",
+  "original": "Orange translucent band rgba(253,154,0,.34), 38px tall; links white 90% 14px; active item gets cream rgba(255,242,211,.6) bg with dark text and an orange underline identifier; ::after strip rgba(255,202,119,.34) reserved for the secondary row.",
+  "coverage": "full",
+  "notes": "Secondary bar is absolutely positioned under the primary row (IPS reserves --secondary-navigation--height). Item IDs (elNavSecondary_NN) are used by custom.css for one-off tweaks. JS moves overflow items into #elNavigationMore."
+ },
+ {
+  "id": "secondary-nav",
+  "name": "Secondary navigation (sub-links)",
+  "category": "Navigation",
+  "pages": [
+   "/",
+   "/forums/",
+   "/store/"
+  ],
+  "selectors": [
+   "ul.ipsNavBar_secondary",
+   "[data-role=secondaryNavBar]",
+   ".ipsNavBar_secondary > li > a",
+   "[data-role=navMore]"
+  ],
+  "variants": [
+   "visible under active primary item",
+   "ipsHide under inactive items",
+   "active sub item"
+  ],
+  "markup": "<ul class='ipsNavBar_secondary ' data-role='secondaryNavBar'><li id='elNavSecondary_43' data-role='navBarItem' data-navApp='cms' data-navExt='Pages'><a href='/sysrequirements/' data-navItem-id='43'>System Requirements<span class='ipsNavBar_active__identifier'></span></a></li><li id='elNavSecondary_70' ...><a href='/selfhosting/'>Server hosting...</a></li>...</ul>",
+  "original": "White 30% strip; links forced blue #4588c5 and underlined (both !important), 13.7px, floated, 38px line-height.",
+  "coverage": "full",
+  "notes": "custom.css uses !important on colour and underline, so overrides must be !important too."
+ },
+ {
+  "id": "quick-search",
+  "name": "Header quick search",
+  "category": "Forms",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "#elSearchWrapper",
+   "#elSearch",
+   "#elSearchField",
+   ".cSearchFilter",
+   ".cSearchFilter__text",
+   ".cSearchFilter__menu",
+   ".cSearchFilter__menuText",
+   ".cSearchSubmit"
+  ],
+  "variants": [
+   "idle",
+   "focus",
+   "filter <details> open (Everywhere/Topics/Blog Entries/Pages/Records/Products/Members)"
+  ],
+  "markup": "<div id='elSearch' data-controller='core.front.core.quickSearch'><form action='//www.vintagestory.at/search/?do=quicksearch' method='post'><input type='search' id='elSearchField' placeholder='Search...' name='q'><details class='cSearchFilter'><summary class='cSearchFilter__text'></summary><ul class='cSearchFilter__menu'><li><label><input type='radio' name='type' value='all' checked><span class='cSearchFilter__menuText'>Everywhere</span></label></li>...</ul></details><button class='cSearchSubmit' type='submit'><i class='fa fa-search'></i></button></form></div>",
+  "original": "Pill 350px wide, height overridden to 25px, cream rgba(255,250,237,.95), nudged top:-2px/margin-top 5px inside the orange nav.",
+  "coverage": "partial",
+  "notes": "Box, field and submit covered; the .cSearchFilter__menu popup (radio list opened from <details>) has no extension styling (white popup in dark mode). Hidden on mobile (#elSearch display:none)."
+ },
+ {
+  "id": "breadcrumb",
+  "name": "Breadcrumb bar",
+  "category": "Navigation",
+  "pages": [
+   "/forums/",
+   "/forums/forum/*",
+   "/forums/topic/*",
+   "/blog.html/news/*",
+   "/search/?q=clay",
+   "/login/"
+  ],
+  "selectors": [
+   "nav.ipsBreadcrumb",
+   ".ipsBreadcrumb_top",
+   ".ipsBreadcrumb_bottom",
+   ".ipsFaded_withHover",
+   "[data-role=breadcrumbList]",
+   ".ipsBreadcrumb .ipsList_inline.ipsPos_right",
+   "a[data-action=defaultStream]"
+  ],
+  "variants": [
+   "top",
+   "bottom",
+   "with All Activity link (right)",
+   "last crumb as plain text"
+  ],
+  "markup": "<nav class='ipsBreadcrumb ipsBreadcrumb_top ipsFaded_withHover'><ul class='ipsList_inline ipsPos_right'><li><a data-action='defaultStream' class='ipsType_light ' href='/discover/'><i class='fa fa-newspaper-o'></i> <span>All Activity</span></a></li></ul><ul data-role='breadcrumbList'><li><a title='Home' href='/'><span>Home <i class='fa fa-angle-right'></i></span></a></li><li><a href='/forums/'><span>Forums </span></a></li><li>Discussion</li></ul></nav>",
+  "original": "Two cream strips rgba(255,242,211,.5) (crumb list and All Activity), 13.7px, grey #333333AA; hidden on the home page (frontpage.css) and on store pages (custom.css).",
+  "coverage": "full",
+  "notes": "Both ul's get their own cream bg; .ipsList_inline.ipsPos_right is globally cream in custom.css, so the rule leaks to any right-floated inline list."
+ },
+ {
+  "id": "footer",
+  "name": "Footer",
+  "category": "Shell",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "#ipsLayout_footer",
+   "#elFooterLinks",
+   "#elNavTheme",
+   "#elNavTheme_menu",
+   "#elCopyright",
+   "#elCopyright_userLine"
+  ],
+  "variants": [
+   "links row",
+   "copyright line (inline font-size 115%)",
+   "Theme dropdown (Vintage Story default / Classic High Contrast)"
+  ],
+  "markup": "<footer id='ipsLayout_footer'><div class='ipsLayout_container'><ul class='ipsList_inline' id='elFooterLinks'><li><a href='#elNavTheme_menu' id='elNavTheme' data-ipsMenu data-ipsMenu-above>Theme <i class='fa fa-caret-down'></i></a><ul id='elNavTheme_menu' class='ipsMenu ipsMenu_selectable ipsHide'><li class='ipsMenu_item ipsMenu_itemChecked'><form ...><button class='ipsButton ipsButton_link ipsButton_link_secondary'>Vintage Story (Default)</button></form></li>...</ul></li><li><a href='/privacy/'>Privacy Policy</a></li>...</ul><p id='elCopyright'>...</p></div></footer>",
+  "original": "Two stacked cream strips rgba(255,242,211,.6), centred, on the brown veil; copyright line has inline font-size 115%.",
+  "coverage": "full",
+  "notes": "Theme menu items are <button class=ipsButton_link> inside forms - extension ghost-button border applies to them inside the menu."
+ },
+ {
+  "id": "mobile-nav-drawer",
+  "name": "Mobile hamburger, mobile nav and drawer",
+  "category": "Shell",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   ".ipsMobileHamburger",
+   "#elMobileNav",
+   "#elMobileDrawer",
+   ".ipsDrawer",
+   ".ipsDrawer_menu",
+   ".ipsDrawer_close",
+   ".ipsDrawer_content",
+   ".ipsDrawer_list",
+   ".ipsDrawer_itemParent",
+   ".ipsDrawer_title",
+   "[data-action=back]",
+   ".ipsDrawer_listTitle",
+   "#elMobileCreateMenuDrawer",
+   "#elUserNav_mobile"
+  ],
+  "variants": [
+   "closed (ipsHide)",
+   "open drawer",
+   "sub-level with Back row",
+   "guest buttons: Sign In (ipsButton_light) / Sign Up (ipsButton_important)"
+  ],
+  "markup": "<ul class='ipsMobileHamburger ipsList_reset'><li data-ipsDrawer data-ipsDrawer-drawerElem='#elMobileDrawer'><a href='#'><i class='fa fa-navicon'></i></a></li></ul><div id='elMobileDrawer' class='ipsDrawer ipsHide'><div class='ipsDrawer_menu'><a href='#' class='ipsDrawer_close' data-action='close'><span>&times;</span></a><div class='ipsDrawer_content'>...<ul class='ipsDrawer_list'><li class='ipsDrawer_itemParent'><h4 class='ipsDrawer_title'><a href='#'>Home</a></h4><ul class='ipsDrawer_list'><li data-action='back'><a href='#'>Back</a></li>...</ul></li></ul></div></div></div>",
+  "original": "Stock IPS: white 340px panel sliding in, shadow, grey back row; #elMobileNav shows Discover and Search icons on <980px.",
+  "coverage": "none",
+  "notes": "JS toggles ipsHide/visible and slides sub-lists; drawer list items are bare <a> (only ipsButton for guest actions). Nothing in style.css targets .ipsDrawer*, so dark mode leaves a white drawer."
+ },
+ {
+  "id": "minimal-layout-header",
+  "name": "Minimal layout header (auth/cart pages)",
+  "category": "Shell",
+  "pages": [
+   "/login/",
+   "/register/",
+   "/lostpassword/",
+   "/store/cart/"
+  ],
+  "selectors": [
+   "body.ipsLayout_minimal",
+   ".ipsNavBar_primary.ipsNavBar_noSubBars",
+   "#ipsLayout_header nav"
+  ],
+  "variants": [
+   "single 'Community Home' back link instead of full nav",
+   "no user nav, no search"
+  ],
+  "markup": "<nav><div class='ipsNavBar_primary ipsLayout_container ipsNavBar_noSubBars'><ul data-role='primaryNavBar' class='ipsResponsive_showDesktop ipsClearfix'><li><a href='https://www.vintagestory.at/' title='Go to the community homepage'><i class='fa fa-angle-left'></i> Community Home</a></li></ul></div></nav>",
+  "original": "Same lime header + orange nav; nav row padded 10px, font 115%; content container narrower (--minimal_container--width) and #ipsLayout_contentArea padded 10px.",
+  "coverage": "full",
+  "notes": "Covered by the generic header/nav rules; no dedicated tweak for the narrower container."
+ },
+ {
+  "id": "cookie-banner",
+  "name": "Cookie / guest terms banner",
+  "category": "Feedback",
+  "pages": [
+   "all (guest)"
+  ],
+  "selectors": [
+   "#elGuestTerms",
+   ".cGuestTerms",
+   ".cGuestTerms_contents",
+   "[data-role=cookieConsentBar]"
+  ],
+  "variants": [
+   "Accept (ipsButton_positive ipsButton_large)",
+   "Reject (ipsButton_veryLight ipsButton_large)"
+  ],
+  "markup": "<div id='elGuestTerms' class='ipsPad_half' data-role='cookieConsentBar'><div class='ipsLayout_container cGuestTerms'><div><h2 class='ipsType_sectionHead'>Important Information</h2><p class='cGuestTerms_contents'>We have placed <a href='/cookies/'>cookies</a> on your device...</p></div><div><form ...><button name='status' value='1' class='ipsButton ipsButton_positive ipsButton_large'><i class='fa fa-check'></i>&nbsp;Accept Cookies</button><button name='status' value='0' class='ipsButton ipsButton_veryLight ipsButton_large'>&nbsp;Reject Cookies</button></form></div></div></div>",
+  "original": "Fixed bottom bar, dark slate rgb(45,55,72), grey text #c0c0c0, white 18.9px heading, dotted-underlined links; Accept green #2C8C69 and Reject also green (veryLight is re-mapped to the important colour by custom.css).",
+  "coverage": "full",
+  "notes": "ipsJS_hide: hidden until JS runs. Buttons in this bar have line-height 32px from IPS."
+ },
+ {
+  "id": "box-card",
+  "name": "Box / card",
+  "category": "Containers",
+  "pages": [
+   "/forums/",
+   "/forums/forum/*",
+   "/forums/topic/*",
+   "/store/",
+   "/store/product/*",
+   "/search/?q=clay",
+   "/login/",
+   "/store/cart/",
+   "/online/",
+   "/staff/",
+   "/leaderboard/"
+  ],
+  "selectors": [
+   ".ipsBox",
+   ".ipsBox--child",
+   ".ipsBox_alt",
+   ".ipsResponsive_pull"
+  ],
+  "variants": [
+   "ipsBox",
+   "ipsBox--child (nested: reviews, leaderboard cards, search filters)",
+   "ipsBox_alt (login/register/cart wrapper)"
+  ],
+  "markup": "<div class='ipsBox ipsResponsive_pull' data-baseurl='...' data-controller='core.global.core.table'><h2 class='ipsType_sectionTitle ipsHide ipsType_medium ipsType_reset ipsClear'>2415 topics in this forum</h2><div class='ipsButtonBar ipsPad_half ipsClearfix ipsClear'>...</div><ol class='ipsClear ipsDataList cForumTopicTable cTopicList '>...</ol></div>",
+  "original": "Cream rgba(255,242,211,.75), no border and no shadow (custom.css zeroes them), radius 4px; ipsBox_alt = 10px padding + same cream.",
+  "coverage": "partial",
+  "notes": ".ipsBox and --child are covered; .ipsBox_alt (login/register/cart/cookies/privacy form wrapper) is not, so its cream shows around the inner cards. Nested --child boxes inherit the same card look (double border/shadow)."
+ },
+ {
+  "id": "cms-widget-block",
+  "name": "CMS widget block",
+  "category": "Containers",
+  "pages": [
+   "/",
+   "/forums/",
+   "/blog.html/",
+   "/media.html/",
+   "/sysrequirements/",
+   "/selfhosting/",
+   "/faq.html/",
+   "/store/",
+   "/profile/*"
+  ],
+  "selectors": [
+   ".cWidgetContainer",
+   "[data-widgetArea=header]",
+   "[data-widgetArea=footer]",
+   "[data-widgetArea=sidebar]",
+   ".ipsWidget",
+   ".ipsWidget_horizontal",
+   ".ipsWidget_vertical",
+   ".ipsWidget_inner",
+   "[data-blockid^=app_cms]"
+  ],
+  "variants": [
+   "horizontal (header/footer area, ipsBox)",
+   "vertical (sidebar/grid column, no ipsBox)",
+   "WYSIWYG block",
+   "Database block wrapping CMS listing",
+   "selfhosting: transparent (pageutils.css)"
+  ],
+  "markup": "<div class='cWidgetContainer ' data-role='widgetReceiver' data-orientation='horizontal' data-widgetArea='header'><ul class='ipsList_reset'><li class='ipsWidget ipsWidget_horizontal ipsBox ipsResponsive_block' data-blockID='app_cms_Wysiwyg_owqsrq8rh' data-blockTitle='WYSIWYG Editor' data-controller='core.front.widgets.block'><div class='ipsWidget_inner ipsPad ipsType_richText' data-controller='core.front.core.lightboxedImages'><p>...</p></div></li></ul></div>",
+  "original": "Square corners (radius 0), cream rgba(255,242,211,.8-.9), 10px padding !important on app_cms blocks, 15px gap; on the home page .ipsPad is zeroed.",
+  "coverage": "full",
+  "notes": "Almost every CMS page (sysreq, faq, selfhosting, media, roadmap, about, jobs, presskit) is just one or more of these blocks with rich text. Vertical widgets inside ipsGrid_span6 have no ipsBox class."
+ },
+ {
+  "id": "widget-title",
+  "name": "Widget title bar",
+  "category": "Containers",
+  "pages": [
+   "/profile/*"
+  ],
+  "selectors": [
+   ".ipsWidget_title",
+   "h2.ipsWidget_title"
+  ],
+  "variants": [
+   "h2 in profile widgets (Recent Profile Visitors, Achievements)"
+  ],
+  "markup": "<div class='ipsWidget ipsWidget_vertical cProfileSidebarBlock ipsBox ipsBox--child ipsSpacer_bottom'><h2 class='ipsWidget_title ipsType_reset'>Recent Profile Visitors</h2><div class='ipsWidget_inner ipsPad'>...</div></div>",
+  "original": "16.8px bold, 16px padding, cream rgba(255,242,211,.7) bar with hairline bottom border.",
+  "coverage": "partial",
+  "notes": "Extension only gives a title-bar background to h3.ipsType_reset.ipsWidget_title; the h2 variant seen on profiles keeps the cream bg (bad in dark mode)."
+ },
+ {
+  "id": "section-title",
+  "name": "Section title bar",
+  "category": "Containers",
+  "pages": [
+   "/forums/",
+   "/store/",
+   "/store/category/*",
+   "/online/",
+   "/staff/",
+   "/search/?q=clay"
+  ],
+  "selectors": [
+   ".ipsType_sectionTitle",
+   ".cForumTitle",
+   ".ipsType_sectionHead"
+  ],
+  "variants": [
+   "forum category header with toggle",
+   "count header ('6 products', '187 users online')",
+   "hidden (ipsHide) on topic list",
+   "p.ipsType_sectionTitle 'Found 2195 results'"
+  ],
+  "markup": "<li data-categoryID='3' class='cForumRow ipsBox ipsSpacer_bottom ipsResponsive_pull'><h2 class='ipsType_sectionTitle ipsType_reset cForumTitle'><a href='#' class='ipsPos_right ipsJS_show ipsType_noUnderline cForumToggle' data-action='toggleCategory' data-ipsTooltip title='Toggle this category'></a><a href='/forums/forum/3-vintagestory-discussion/'>Vintagestory Discussion</a></h2>...</li>",
+  "original": "White 30% band, 16.8px bold, 16px/20px padding, hairline bottom border; .cForumToggle is a FontAwesome chevron at opacity .2.",
+  "coverage": "full",
+  "notes": "Covered when it is a direct child of .ipsBox. .cForumToggle icon is a ::after glyph; collapsed state class cForumRow_hidden is JS-set."
+ },
+ {
+  "id": "page-header",
+  "name": "Page header",
+  "category": "Containers",
+  "pages": [
+   "/forums/",
+   "/forums/forum/*",
+   "/forums/topic/*",
+   "/store/",
+   "/store/category/*",
+   "/blog.html/",
+   "/blog.html/news/*",
+   "/search/?q=clay",
+   "/online/",
+   "/staff/",
+   "/leaderboard/",
+   "/blogs/"
+  ],
+  "selectors": [
+   ".ipsPageHeader",
+   ".ipsPageHeader.ipsBox",
+   ".ipsPageHeader__meta",
+   ".ipsPageHeader_info",
+   ".ipsType_pageTitle",
+   ".ipsType_largeTitle",
+   ".ipsHeaderButtons",
+   ".cForumHeader"
+  ],
+  "variants": [
+   "plain (title only: Forums, Store, Online Users, Leaderboard, Blogs)",
+   "boxed with description + Follow button (forum)",
+   "boxed with author photo panel, meta, Share + Follow (topic, CMS record)",
+   "largeTitle (store category/product)",
+   "with right action button (Devlog 'Show all categories')"
+  ],
+  "markup": "<div class='ipsPageHeader ipsBox'><div><div><h1 class='ipsType_pageTitle'><span class='ipsContained'><span>v1.23.0-pre.1 ...</span></span></h1></div></div><hr class='ipsHr'><div class='ipsPageHeader__meta'><div><div class='ipsPhotoPanel ipsPhotoPanel_mini ipsPhotoPanel_notPhone'>...</div></div><div>...</div></div></div>",
+  "original": "Cream rgba(255,242,211,.5) with 10px padding everywhere (transparent on CMS 'page' controller, bottom-rounded on topics); title 20px bold (largeTitle 28px).",
+  "coverage": "partial",
+  "notes": "Extension only cards .ipsPageHeader.ipsBox; plain .ipsPageHeader (Forums, Store, Online, Leaderboard, Blogs, Search, Devlog) keeps the cream band from custom.css."
+ },
+ {
+  "id": "area-background",
+  "name": "Tinted inner area",
+  "category": "Containers",
+  "pages": [
+   "/store/",
+   "/store/product/*",
+   "/staff/",
+   "/search/?q=clay",
+   "/profile/*",
+   "/"
+  ],
+  "selectors": [
+   ".ipsAreaBackground",
+   ".ipsAreaBackground_light",
+   ".ipsAreaBackground_reset"
+  ],
+  "variants": [
+   "_light (product buy box, staff cards, side-menu title, sign-in social column)",
+   "_reset (tab panels, stream items)",
+   "plain ipsAreaBackground (profile phone switcher; transparent in custom.css)"
+  ],
+  "markup": "<div class='ipsAreaBackground_light ipsPad ipsSpacer_bottom'><form ... class='ipsForm ipsForm_vertical'><ul class='ipsForm'><li class='ipsFieldRow'><div class='ipsFieldRow_content'><button type='submit' class='ipsButton ipsButton_primary'>Add to cart</button></div></li></ul></form></div>",
+  "original": "custom.css paints _light and _reset cream rgba(255,242,211,.7); bare .ipsAreaBackground transparent.",
+  "coverage": "full",
+  "notes": "Used as nested panels inside cards; extension maps all to --vse-surface-2."
+ },
+ {
+  "id": "sidebar",
+  "name": "Right sidebar column",
+  "category": "Containers",
+  "pages": [
+   "/store/",
+   "/store/category/*"
+  ],
+  "selectors": [
+   "#ipsLayout_sidebar",
+   ".ipsLayout_sidebarright",
+   "#elContextualTools",
+   "#elNexusCategoriesBox"
+  ],
+  "variants": [
+   "store categories box (hidden by custom.css)",
+   "currency switcher box",
+   "WYSIWYG widget"
+  ],
+  "markup": "<div id='ipsLayout_sidebar' class='ipsLayout_sidebarright ' data-controller='core.front.widgets.sidebar'><aside id='elContextualTools' class='ipsClearfix'><div data-role='categorySidebar'><div class='ipsBox ipsSpacer_bottom' id='elNexusCategoriesBox'>...</div><div class='ipsType_center ipsBox ipsPadding ipsSpacer_top ipsSpacer_half'>...</div></div></aside><hr class='ipsHr ipsSpacer_both'><div class='cWidgetContainer ' data-widgetArea='sidebar'>...</div></div>",
+  "original": "Standard IPS right column (~300px); full width under 980px. On /store/ the first box gets margin-top 75px (custom.css).",
+  "coverage": "partial",
+  "notes": "Children are boxes/widgets (covered) but the column itself has no rules; only store pages use a sidebar as guest."
+ },
+ {
+  "id": "error-page",
+  "name": "Error / no-permission page",
+  "category": "Feedback",
+  "pages": [
+   "/support/",
+   "/gallery/",
+   "/calendar/",
+   "/clubs/",
+   "/contact/"
+  ],
+  "selectors": [
+   "#elError",
+   "#elErrorMessage",
+   ".ipsBox.ipsPad"
+  ],
+  "variants": [
+   "403 guest-only message with Sign In button",
+   "error code footnote"
+  ],
+  "markup": "<section id='elError'><div class='ipsBox ipsPad'><p class='ipsType_light ipsType_large'>Oops!</p><div id='elErrorMessage'>The page you are trying to access is not available to guests...</div><hr class='ipsHr'><ul><li><a href='/login/' class='ipsButton ipsButton_primary ipsButton_medium'>Existing user? Sign In</a></li></ul></div><p class='ipsType_light ipsType_small'>Error code: <strong>2X265/1</strong></p></section>",
+  "original": "Centred cream box with light 'Oops!' and green medium primary button.",
+  "coverage": "full",
+  "notes": "Served with HTTP 403. Error code paragraph sits outside the box on the page background."
+ },
+ {
+  "id": "button-primary",
+  "name": "Primary / important / positive button",
+  "category": "Buttons",
+  "pages": [
+   "/",
+   "/login/",
+   "/register/",
+   "/store/",
+   "/store/product/*",
+   "/store/cart/",
+   "/forums/forum/*",
+   "/support/"
+  ],
+  "selectors": [
+   ".ipsButton",
+   ".ipsButton_primary",
+   ".ipsButton_important",
+   ".ipsButton_positive",
+   ".ipsApp .ipsButton"
+  ],
+  "variants": [
+   "primary (Sign Up, Sign In, Add to cart, Go, Search Again, Continue, Create my Account)",
+   "important (mobile drawer Sign Up)",
+   "positive (Accept Cookies, selected currency EUR with fa-check)",
+   "input[type=submit] variant (page jump Go)"
+  ],
+  "markup": "<a href='/register/' data-ipsdialog data-ipsdialog-size='narrow' data-ipsdialog-title='Sign Up' id='elRegisterButton' class='ipsButton ipsButton_normal ipsButton_primary'>Sign Up</a> <button type='submit' class='ipsButton ipsButton_primary'>Add to cart</button> <button type='submit' name='currency' value='EUR' class='ipsButton ipsButton_positive ipsButton_small'><i class='fa fa-check'></i> EUR</button>",
+  "original": "Primary and important are olive green rgb(114,143,71) with white text (custom.css re-maps --theme-primary_button/--theme-important_button); positive is IPS green #2C8C69 on #e3f3ec text; 14.7px, padding 10px 20px, radius 4px, 0.1s transition.",
+  "coverage": "full",
+  "notes": "ipsButton_normal+ipsButton_primary combined on Sign Up: normal comes first in CSS so primary wins. Some buttons are <input type=submit>, which ignores inline-flex/gap."
+ },
+ {
+  "id": "button-light",
+  "name": "Light / very-light button",
+  "category": "Buttons",
+  "pages": [
+   "/forums/forum/*",
+   "/forums/topic/*",
+   "/store/",
+   "/profile/*",
+   "/leaderboard/",
+   "/search/?q=clay",
+   "/"
+  ],
+  "selectors": [
+   ".ipsButton_light",
+   ".ipsButton_veryLight",
+   ".ipsApp .ipsButton_light",
+   ".ipsApp .ipsButton_veryLight"
+  ],
+  "variants": [
+   "light (Follow, Find Content, More search options, Copy link, mobile Sign In)",
+   "veryLight (Reject Cookies, USD currency, profile Content/Profile switch)"
+  ],
+  "markup": "<a href='/login/' rel='nofollow' class='ipsFollow ipsPos_middle ipsButton ipsButton_light ipsButton_verySmall ' data-role='followButton' data-ipsTooltip title='Sign in to follow this'><span>Followers</span><span class='ipsCommentCount'>15</span></a> <button type='submit' name='currency' value='USD' class='ipsButton ipsButton_veryLight ipsButton_small'> USD</button>",
+  "original": "light = translucent white rgba(255,255,255,.5) with IPS dark-blue text rgb(14,76,121); veryLight is overridden by custom.css to the green important colour, so it looks identical to a primary button.",
+  "coverage": "full",
+  "notes": "Quirk: on the original site 'Reject Cookies' and 'USD' look like primary buttons. Extension renders both as neutral ghost buttons."
+ },
+ {
+  "id": "button-link",
+  "name": "Link button",
+  "category": "Buttons",
+  "pages": [
+   "/blog.html/",
+   "/forums/topic/*",
+   "/blog.html/news/*",
+   "/forums/forum/*",
+   "/"
+  ],
+  "selectors": [
+   ".ipsButton_link",
+   ".ipsButton_link--light",
+   ".ipsButton_link_secondary",
+   ".ipsShareButton"
+  ],
+  "variants": [
+   "link (Show all categories, Mark forum as read, Report Record)",
+   "link--light (Share)",
+   "link_secondary (footer theme menu buttons)"
+  ],
+  "markup": "<a href='/blog.html/?show=categories' class='ipsButton ipsButton_medium ipsButton_fullWidth ipsButton_link'><i class='fa fa-folder-open'></i> Show all categories</a> <a href='#elShareItem_2009081817_menu' id='elShareItem_2009081817' data-ipsMenu class='ipsShareButton ipsButton ipsButton_verySmall ipsButton_link ipsButton_link--light'><span><i class='fa fa-share-alt'></i></span> &nbsp;Share</a>",
+  "original": "Transparent, blue text rgb(23,126,201) (link--light #333), padding 9px 20px, no border.",
+  "coverage": "full",
+  "notes": "Extension gives link buttons the ghost border too; consider borderless for _link inside menus/footer."
+ },
+ {
+  "id": "button-sizes",
+  "name": "Button sizes and modifiers",
+  "category": "Buttons",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   ".ipsButton_verySmall",
+   ".ipsButton_small",
+   ".ipsButton_medium",
+   ".ipsButton_large",
+   ".ipsButton_fullWidth",
+   ".ipsButton_disabled"
+  ],
+  "variants": [
+   "verySmall 13.7px lh 2.33",
+   "small 13.7px lh 2.83",
+   "medium (custom lh 2.4)",
+   "large 14.7px lh 3",
+   "fullWidth (block, 100%)",
+   "disabled (Follow on topics/records for guests)"
+  ],
+  "markup": "<a href='/login/' rel='nofollow' class='ipsFollow ipsPos_middle ipsButton ipsButton_light ipsButton_verySmall ipsButton_disabled' data-role='followButton' data-ipsTooltip title='Sign in to follow this'><span>Followers</span> <span class='ipsCommentCount'>0</span></a>",
+  "original": "Sizes only change font-size/line-height/padding; fullWidth = display:block width:100%; disabled = faded.",
+  "coverage": "full",
+  "notes": "Extension sets .ipsButton display:inline-flex and min-heights 32/40/46px; fullWidth still stretches because width:100% survives. Disabled Follow sets pointer-events:none, so its tooltip ('Sign in to follow this') never shows."
+ },
+ {
+  "id": "social-login-button",
+  "name": "Social sign-in button",
+  "category": "Buttons",
+  "pages": [
+   "/login/",
+   "/register/",
+   "all (sign-in dropdown)"
+  ],
+  "selectors": [
+   ".ipsSocial",
+   ".ipsSocial_facebook",
+   ".ipsSocial_twitter",
+   ".ipsSocial_google",
+   ".brilliantdiscord_discordButton",
+   ".ipsSocial_icon",
+   ".ipsSocial_text",
+   ".cLogin_social"
+  ],
+  "variants": [
+   "Facebook #3a579a",
+   "X #000000",
+   "Google #4285F4",
+   "Discord #7289DA"
+  ],
+  "markup": "<button type='submit' name='_processLogin' value='3' class='ipsButton ipsButton_verySmall ipsButton_fullWidth ipsSocial ipsSocial_google' style='background-color: #4285F4'><span class='ipsSocial_icon'><i class='fa fa-google'></i></span><span class='ipsSocial_text'>Sign in with Google</span></button>",
+  "original": "Brand-coloured full-width bars (inline background-color), white text, 36px line-height, icon cell on the left, padding 0.",
+  "coverage": "partial",
+  "notes": "Colours come from inline style; extension's .ipsButton padding:0 18px !important and border override beat .ipsSocial padding:0 !important, shifting the icon cell."
+ },
+ {
+  "id": "cms-linkbutton",
+  "name": "CMS content link button",
+  "category": "Buttons",
+  "pages": [
+   "/",
+   "/selfhosting/"
+  ],
+  "selectors": [
+   "a.linkbutton",
+   "a.buyembedded",
+   ".alsobuyat"
+  ],
+  "variants": [
+   "linkbutton with leading image (Official Game Server hosting)",
+   "buyembedded 'Buy now for 20 EUR / 24 $' inside 18px inline span"
+  ],
+  "markup": "<span style='font-size:18px;vertical-align:middle;'><a class='alsobuyat buyembedded' href='/store/category/1-single-game-account/'>Buy now for 20 &euro; / 24 $</a></span> <a class='linkbutton' href='/store/product/7-30-days-simple-server-hosting/'><img class='ipsImage ipsImage_thumbnailed' src='...serverhosting-square-40.png' ...> Official Game Server hosting</a>",
+  "original": "Olive #91a357 block, white 120% text, padding 3px 15px, radius from --button--radius; hover transform:scale(1.2) (frontpage.css / pageutils.css).",
+  "coverage": "full",
+  "notes": "Defined twice (frontpage.css with radius, pageutils.css without). buyembedded also carries .alsobuyat (scale-on-hover). Legacy CMS buttons #extrabuttons a.buy/.download/.support exist in custom.css but were not present in any fetched markup."
+ },
+ {
+  "id": "follow-button",
+  "name": "Follow button with count",
+  "category": "Buttons",
+  "pages": [
+   "/forums/forum/*",
+   "/forums/topic/*",
+   "/blog.html/news/*"
+  ],
+  "selectors": [
+   ".ipsFollow",
+   "[data-followApp]",
+   ".ipsCommentCount",
+   "[data-role=followButton]"
+  ],
+  "variants": [
+   "enabled (forum page)",
+   "disabled (topic, CMS record)",
+   "mobile copy at page bottom (ipsResponsive_showPhone box)"
+  ],
+  "markup": "<div data-followApp='forums' data-followArea='forum' data-followID='4' data-controller='core.front.core.followButton'><a href='/login/' rel='nofollow' class='ipsFollow ipsPos_middle ipsButton ipsButton_light ipsButton_verySmall ' data-role='followButton' data-ipsTooltip title='Sign in to follow this'><span>Followers</span><span class='ipsCommentCount'>15</span></a></div>",
+  "original": "Light button with an inline count pill; .ipsCommentCount is cream rgba(255,250,237,.95) in custom.css and gets a white ::before backdrop inside .ipsFollow.",
+  "coverage": "partial",
+  "notes": "Button covered, but .ipsCommentCount and its ::before (white bg, z-index -1) are not, so a white/cream pill remains in dark mode."
+ },
+ {
+  "id": "share-menu",
+  "name": "Share button and share menu",
+  "category": "Buttons",
+  "pages": [
+   "/forums/topic/*",
+   "/blog.html/news/*"
+  ],
+  "selectors": [
+   ".ipsShareLinks",
+   ".ipsShareButton",
+   ".cShareLink",
+   ".cShareLink_x",
+   ".cShareLink_facebook",
+   ".cShareLink_reddit",
+   ".cShareLink_linkedin",
+   ".cShareLink_pinterest",
+   "[data-role=copyButton]",
+   "[data-role=webShare]"
+  ],
+  "variants": [
+   "header (link--light button)",
+   "mobile bottom box (ipsButton_light)",
+   "menu: copy-link button + round brand icons + hidden 'More sharing options'"
+  ],
+  "markup": "<div class='ipsMenu ipsMenu_normal ipsHide'><span data-ipsCopy data-ipsCopy-flashmessage><a href='...' class='ipsButton ipsButton_light ipsButton_small ipsButton_fullWidth' data-role='copyButton' title='Copy Link to Clipboard'><i class='fa fa-clone'></i> https://...</a></span><ul class='ipsShareLinks'><li><a href='https://x.com/share?url=...' class='cShareLink cShareLink_x' target='_blank'><i class='fa fa-x'></i></a></li>...</ul><hr class='ipsHr'><button class='ipsHide ipsButton ipsButton_verySmall ipsButton_light ipsButton_fullWidth' data-role='webShare'>More sharing options...</button></div>",
+  "original": "Menu on cream; 28px round brand-colour icons (FB #1778F2, Reddit #FF4500, LinkedIn #0a66c2...) with white glyphs.",
+  "coverage": "full",
+  "notes": "Brand circles need no theming. fa-x glyph requires FontAwesome version that has it (renders blank on some setups)."
+ },
+ {
+  "id": "button-bar",
+  "name": "Button bar / button row (sort, filter, view toggle)",
+  "category": "Buttons",
+  "pages": [
+   "/forums/forum/*",
+   "/store/category/*",
+   "/store/product/*",
+   "/online/",
+   "/search/?q=clay",
+   "/blog.html/news/",
+   "/leaderboard/"
+  ],
+  "selectors": [
+   ".ipsButtonBar",
+   ".ipsButtonRow",
+   ".ipsButtonRow_active",
+   "[data-role=sortButton]",
+   "[data-role=tableFilterMenu]",
+   "[data-action=filter]",
+   ".ipsReputationFilters"
+  ],
+  "variants": [
+   "Sort By dropdown trigger",
+   "Filter By (online users)",
+   "grid/list view icon toggle",
+   "Most Helpful / Newest segmented control",
+   "active segment"
+  ],
+  "markup": "<div class='ipsButtonBar ipsPad_half ipsClearfix ipsClear'><ul class='ipsButtonRow ipsPos_right ipsClearfix'><li><a data-action='filter' href='...?view=grid' data-ipsTooltip title='Grid view' class='ipsButtonRow_active'><i class='fa fa-th-large'></i></a></li><li><a data-action='filter' href='...?view=list' title='List view' class=''><i class='fa fa-th-list'></i></a></li></ul><ul class='ipsButtonRow ipsPos_right ipsClearfix'><li><a href='#elSortByMenu_menu' id='elSortByMenu_products' data-role='sortButton' data-ipsMenu>Sort By <i class='fa fa-caret-down'></i></a>...</li></ul></div>",
+  "original": "Bar is white 30% with hairline bottom; segments are cream rgba(255,250,237,.95) pills, 26px line-height, 10px uppercase-ish bold text, 1px currentColor outline at 10% opacity; active segment dark slate rgb(62,65,72) white text.",
+  "coverage": "none",
+  "notes": "Not referenced in style.css: cream segments survive in dark mode. ipsButtonBar is hidden on /store/ by custom.css. The outline is a ::before pseudo-element."
+ },
+ {
+  "id": "tabs",
+  "name": "Tabs and tab panels",
+  "category": "Navigation",
+  "pages": [
+   "/leaderboard/",
+   "/search/?q=clay",
+   "/store/product/*",
+   "/profile/*"
+  ],
+  "selectors": [
+   ".ipsTabs",
+   ".ipsTabs_item",
+   ".ipsTabs_activeItem",
+   ".ipsTabs_contained",
+   ".ipsTabs_withIcons",
+   ".ipsTabs_large",
+   ".ipsTabs_stretch",
+   ".ipsTabs_panels",
+   ".ipsTabs_panel",
+   "[data-action=expandTabs]",
+   "[data-ipsTabBar]"
+  ],
+  "variants": [
+   "contained + withIcons + large + stretch (Leaderboard/Past Leaders/Top Members)",
+   "stretch (search Content/Members)",
+   "standalone span.ipsTabs_item heading in product sections (no .ipsTabs parent)",
+   "panel with ipsAreaBackground_reset",
+   "responsive collapsed (expandTabs caret)"
+  ],
+  "markup": "<div class='ipsTabs ipsTabs_contained ipsTabs_withIcons ipsTabs_large ipsTabs_stretch ipsClearfix' id='elTabBar' data-ipsTabBar ...><a href='#elTabBar' data-action='expandTabs'><i class='fa fa-caret-down'></i></a><ul role='tablist'><li><a href='/leaderboard/' role='tab' id='elTableaderboard' class='ipsType_center ipsTabs_item ipsTabs_activeItem' aria-selected='true'><i class='fa fa-trophy'></i> Leaderboard</a></li>...</ul></div><section id='elLeaderboardContent' class='ipsTabs_panels ipsTabs_contained'><div id='...panel' class='ipsTabs_panel ipsPadding'>...</div></section>",
+  "original": "Tab strip brown rgba(138,120,75,.7) (stock slate) with white text, items 14.7px lh 3 padding 0 20px top-rounded; active tab cream rgba(255,242,211,.7); panels cream rgba(255,242,211,.6).",
+  "coverage": "partial",
+  "notes": "Strip and items covered; .ipsTabs_panel alone (search, leaderboard) keeps the cream panel bg because the extension only clears .ipsTabs_panels. Responsive mode hides non-active items with display:none !important. Product page uses a lone span.ipsTabs_item as a section heading, which gets the active-tab pill."
+ },
+ {
+  "id": "side-menu",
+  "name": "Side menu (category / filter list)",
+  "category": "Navigation",
+  "pages": [
+   "/store/",
+   "/store/category/*",
+   "/search/?q=clay"
+  ],
+  "selectors": [
+   ".ipsSideMenu",
+   ".ipsSideMenu_mainTitle",
+   ".ipsSideMenu_title",
+   ".ipsSideMenu_list",
+   ".ipsSideMenu_item",
+   ".ipsSideMenu_itemActive",
+   ".ipsSideMenu_withRadios",
+   ".ipsSideMenu_withChecks",
+   ".ipsSideMenu_small",
+   "[data-action=openSideMenu]"
+  ],
+  "variants": [
+   "store categories (links, bold)",
+   "search Content Type / Find results in (radio items, span.ipsSideMenu_item with hidden input)",
+   "active item",
+   "mobile collapsed title button (fa-bars)"
+  ],
+  "markup": "<div class='ipsSideMenu ipsSideMenu_withRadios ipsType_medium' id='elCategories_menu'><h3 class='ipsSideMenu_mainTitle ipsAreaBackground_light ipsType_medium'><a href='#elCategories_menu' class='ipsPad_double' data-action='openSideMenu'><i class='fa fa-bars'></i> &nbsp;Categories&nbsp;<i class='fa fa-caret-down'></i></a></h3><ul class='ipsSideMenu_list'><li><a href='/store/category/1-game-account-game-servers/' class='ipsSideMenu_item '><strong>Game Account &amp; Game Servers</strong></a></li></ul></div>",
+  "original": "Items 8px 10px, radius 5px, hover faint grey; active item dark brown rgba(85,76,62,.75) with white text (custom.css).",
+  "coverage": "partial",
+  "notes": "Extension styles .ipsSideMenu as a card only; items and the active state are untouched (dark-brown active pill, faint hover). Store categories box is display:none in custom.css, so the visible instance is on /search/."
+ },
+ {
+  "id": "pagination",
+  "name": "Pagination",
+  "category": "Navigation",
+  "pages": [
+   "/forums/forum/*",
+   "/forums/topic/*",
+   "/blog.html/",
+   "/blog.html/news/",
+   "/store/product/*",
+   "/online/",
+   "/search/?q=clay"
+  ],
+  "selectors": [
+   ".ipsPagination",
+   ".ipsPagination_first",
+   ".ipsPagination_prev",
+   ".ipsPagination_page",
+   ".ipsPagination_active",
+   ".ipsPagination_next",
+   ".ipsPagination_last",
+   ".ipsPagination_inactive",
+   ".ipsPagination_pageJump",
+   ".ipsPagination_mini",
+   "[data-role=pageJump]",
+   "[data-role=tablePagination]"
+  ],
+  "variants": [
+   "full (first/prev/pages/next/last + 'Page 1 of 97' jump menu)",
+   "inactive first/prev (display:none)",
+   "active page",
+   "mini inline (topic rows, CMS record rows: span.ipsPagination_page)",
+   "page-jump popup form (number input + Go)"
+  ],
+  "markup": "<ul class='ipsPagination'><li class='ipsPagination_first ipsPagination_inactive'><a><i class='fa fa-angle-double-left'></i></a></li><li class='ipsPagination_prev ipsPagination_inactive'><a>Prev</a></li><li class='ipsPagination_page ipsPagination_active'><a href='...'>1</a></li><li class='ipsPagination_page'><a href='?page=2'>2</a></li><li class='ipsPagination_next'><a>Next</a></li><li class='ipsPagination_last'><a><i class='fa fa-angle-double-right'></i></a></li><li class='ipsPagination_pageJump'><a href='#' data-ipsMenu>Page 1 of 97 <i class='fa fa-caret-down'></i></a>...</li></ul>",
+  "original": "Inline-flex, 12.6px bold, 26px line-height, links padding 0 10px radius 4px with currentColor 6% hover wash; active page dark slate rgb(62,65,72) white; Prev/Next uppercase; mini version 20px lh at opacity .2 until row hover.",
+  "coverage": "partial",
+  "notes": "Full pager covered. Mini pager uses <span class=ipsPagination_page><a>: extension's .ipsPagination_page rule turns each span into a 34px box while the inner <a> stays unstyled, and the .2 opacity fade remains. Page-jump label gets boxed too."
+ },
+ {
+  "id": "pager-prev-next",
+  "name": "Item pager (back to listing)",
+  "category": "Navigation",
+  "pages": [
+   "/forums/topic/*",
+   "/blog.html/news/*"
+  ],
+  "selectors": [
+   ".ipsPager",
+   ".ipsPager_prev",
+   ".ipsPager_next",
+   ".ipsPager_type",
+   ".ipsPager_title"
+  ],
+  "variants": [
+   "prev only: 'Go to topic listing' / 'Go to records'"
+  ],
+  "markup": "<div class='ipsPager ipsSpacer_top'><div class='ipsPager_prev'><a href='/forums/forum/7-news/' title='Go to News' rel='parent'><span class='ipsPager_type'>Go to topic listing</span></a></div></div>",
+  "original": "Cream strip rgba(255,242,211,.5), links padding 8px 1.8em with a big FontAwesome chevron ::after (2em).",
+  "coverage": "none",
+  "notes": "No rules in style.css; cream band remains in dark mode. Chevron is a pseudo-element glyph (\\f105)."
+ },
+ {
+  "id": "dropdown-menu",
+  "name": "Dropdown menu",
+  "category": "Navigation",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   ".ipsMenu",
+   ".ipsMenu_auto",
+   ".ipsMenu_normal",
+   ".ipsMenu_narrow",
+   ".ipsMenu_medium",
+   ".ipsMenu_selectable",
+   ".ipsMenu_withStem",
+   ".ipsMenu_item",
+   ".ipsMenu_itemChecked",
+   "[data-ipsMenu]",
+   "[data-noSelect]",
+   ".ipsMenu_topCenter"
+  ],
+  "variants": [
+   "selectable sort menu with checked item",
+   "filter menu (online users groups)",
+   "comment ellipsis menu (Report)",
+   "share menu",
+   "tag popup (cTagPopup)",
+   "theme menu (opens above)",
+   "page-jump menu",
+   "stem (arrow) variants added by JS (ipsMenu_bottomLeft/topCenter...)"
+  ],
+  "markup": "<ul class='ipsMenu ipsMenu_auto ipsMenu_withStem ipsMenu_selectable ipsHide' id='elSortByMenu_..._menu'><li class='ipsMenu_item ipsMenu_itemChecked' data-ipsMenuValue='last_post' data-sortDirection='desc'><a href='...?sortby=last_post&amp;sortdirection=desc'>Recently Updated</a></li><li class='ipsMenu_item ' data-ipsMenuValue='title'><a href='...'>Title</a></li><li class='ipsMenu_item ' data-noSelect='true'><a href='...' data-ipsDialog data-ipsDialog-title='Custom Sort'>Custom</a></li></ul>",
+  "original": "Cream rgba(255,242,211,.95), popup shadow, 4px radius; items 11px 20px padding; checked item gets a check glyph; stems are CSS border triangles coloured white (topCenter overridden to cream).",
+  "coverage": "partial",
+  "notes": "Body and items covered; stem triangles (::before/::after border-*-color: rgb(area_background_reset) i.e. white) are not, so a white arrow shows on dark menus. Position classes are added by JS."
+ },
+ {
+  "id": "forum-category-list",
+  "name": "Forum index category block",
+  "category": "Lists",
+  "pages": [
+   "/forums/"
+  ],
+  "selectors": [
+   ".cForumList",
+   "li.cForumRow.ipsBox",
+   ".cForumTitle",
+   ".cForumToggle",
+   "[data-categoryID]",
+   "[data-role=forums]"
+  ],
+  "variants": [
+   "expanded",
+   "collapsed (cForumRow_hidden, JS)"
+  ],
+  "markup": "<ol class='ipsList_reset cForumList' data-controller='core.global.core.table, forums.front.forum.forumList'><li data-categoryID='3' class='cForumRow ipsBox ipsSpacer_bottom ipsResponsive_pull'><h2 class='ipsType_sectionTitle ipsType_reset cForumTitle'><a href='#' class='ipsPos_right ipsJS_show ipsType_noUnderline cForumToggle' data-action='toggleCategory'></a><a href='/forums/forum/3-vintagestory-discussion/'>Vintagestory Discussion</a></h2><ol class='ipsDataList ipsDataList_large ipsDataList_zebra' data-role='forums'>...</ol></li></ol>",
+  "original": "One cream box per category with white-30% title bar and zebra rows.",
+  "coverage": "full",
+  "notes": "Note cForumRow is used both for the category <li class=ipsBox> and for each forum row <li class=ipsDataItem>; scope selectors carefully."
+ },
+ {
+  "id": "forum-row",
+  "name": "Forum row (data item)",
+  "category": "Lists",
+  "pages": [
+   "/forums/"
+  ],
+  "selectors": [
+   "li.cForumRow.ipsDataItem",
+   ".ipsDataItem",
+   ".ipsDataItem_responsivePhoto",
+   ".ipsDataItem_icon",
+   ".ipsDataItem_category",
+   ".ipsItemStatus",
+   ".ipsItemStatus_large",
+   ".ipsItemStatus_read",
+   ".cForumIcon_normal",
+   ".ipsDataItem_main",
+   ".ipsDataItem_title",
+   ".ipsDataItem_meta",
+   ".ipsDataItem_subList",
+   ".ipsDataItem_stats",
+   ".ipsDataItem_statsLarge",
+   ".ipsDataItem_stats_number",
+   ".ipsDataItem_stats_type",
+   ".ipsDataItem_lastPoster",
+   ".ipsDataItem_withPhoto",
+   ".ipsDataItem_lastPoster__title",
+   ".ipsDataList_large",
+   ".ipsDataList_zebra"
+  ],
+  "variants": [
+   "read status icon (only state seen as guest)",
+   "with description",
+   "with sub-forum inline list",
+   "empty description"
+  ],
+  "markup": "<li class='cForumRow ipsDataItem ipsDataItem_responsivePhoto'><div class='ipsDataItem_icon ipsDataItem_category'><span class='ipsItemStatus ipsItemStatus_large cForumIcon_normal ipsItemStatus_read'><i class='fa fa-comments'></span></div><div class='ipsDataItem_main'><h4 class='ipsDataItem_title'><a>News</a></h4><div class='ipsType_richText ipsDataItem_meta'>...</div></div><div class='ipsDataItem_stats ipsDataItem_statsLarge'><dl><dt class='ipsDataItem_stats_number'>5k</dt><dd class='ipsDataItem_stats_type'>posts</dd></dl></div><ul class='ipsDataItem_lastPoster ipsDataItem_withPhoto'>..</li>",
+  "original": "Rows cream rgba(255,242,211,.5), cells padded 9px 12px, hairline separators; status icon is a 40px olive circle (item_status 114,143,71) with white fa-comments at opacity .2 when read; title 16.8px medium.",
+  "coverage": "partial",
+  "notes": "Row, title, meta, stats covered; .ipsItemStatus circle not themed (olive at 20% opacity). Unread state (ipsItemStatus without _read, ipsDataItem_unread) never seen as guest."
+ },
+ {
+  "id": "topic-row",
+  "name": "Topic row (topic list)",
+  "category": "Lists",
+  "pages": [
+   "/forums/forum/*"
+  ],
+  "selectors": [
+   ".cTopicList",
+   ".cForumTopicTable",
+   ".cTopicList .ipsDataItem",
+   ".ipsDataItem_title",
+   ".ipsContained_container",
+   "[data-role=activeUsers]",
+   ".ipsDataItem_meta",
+   ".ipsType_blendLinks",
+   ".ipsDataItem_stats",
+   "[data-statType]",
+   ".ipsDataItem_lastPoster"
+  ],
+  "variants": [
+   "normal",
+   "pinned (ipsBadge_icon positive fa-thumb-tack)",
+   "with prefix tag (ipsTag_prefix)",
+   "with inline tags + '(and N more)' popup",
+   "with mini pagination",
+   "last-poster avatar + name + time",
+   "hover preview (data-ipsHover ?preview=1)"
+  ],
+  "markup": "<li class='ipsDataItem ipsDataItem_responsivePhoto'><div class='ipsDataItem_main'><h4 class='ipsDataItem_title'><span><span class='ipsBadge ipsBadge_icon ipsBadge_small ipsBadge_positive'><i class='fa fa-thumb-tack'></i></span></span><span class='ipsContained'><a href='...'>Forum Rules</a></span></h4><div class='ipsDataItem_meta ipsType_light'><span>By <a href='...'>Tyron</a>, </span><time>Feb 19, 2018</time></div></div><ul class='ipsDataItem_stats'><li data-statType='forums_comments'>...</li></ul><ul class='ipsDataItem_lastPoster ipsDataItem_withPhoto'>...</ul></li>",
+  "original": "Cream rows rgba(255,242,211,.5); views stat in light text; no unread/hot states visible to guests.",
+  "coverage": "partial",
+  "notes": "Row covered; pinned badge, prefix and mini pagination have gaps (see those components). Unread/hot/locked topic states not observed."
+ },
+ {
+  "id": "cms-record-row",
+  "name": "CMS record list row (devlog category)",
+  "category": "Lists",
+  "pages": [
+   "/blog.html/news/",
+   "/blog.html/community-spotlight-events/"
+  ],
+  "selectors": [
+   ".cCmsListing",
+   ".cCmsRecord_row",
+   ".ipsDataList_zebra",
+   ".ipsDataItem_stats",
+   ".ipsDataItem_lastPoster"
+  ],
+  "variants": [
+   "normal",
+   "with mini pagination",
+   "locked (fa-lock)"
+  ],
+  "markup": "<ol class='ipsDataList ipsDataList_zebra cCmsListing'><li class='cCmsRecord_row ipsDataItem ipsDataItem_responsivePhoto' data-rowID='450'><div class='ipsDataItem_main'><h4 class='ipsDataItem_title'><div class='ipsContained'><a href='/blog.html/news/...-r450/'>v1.23.0-pre.1 ...</a><span class='ipsPagination ipsPagination_mini'>...</span></div></h4><div class='ipsDataItem_meta'><p class='ipsType_light'>By <a>Tyron</a>...</p></div></div><ul class='ipsDataItem_stats'><li><span class='ipsDataItem_stats_number'>115612</span><span class='ipsDataItem_stats_type'> views</span></li></ul>...</li></ol>",
+  "original": "Same as topic rows but inside a CMS Database widget; a <style> block is injected inside the <ol>.",
+  "coverage": "full",
+  "notes": "Generic ipsDataItem rules cover it."
+ },
+ {
+  "id": "activity-stream-item",
+  "name": "Activity stream item (search results, profile activity)",
+  "category": "Lists",
+  "pages": [
+   "/search/?q=clay",
+   "/profile/*",
+   "/leaderboard/"
+  ],
+  "selectors": [
+   ".ipsStream",
+   ".ipsStreamItem",
+   ".ipsStreamItem_contentBlock",
+   ".ipsStreamItem_actionBlock",
+   ".ipsStreamItem_expanded",
+   ".ipsStreamItem_container",
+   ".ipsStreamItem_header",
+   ".ipsStreamItem_contentType",
+   ".ipsStreamItem_title",
+   ".ipsStreamItem_titleSmall",
+   ".ipsStreamItem_status",
+   ".ipsStreamItem_snippet",
+   ".ipsStreamItem_meta",
+   ".ipsReactOverview",
+   ".ipsReactOverview_small",
+   ".ipsReactOverview_repCount",
+   "[data-ipsTruncate]"
+  ],
+  "variants": [
+   "content block (topic/post result with snippet)",
+   "action block (one-line 'X replied to...')",
+   "with prefix tag in title",
+   "meta: time, replies, reaction overview"
+  ],
+  "markup": "<li class='ipsStreamItem ipsStreamItem_contentBlock ipsStreamItem_expanded ipsAreaBackground_reset ipsPad'><div class='ipsStreamItem_container'><div class='ipsStreamItem_header ipsPhotoPanel ipsPhotoPanel_mini'><span class='ipsStreamItem_contentType' title='Topic'><i class='fa fa-comments'></i></span><a href='/profile/2-tyron/' class='ipsUserPhoto ipsUserPhoto_mini'><img ...></a><div><h2 class='ipsStreamItem_title'>...</h2><p class='ipsStreamItem_status'>...</p></div></div><div class='ipsStreamItem_snippet'>...</div><ul class='ipsList_inline ipsStreamItem_meta'>...</ul></div></li>",
+  "original": "Each block on cream area bg (_reset re-mapped), padding 20px, radius 4px, box shadow; content-type icon top-right in light text; snippet truncated to 3 lines by JS.",
+  "coverage": "partial",
+  "notes": "Background covered via .ipsAreaBackground_reset; no rules for content-type icon, titles or the reaction overview. Search results also include .ipsComment_feed/.ipsComment_subComments empty lists."
+ },
+ {
+  "id": "member-tile-grids",
+  "name": "Member tiles (online users, staff directory)",
+  "category": "Lists",
+  "pages": [
+   "/online/",
+   "/staff/"
+  ],
+  "selectors": [
+   ".cOnlineUser",
+   ".ipsPhotoPanel",
+   ".ipsPhotoPanel_small",
+   ".cStaffDirectory",
+   ".cStaffDirectory_full",
+   ".cStaffDirectory_blocks",
+   ".ipsGrid",
+   ".ipsGrid_span3",
+   ".ipsGrid_span4"
+  ],
+  "variants": [
+   "online user (avatar + name + 'Just now')",
+   "staff full-width row (administrators)",
+   "staff grid block (moderators, centred, ipsAreaBackground_light)"
+  ],
+  "markup": "<ol class='ipsList_reset ipsPad ipsGrid ipsGrid_collapsePhone ipsClear' data-ipsGrid data-role='tableRows'><li class='ipsGrid_span4 ipsPhotoPanel ipsPhotoPanel_small ipsClearfix cOnlineUser '><a href='/profile/...' class='ipsUserPhoto ipsUserPhoto_small'><img ...></a><div><div class='ipsContained'><h3 class='ipsType_reset ipsType_normal'><a ...>Gavin Hinds</a></h3><div><p class='ipsType_reset ipsTruncate ipsTruncate_line ipsType_light'>Just now</p></div></div></div></li></ol>",
+  "original": "Photo panels with 54px avatars; staff tiles on cream area bg.",
+  "coverage": "full",
+  "notes": "Covered via box/area-background rules; ipsGrid is JS-sized (data-ipsGrid)."
+ },
+ {
+  "id": "leaderboard-card",
+  "name": "Leaderboard member card and trophy",
+  "category": "Lists",
+  "pages": [
+   "/leaderboard/"
+  ],
+  "selectors": [
+   ".cStream_members",
+   ".cTopMembers_member",
+   ".ipsStreamItem_member",
+   ".ipsLeaderboard_trophy",
+   ".ipsLeaderboard_trophy_1",
+   ".ipsLeaderboard_trophy_2",
+   ".ipsLeaderboard_trophy_3",
+   ".ipsLeaderboard_trophy_4",
+   ".ipsType_minorHeading",
+   ".ipsHr_small",
+   ".cPopularItem"
+  ],
+  "variants": [
+   "gold/silver/bronze trophy",
+   "4th (trophy hidden)",
+   "stats: reputation + posts",
+   "Find Content light button"
+  ],
+  "markup": "<li class='ipsGrid_span3 ipsStreamItem ipsStreamItem_contentBlock ipsStreamItem_member cTopMembers_member ipsBox ipsBox--child'><span class='ipsLeaderboard_trophy ipsLeaderboard_trophy_1'><i class='fa fa-trophy'></i></span><a href='/profile/2-tyron/' class='ipsUserPhoto ipsUserPhoto_medium'>...</a><div class='ipsStreamItem_container'>...<p><span style='color: #33aa33; font-weight:bold;'>VS Team (Lead)</span></p><hr class='ipsHr ipsHr_small'>...<span class='ipsRepBadge ipsRepBadge_positive'><i class='fa fa-plus-circle'></i> 307</span></div></li>",
+  "original": "Centred cream cards; 40px round trophy medallion with ribbon pseudo-elements (gold/silver/bronze vars); group name in inline colour.",
+  "coverage": "partial",
+  "notes": "Card covered; trophy keeps metal colours (fine); group colour inline (#33aa33) may lack contrast in dark mode. Also has a time-range dropdown and a custom date form (ipsForm_vertical) in a hidden div."
+ },
+ {
+  "id": "post",
+  "name": "Forum post / comment",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/*"
+  ],
+  "selectors": [
+   "article.cPost",
+   ".ipsComment",
+   ".ipsComment_parent",
+   ".ipsColumns_noSpacing",
+   ".ipsColumn_fluid",
+   ".cPost_contentWrap",
+   ".ipsComment_content",
+   "[data-role=commentContent]",
+   ".ipsItemControls",
+   ".ipsItemControls_left",
+   ".ipsItemControls_right",
+   ".ipsComment_controls",
+   "#elPostFeed",
+   ".cTopic"
+  ],
+  "variants": [
+   "normal",
+   "first post (topic starter)",
+   "with quotes/code/spoilers/attachments/video",
+   "mobile author strip (cAuthorPane_mobile)"
+  ],
+  "markup": "<article id='elComment_124725' class='cPost ipsBox ipsComment ipsComment_parent ipsColumns ipsColumns_noSpacing ipsColumns_collapsePhone'><div class='cAuthorPane_mobile'>...</div><aside class='ipsComment_author cAuthorPane ipsColumn ipsColumn_medium'>...</aside><div class='ipsColumn ipsColumn_fluid'><div id='comment-124725_wrap' class='ipsComment_content'><div class='ipsComment_meta ...'>...</div><div class='cPost_contentWrap'><div data-role='commentContent' class='ipsType_richText ipsContained'>...</div><div class='ipsItemControls'>...</div></div></div></div></article>",
+  "original": "Card with author column at 125px (ipsColumn_medium overridden) and the content column painted cream rgba(255,242,211,.7) via article.ipsComment > .ipsColumn_fluid; content padded 15px left.",
+  "coverage": "partial",
+  "notes": "Extension cards the article and clears .ipsComment_content, but the cream fill sits on article.ipsComment > .ipsColumn_fluid, which no rule touches: dark mode shows a cream post body. Signatures (cSignature) were not present in any fetched topic."
+ },
+ {
+  "id": "author-pane",
+  "name": "Post author pane",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/*"
+  ],
+  "selectors": [
+   "aside.cAuthorPane",
+   ".ipsComment_author",
+   ".cAuthorPane_author",
+   ".cAuthorPane_info",
+   ".cAuthorPane_photo",
+   ".cAuthorPane_photoWrap",
+   ".cAuthorPane_badge",
+   ".cAuthorPane_badge--moderator",
+   ".cAuthorPane_badge--rank",
+   ".ipsOutline",
+   ".cAuthorPane_stats",
+   ".cAuthorPane_mobile",
+   ".cAuthorPane_content",
+   "[data-role=group]"
+  ],
+  "variants": [
+   "moderator badge (blue circle with shield glyph)",
+   "rank badge image (e.g. Historian 9/9, outlined)",
+   "group name with inline colour (VS Team (Lead) #33aa33 bold) or broken style='color:#'",
+   "post count stat",
+   "mobile horizontal variant"
+  ],
+  "markup": "<aside class='ipsComment_author cAuthorPane ipsColumn ipsColumn_medium'><h3 class='ipsType_sectionHead cAuthorPane_author'><strong><a>Tyron</a></strong></h3><ul class='cAuthorPane_info ipsList_reset'><li class='cAuthorPane_photo'><div class='cAuthorPane_photoWrap'><a class='ipsUserPhoto ipsUserPhoto_large'><img></a><span class='cAuthorPane_badge cAuthorPane_badge--moderator'></span><img class='cAuthorPane_badge cAuthorPane_badge--rank ipsOutline ipsOutline:2px'></div></li><li data-role='group'><span style='color: #33aa33; font-weight:bold;'>VS Team</span></li>...</ul></aside>",
+  "original": "Transparent column on the card, name 15px normal weight, 80px avatar at opacity .8; moderator badge = blue rgb(61,101,148) circle with 2px rgba(0,0,0,.2) border; rank image outlined with drop-shadow filter (.ipsOutline).",
+  "coverage": "partial",
+  "notes": "Background (surface-2) covered; badges, avatar opacity and inline group colours not. .ipsOutline uses a 4-way drop-shadow filter keyed to --outline-border-color."
+ },
+ {
+  "id": "comment-meta",
+  "name": "Post meta row and tools",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/*",
+   "/store/product/*"
+  ],
+  "selectors": [
+   ".ipsComment_meta",
+   ".ipsComment_toolWrap",
+   ".ipsComment_badges",
+   ".ipsComment_authorBadge",
+   ".ipsComment_tools",
+   ".ipsComment_ellipsis",
+   ".ipsComment_header",
+   "time[data-short]"
+  ],
+  "variants": [
+   "'Posted <time>'",
+   "Author badge (ipsBadge_large) on replies by topic starter",
+   "ellipsis menu with Report"
+  ],
+  "markup": "<div class='ipsComment_meta ipsType_light'><div class='ipsType_light ipsComment_toolWrap'><div class='ipsComment_badges'><ul class='ipsList_reset ...'><li><strong class='ipsBadge ipsBadge_large ipsComment_authorBadge'>Author</strong></li></ul></div><ul class='ipsList_reset ipsComment_tools'><li><a href='#elControls_124725_menu' class='ipsComment_ellipsis' data-ipsMenu><i class='fa fa-ellipsis-h'></i></a><ul class='ipsMenu ipsMenu_narrow ipsHide'>...</ul></li></ul></div><div>Posted <time data-short='Nov 19'>November 19</time></div></div>",
+  "original": "Light grey rgba(19,15,12,.45) meta text; Author badge is the default ipsBadge (near-white gradient pill, dark text, 12px).",
+  "coverage": "partial",
+  "notes": "Meta/tools colours covered; .ipsComment_authorBadge keeps IPS badge background (see badge)."
+ },
+ {
+  "id": "reactions",
+  "name": "Reactions bar",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/*",
+   "/blog.html/news/*"
+  ],
+  "selectors": [
+   ".ipsReact",
+   ".ipsReact_blurb",
+   ".ipsReact_reactions",
+   ".ipsReact_reactCount",
+   "[data-role=reactionBlurb]"
+  ],
+  "variants": [
+   "read-only counts (guest: span, not a)",
+   "multiple reaction types (Like, Cookie time, Amazing!, Mind=blown, Thanks, Wolf Bait, Sad)"
+  ],
+  "markup": "<div class='ipsItemControls_right ipsClearfix ' data-controller='core.front.core.reaction'><div class='ipsReact ipsPos_right'><div class='ipsReact_blurb ' data-role='reactionBlurb'><ul class='ipsReact_reactions'><li class='ipsReact_reactCount'><span data-ipsTooltip title='Like'><span><img src='//media.vintagestory.at/reactions/react_like.png' alt='Like' loading='lazy'></span><span>19</span></span></li>...</ul></div></div></div>",
+  "original": "Each count is a 26px pill: cream rgba(255,250,237,.95), 1px grey border, 20px reaction PNG + 12.6px bold count.",
+  "coverage": "none",
+  "notes": "Not in style.css; cream pills with dark count remain in dark mode. Logged-in users get <a> pills with hover focus ring - not seen."
+ },
+ {
+  "id": "quote",
+  "name": "Quote block",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/*"
+  ],
+  "selectors": [
+   "blockquote.ipsQuote",
+   ".ipsQuote_citation",
+   ".ipsQuote_contents",
+   "[data-ipsquote]",
+   ".ipsQuote_contents.ipsTruncate"
+  ],
+  "variants": [
+   "anonymous 'Quote'",
+   "cited ('5 minutes ago, Micah Holmes said:')",
+   "nested",
+   "truncated with gradient fade (JS)",
+   "collapsed/expanded toggle glyph (JS)"
+  ],
+  "markup": "<blockquote class='ipsQuote' data-ipsquote='' data-ipsquote-username='Tyron' data-ipsquote-timestamp='1795110097'><div class='ipsQuote_citation'>5 minutes ago, Micah Holmes said:</div><div class='ipsQuote_contents'><p>I assume i got wrong one?</p></div></blockquote>",
+  "original": "Grey wash rgba(128,128,128,.2) with 4px rgba(45,55,72,.15) border, radius 4px; citation bar rgba(96,96,96,.5) bold 13.7px; truncated quotes fade to rgb(204,194,169).",
+  "coverage": "full",
+  "notes": "The truncate ::after gradient (custom.css, cream->tan) is not overridden and will show a light fade in dark mode."
+ },
+ {
+  "id": "code-block",
+  "name": "Code block",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/22690-4-way-copper-hub/",
+   "/forums/topic/22692-drying-box/"
+  ],
+  "selectors": [
+   "pre.ipsCode",
+   ".prettyprint",
+   ".prettyprinted",
+   ".lang-html",
+   "span.pln"
+  ],
+  "variants": [
+   "plain (all seen were lang-html, single .pln span)",
+   "inside spoiler"
+  ],
+  "markup": "<pre class='ipsCode prettyprint lang-html prettyprinted'><span class='pln'>{\n code: 'craftsmanship:woodenaxlehub',\n class: 'BlockAxle',\n ...\n}</span></pre>",
+  "original": "Light area bg rgb(247,250,252), padding 15px !important, no border, radius 4px; Google-prettify token colours (.pln color:#000).",
+  "coverage": "partial",
+  "notes": "Container covered, but prettify token spans keep hard-coded colours (.pln #000 etc.), so code text is black on a dark surface in dark mode."
+ },
+ {
+  "id": "spoiler",
+  "name": "Spoiler",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/22690-4-way-copper-hub/",
+   "/store/product/1-single-game-account/"
+  ],
+  "selectors": [
+   ".ipsSpoiler",
+   "[data-ipsspoiler]",
+   ".ipsSpoiler_header",
+   ".ipsSpoiler_contents",
+   ".ipsSpoiler_closed",
+   ".ipsSpoiler_open"
+  ],
+  "variants": [
+   "closed (JS adds ipsSpoiler_closed, eye glyph)",
+   "open",
+   "containing code or inline-styled white div"
+  ],
+  "markup": "<div class='ipsSpoiler' data-ipsspoiler=''><div class='ipsSpoiler_header'><span>Spoiler</span></div><div class='ipsSpoiler_contents'><div style='background-color:#ffffff;color:#000000;font-size:14px;'><pre class='ipsCode prettyprint lang-html prettyprinted'>...</pre></div></div></div>",
+  "original": "Same shell as quotes: grey wash rgba(128,128,128,.2), header bar rgba(96,96,96,.5) bold with eye/eye-slash toggle glyph.",
+  "coverage": "none",
+  "notes": "No .ipsSpoiler rules in style.css. Pasted content often carries inline white background/black text (dark-mode inline fixers partly catch it)."
+ },
+ {
+  "id": "mention",
+  "name": "User mention",
+  "category": "Content",
+  "pages": [
+   "/forums/topic/13823-whats-your-humorous-story/"
+  ],
+  "selectors": [
+   "a[data-mentionid]"
+  ],
+  "variants": [
+   "default",
+   "hover (brightness 1.2)"
+  ],
+  "markup": "<a contenteditable='false' data-ipshover='' data-ipshover-target='/profile/262788-traugdor/?do=hovercard' data-mentionid='262788' href='/profile/262788-traugdor/' rel=''>@traugdor</a>",
+  "original": "Blue pill rgb(61,101,148), white 90% text, padding .1em .8em, radius 20px.",
+  "coverage": "none",
+  "notes": "Extension's generic link colour rule (a:where(...)) can tint the white text; needs explicit treatment."
+ },
+ {
+  "id": "rich-text",
+  "name": "Rich text (posts, CMS pages)",
+  "category": "Content",
+  "pages": [
+   "/",
+   "/sysrequirements/",
+   "/selfhosting/",
+   "/faq.html/",
+   "/media.html/",
+   "/roadmap.html/",
+   "/forums/topic/*",
+   "/blog.html/news/*"
+  ],
+  "selectors": [
+   ".ipsType_richText",
+   ".ipsType_normal",
+   ".ipsType_medium",
+   ".ipsContained",
+   "[style*=font-size]",
+   "table",
+   "ul",
+   "img.ipsEmoji",
+   "img[data-emoticon]",
+   "abbr"
+  ],
+  "variants": [
+   "inline font-size spans (12/14/16/18/20/24px)",
+   "raw <table> (sysreq specs, media video grid with inline td padding)",
+   "bullet lists",
+   "roadmap tick: span style='color:#2fcc71' inside span style='color:#95a5a6'",
+   "twemoji / custom emoticons",
+   "abbr with tooltip (home 'Also available for purchase on*')"
+  ],
+  "markup": "<div class='ipsWidget_inner ipsPad ipsType_richText'><p><span style='font-size:16px;'><strong>Hardware Requirements</strong></span><br>Below system requirements are for the survival mode...</p><table><tbody><tr><td>Operating System</td><td>Linux, macOS 13+, Windows 10+, 64 bit</td></tr>...</tbody></table></div>",
+  "original": "line-height 1.5 (custom.css), body text dark; headings are just bold spans with inline px sizes; tables have no borders/zebra.",
+  "coverage": "partial",
+  "notes": "Text colour and inline white/black backgrounds handled; raw tables (not .ipsTable) unstyled; inline greys like #95a5a6 untouched. Privacy page rich text forced text-align:left."
+ },
+ {
+  "id": "cms-featured-entry",
+  "name": "Devlog featured entry (CMS listing article)",
+  "category": "Content",
+  "pages": [
+   "/blog.html/"
+  ],
+  "selectors": [
+   "article.cCmsCategoryFeaturedEntry",
+   ".ipsPhotoPanel_small",
+   ".ipsPhotoPanel_notPhone",
+   "h2.ipsType_pageTitle",
+   "body.cCmsDatabase_news",
+   "article.id425"
+  ],
+  "variants": [
+   "full entry body with images",
+   "footer: 'Go to Article' + views",
+   "per-record class with numeric id (e.g. '450', 'id444')"
+  ],
+  "markup": "<article class='cCmsCategoryFeaturedEntry 450'><header class='ipsPhotoPanel ipsPhotoPanel_notPhone ipsPhotoPanel_small'><a class='ipsUserPhoto ipsUserPhoto_small'><img ...></a><div><h2 class='ipsType_pageTitle'><a href='/blog.html/news/...-r450/'>v1.23.0-pre.1 ...</a></h2><p class='ipsType_light'>By <a>Tyron</a>, in <a href='/blog.html/news/'>News</a>, <time>...</time></p></div></header><div><section class='ipsType_richText'>...</section><ul class='ipsList_inline'><li><strong><a href='...'>Go to Article</a></strong></li><li class='ipsType_light'>115607 views</li></ul></div></article>",
+  "original": "Stacked inside a Database widget box, 20px bottom margin, separated only by spacing; articles.css can attach a per-entry background GIF (article.id425).",
+  "coverage": "partial",
+  "notes": "Inherits widget card; no separators/typography for individual entries. Classes like '450' are invalid CSS identifiers (need [class~='450'])."
+ },
+ {
+  "id": "cms-record-article",
+  "name": "CMS record (devlog post) page",
+  "category": "Content",
+  "pages": [
+   "/blog.html/news/1222-grinding-wheel-de-dimensionalizer-r444/"
+  ],
+  "selectors": [
+   "article.ipsContained.ipsBox",
+   ".ipsPhotoPanel_tiny",
+   ".cCmsRecord_image",
+   ".ipsItemControls"
+  ],
+  "variants": [
+   "header box with tiny avatar, share + disabled follow",
+   "article box with reactions + Report link",
+   "pager 'Go to records'"
+  ],
+  "markup": "<article class='ipsContained ipsSpacer_top ipsBox ipsResponsive_pull id444'><div class='ipsClearfix ipsPadding '><section class='ipsType_richText ipsContained ipsType_normal'>...</section></div><div class='ipsItemControls'><div class='ipsItemControls_right ipsClearfix ' data-controller='core.front.core.reaction'>...</div><ul class='ipsComment_controls ipsClearfix ipsItemControls_left'><li><a href='...?do=report' class='ipsButton ipsButton_link ipsButton_verySmall ipsButton_fullWidth' data-ipsDialog>Report</a></li></ul></div></article>",
+  "original": "Cream box inside the cream Database widget (double cream).",
+  "coverage": "full",
+  "notes": "Topics in the News forum also end with 'View full record' link back here; comments on records were not seen."
+ },
+ {
+  "id": "store-review",
+  "name": "Product review",
+  "category": "Content",
+  "pages": [
+   "/store/product/1-single-game-account/",
+   "/store/product/7-simple-server-hosting-8-slots/"
+  ],
+  "selectors": [
+   "article.ipsComment.ipsBox--child",
+   ".ipsComment_header",
+   ".ipsComment_author",
+   ".ipsComment_meta",
+   "[data-role=commentContent]"
+  ],
+  "variants": [
+   "with star rating + 'N of N members found this review helpful'",
+   "mobile helpful counter (fa-smile-o)",
+   "with spoiler"
+  ],
+  "markup": "<article class='ipsBox ipsBox--child ipsComment ipsComment_parent'><div><div class='ipsComment_header'><div class='ipsPhotoPanel ipsPhotoPanel_small'><a class='ipsUserPhoto ipsUserPhoto_small'>...</a><div><h3 class='ipsComment_author'><strong><a>DamienBladez</a></strong><span class='ipsRepBadge ipsRepBadge_neutral'><i class='fa fa-circle'></i> 0</span></h3><p class='ipsComment_meta ipsType_light'><time>October 11</time></p><ul class='ipsList_inline ipsRating ipsRating_large'>...</ul></div></div>...</div><div class='ipsType_richText ipsContained'>...</div></div></article>",
+  "original": "Nested cream boxes inside the cream 'Product Reviews' panel.",
+  "coverage": "partial",
+  "notes": "Here h3.ipsComment_author is a heading, not an aside; extension's .ipsComment_author surface-2 fill paints a block behind the name line."
+ },
+ {
+  "id": "blog-grid-card",
+  "name": "Blog app grid card",
+  "category": "Content",
+  "pages": [
+   "/blogs/"
+  ],
+  "selectors": [
+   ".cBlog_grid",
+   ".cBlog_grid_row",
+   ".cBlog_grid_row--primary",
+   ".cBlog_grid_item",
+   ".cBlog_grid_item__image",
+   ".cBlog_grid_catBadge",
+   ".cBlog_grid_item__body",
+   ".cBlog_grid_item__title",
+   ".cBlog_grid_item__snippet",
+   ".cBlog_grid_item__stats",
+   ".cBlog_grid_item__comments"
+  ],
+  "variants": [
+   "primary row card with pattern image (inline background-image + hsl colour)"
+  ],
+  "markup": "<article class='cBlog_grid_item ipsBox'><div class='cBlog_grid_item__image' style='background-image: url(...pattern.png); background-color: hsl(200, 100%, 80% )'><div class='cBlog_grid_catBadge'><a href='/blogs/blog/4-.../'>Blog name</a></div></div><div class='cBlog_grid_item__body'><h2 class='cBlog_grid_item__title ipsType_pageTitle'>...</h2><section class='cBlog_grid_item__snippet ipsType_richText' data-ipsTruncate>...</section><hr class='ipsHr'><div class='cBlog_grid_item__stats'>...<div class='cBlog_grid_item__comments'><a><i class='fa fa-comment'></i> 1</a></div></div></div></article>",
+  "original": "IPS blog.css card with pastel pattern header and dark category badge.",
+  "coverage": "partial",
+  "notes": "Only one (test) entry exists; the real Devlog is the CMS database at /blog.html/, not this app. Card covered via ipsBox; image header/badge not."
+ },
+ {
+  "id": "tags",
+  "name": "Tags and topic prefix",
+  "category": "Feedback",
+  "pages": [
+   "/forums/forum/*",
+   "/forums/topic/22690-*",
+   "/search/?q=clay",
+   "/profile/*"
+  ],
+  "selectors": [
+   ".ipsTags",
+   ".ipsTags_inline",
+   ".ipsTag",
+   ".ipsTag_prefix",
+   ".cTagPopup",
+   "[data-tag-label]"
+  ],
+  "variants": [
+   "tag pill",
+   "prefix pill (before title)",
+   "'(and N more)' popup menu",
+   "highlighted search term <mark> inside tag"
+  ],
+  "markup": "<ul class='ipsTags ipsTags_inline ipsList_inline ipsGap:1 ipsGap_row:0'><li><a href='/tags/trader/' class='ipsTag' title='Find other content tagged with &#39;trader&#39;' rel='tag' data-tag-label='trader'><span>trader</span></a></li><li class='ipsType_small'><span class='ipsType_light ipsCursor_pointer' data-ipsMenu id='elTags_563108395'>(and 1 more) <i class='fa fa-caret-down ipsJS_show'></i></span><div class='ipsHide ipsMenu ipsMenu_normal ipsPad_half cTagPopup'>...</div></li></ul> <a href='/tags/docker/' class='ipsTag_prefix' rel='tag' data-tag-label='docker'><span>docker</span></a>",
+  "original": "Both tags and prefixes: green rgba(67,122,21,.45) pills with cream #fffcd5 text (!important), 11px, lh 20px, padding 0 12px, fully rounded.",
+  "coverage": "partial",
+  "notes": ".ipsTag covered; .ipsTag_prefix is not, so prefixes keep the green/cream look. Colour rules use !important on the site side."
+ },
+ {
+  "id": "badge",
+  "name": "Badge",
+  "category": "Feedback",
+  "pages": [
+   "/forums/forum/*",
+   "/forums/topic/22690-*",
+   "/search/?q=clay"
+  ],
+  "selectors": [
+   ".ipsBadge",
+   ".ipsBadge_icon",
+   ".ipsBadge_small",
+   ".ipsBadge_large",
+   ".ipsBadge_positive",
+   ".ipsBadge_style1",
+   ".ipsComment_authorBadge",
+   "[data-role=fieldCount]"
+  ],
+  "variants": [
+   "icon + small + positive (Pinned thumb-tack)",
+   "large (Author)",
+   "small style1 count (search filter counts, hidden)"
+  ],
+  "markup": "<span class='ipsBadge ipsBadge_icon ipsBadge_small ipsBadge_positive' data-ipsTooltip title='Pinned'><i class='fa fa-thumb-tack'></i></span> <strong class='ipsBadge ipsBadge_large ipsComment_authorBadge'>Author</strong> <span class='ipsBadge ipsBadge_small ipsBadge_style1 ipsHide' data-role='fieldCount'>0</span>",
+  "original": "Pill, lh 2, 10-12px weight 500; positive = pale green #e3f3ec bg with #2C8C69 icon; default = near-white gradient on currentColor with dark text; icon badge is a 2em circle.",
+  "coverage": "partial",
+  "notes": "Extension only sets radius; colours come from --badge--background/--badge--color custom properties, so remapping those vars is the cleanest hook."
+ },
+ {
+  "id": "rep-badge",
+  "name": "Reputation badge and score",
+  "category": "Feedback",
+  "pages": [
+   "/store/product/*",
+   "/leaderboard/",
+   "/profile/*"
+  ],
+  "selectors": [
+   ".ipsRepBadge",
+   ".ipsRepBadge_positive",
+   ".ipsRepBadge_neutral",
+   ".cProfileRepScore",
+   ".cProfileRepScore_positive"
+  ],
+  "variants": [
+   "positive (fa-plus-circle, green)",
+   "neutral (fa-circle, grey #b3b3b3)",
+   "profile reputation circle (cProfileRepScore_positive)"
+  ],
+  "markup": "<span title='Member&#39;s total reputation' data-ipsTooltip class='ipsRepBadge ipsRepBadge_positive'><i class='fa fa-plus-circle'></i> 1</span>",
+  "original": "11px inline text coloured #2C8C69 (positive) / #b3b3b3 (neutral) with !important.",
+  "coverage": "none",
+  "notes": "Colours are !important on the site side; readable in both themes, but no token mapping."
+ },
+ {
+  "id": "rating-stars",
+  "name": "Star rating",
+  "category": "Commerce",
+  "pages": [
+   "/store/category/*",
+   "/store/product/*"
+  ],
+  "selectors": [
+   ".ipsRating",
+   ".ipsRating_collective",
+   ".ipsRating_on",
+   ".ipsRating_off",
+   ".ipsRating_half",
+   ".ipsRating_medium",
+   ".ipsRating_large"
+  ],
+  "variants": [
+   "on",
+   "half (two flipped fa-star-half)",
+   "off",
+   "medium (cards)",
+   "large (product header, reviews)"
+  ],
+  "markup": "<div class='ipsClearfix ipsRating ipsRating_medium'><ul class='ipsRating_collective'><li class='ipsRating_on'><i class='fa fa-star'></i></li>...<li class='ipsRating_half'><i class='fa fa-star-half'></i><i class='fa fa-star-half fa-flip-horizontal'></i></li></ul></div> <span class='ipsType_small'>(466)</span>",
+  "original": "Orange rgb(255,152,0) stars, 14-16px; off/half halves greyed.",
+  "coverage": "none",
+  "notes": "Half star is built from two mirrored half glyphs; off-state grey may vanish on dark surfaces."
+ },
+ {
+  "id": "tooltip",
+  "name": "Tooltip",
+  "category": "Feedback",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "[data-ipsTooltip]",
+   "#ipsTooltip",
+   ".ipsTooltip",
+   ".ipsTooltip_top",
+   ".ipsTooltip_bottom"
+  ],
+  "variants": [
+   "top",
+   "bottom",
+   "left/right"
+  ],
+  "markup": "<span class='ipsBadge ipsBadge_icon ipsBadge_small ipsBadge_positive' data-ipsTooltip title='Pinned'>...</span>",
+  "original": "Created by JS on hover: dark #2a2a2a box, white 12.6px text, 4px radius, CSS-triangle stem.",
+  "coverage": "none",
+  "notes": "Element is injected at runtime (not in static HTML); only the data-ipsTooltip triggers were seen. Already dark, so acceptable in both themes."
+ },
+ {
+  "id": "hovercard",
+  "name": "Hovercard (profile / topic preview)",
+  "category": "Feedback",
+  "pages": [
+   "all lists and posts"
+  ],
+  "selectors": [
+   "[data-ipsHover]",
+   "[data-ipsHover-target]",
+   ".ipsHovercard",
+   ".ipsHovercard_stem"
+  ],
+  "variants": [
+   "member hovercard (?do=hovercard, width 370)",
+   "topic preview (?preview=1, timeout 1.5s)"
+  ],
+  "markup": "<a href='/profile/2-tyron/' rel='nofollow' data-ipsHover data-ipsHover-width='370' data-ipsHover-target='/profile/2-tyron/?do=hovercard' class='ipsUserPhoto ipsUserPhoto_tiny' title='Go to Tyron&#39;s profile'>...</a>",
+  "original": "White popup with popup shadow and stem, content loaded by AJAX.",
+  "coverage": "none",
+  "notes": "Runtime-only markup (not fetched). White popup will clash in dark mode; inner content is ipsPhotoPanel/ipsButton etc."
+ },
+ {
+  "id": "dialog",
+  "name": "Dialog / modal",
+  "category": "Feedback",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "[data-ipsDialog]",
+   "[data-ipsDialog-size]",
+   ".ipsDialog",
+   ".ipsDialog_narrow",
+   ".ipsDialog_medium",
+   ".ipsDialog_title",
+   ".ipsDialog_fixed"
+  ],
+  "variants": [
+   "narrow (Sign Up)",
+   "medium (Report post/record)",
+   "Custom Sort",
+   "Forgot your password?",
+   "Registration Terms"
+  ],
+  "markup": "<a href='/register/' data-ipsdialog data-ipsdialog-size='narrow' data-ipsdialog-title='Sign Up' data-ipsdialog-fixed='true' id='elRegisterButton_mobile' class='ipsButton ipsButton_small ipsButton_fullWidth ipsButton_important'>Sign Up</a>",
+  "original": "Full-page overlay; white panel radius 8px with heavy dark shadow, title 21px bold; custom.css adds 10px padding to .ipsDialog > div.",
+  "coverage": "none",
+  "notes": "Runtime-only markup. style.css targets .ipsModal .ipsModal_inner (not used by IPS 4.x) instead of .ipsDialog > div / .ipsDialog_title."
+ },
+ {
+  "id": "empty-state",
+  "name": "Empty / info state",
+  "category": "Feedback",
+  "pages": [
+   "/store/cart/",
+   "/profile/*"
+  ],
+  "selectors": [
+   ".ipsBox_alt",
+   ".ipsType_huge",
+   ".ipsType_veryLarge",
+   ".ipsBox.ipsPad.ipsType_center.ipsType_large.ipsType_light"
+  ],
+  "variants": [
+   "cart empty with icon, heading and 'Go to the store' button",
+   "profile 'recent visitors block is disabled' centred light text"
+  ],
+  "markup": "<div class='ipsBox_alt'><div class='ipsType_center ipsPad'><i class='ipsType_huge fa fa-shopping-cart'></i><h1 class='ipsType_reset ipsType_veryLarge ipsType_center'>Your Cart</h1></div><div data-controller='nexus.front.store.cartReview'><div data-role='cart'><div class='ipsBox ipsPad ipsType_center ipsType_large ipsType_light'>You have no items in your cart right now<br><br><a href='/store/' class='ipsButton ipsButton_primary ipsButton_medium'>Go to the store</a></div></div></div></div>",
+  "original": "Big icon + heading on cream ipsBox_alt, inner cream box with light text and green button.",
+  "coverage": "partial",
+  "notes": "Inner box covered; outer .ipsBox_alt cream not. ipsMessage (info/warning/error) blocks and ipsEmptyMessage were not present in any guest page fetched."
+ },
+ {
+  "id": "user-photo",
+  "name": "User photo / avatar",
+  "category": "Media",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   ".ipsUserPhoto",
+   ".ipsUserPhoto_tiny",
+   ".ipsUserPhoto_mini",
+   ".ipsUserPhoto_small",
+   ".ipsUserPhoto_medium",
+   ".ipsUserPhoto_large",
+   ".ipsUserPhoto_xlarge",
+   ".ipsPhotoPanel",
+   ".ipsPhotoPanel_tiny",
+   ".ipsPhotoPanel_mini",
+   ".ipsPhotoPanel_small"
+  ],
+  "variants": [
+   "tiny 34px (last poster)",
+   "mini 44px (stream, topic header)",
+   "small 54px (reviews, staff, online)",
+   "medium (leaderboard)",
+   "large 80px (post author, custom)",
+   "xlarge 120px (profile)",
+   "letter-avatar data:image SVG fallback"
+  ],
+  "markup": "<a href='/profile/819065-drahkar/' rel='nofollow' data-ipsHover data-ipsHover-width='370' data-ipsHover-target='/profile/819065-drahkar/?do=hovercard' class='ipsUserPhoto ipsUserPhoto_tiny' title='Go to Drahkar&#39;s profile'><img src='//media.vintagestory.at/monthly_2026_12/...thumb.png' alt='Drahkar' loading='lazy'></a>",
+  "original": "Circular (radius 500px), white backing, 2px margin; custom.css dims images to opacity .8 (and large to 80x80 at opacity .8).",
+  "coverage": "none",
+  "notes": "Only #elUserNav photos are touched by the extension; the .8 opacity dimming remains everywhere. Members without photos get inline data:image SVG initials."
+ },
+ {
+  "id": "embedded-video",
+  "name": "Embedded video",
+  "category": "Media",
+  "pages": [
+   "/",
+   "/media.html/",
+   "/presskit.html/",
+   "/forums/topic/*",
+   "/blog.html/"
+  ],
+  "selectors": [
+   ".ipsEmbeddedVideo",
+   "iframe[data-embed-src]",
+   "video.ipsEmbeddedVideo",
+   "video.800maxwidth"
+  ],
+  "variants": [
+   "YouTube iframe in responsive wrapper (home hero)",
+   "bare iframes in a table grid (media page, fixed 500x281)",
+   "native <video controls> (devlog topics)",
+   "video capped 800px (class '800maxwidth')"
+  ],
+  "markup": "<div class='ipsEmbeddedVideo'><div><iframe allowfullscreen='' frameborder='0' height='270' width='1300' data-embed-src='https://www.youtube.com/embed/NJjifFq1NGY?feature=oembed'></iframe></div></div> <video class='800maxwidth ipsEmbeddedVideo' controls='' data-controller='core.global.core.embeddedvideo'>...</video>",
+  "original": "Wrapper is a 56.25% padding-bottom aspect box with absolutely positioned iframe; custom.css caps video in app_cms widgets at 800px.",
+  "coverage": "partial",
+  "notes": "Extension only rounds iframes inside #elCmsPageWrap; the home hero iframe sits in the header widget area, outside it. iframes use data-embed-src (lazy-loaded by JS). Class '800maxwidth' starts with a digit (needs escaping)."
+ },
+ {
+  "id": "attached-image",
+  "name": "Attached / inline image",
+  "category": "Media",
+  "pages": [
+   "/",
+   "/forums/topic/*",
+   "/blog.html/news/*",
+   "/store/",
+   "/selfhosting/",
+   "/stories/storyexcerpt-ghosts.html/"
+  ],
+  "selectors": [
+   "a.ipsAttachLink",
+   ".ipsAttachLink_image",
+   ".ipsAttachLink_left",
+   ".ipsAttachLink_right",
+   "img.ipsImage",
+   ".ipsImage_thumbnailed",
+   "[data-fileid]",
+   "[data-ratio]"
+  ],
+  "variants": [
+   "linked full-size image (lightbox)",
+   "floated left/right (story excerpts)",
+   "logo images with inline width (home 'also available' row)"
+  ],
+  "markup": "<a class='ipsAttachLink ipsAttachLink_image' data-fileext='png' data-fileid='52304' href='//media.vintagestory.at/monthly_2026_11/weapontypes.png...'><img alt='weapontypes.thumb.png...' class='ipsImage ipsImage_thumbnailed' data-fileid='52304' data-ratio='55.10' width='1000' src='//media.vintagestory.at/monthly_2026_11/weapontypes.thumb.png...'></a>",
+  "original": "Plain images, 15px bottom margin, no frame; lightbox opened by JS (core.front.core.lightboxedImages).",
+  "coverage": "none",
+  "notes": "Fine as-is; consider radius. Lightbox overlay is runtime-only. Non-image file attachments (ipsAttachLink_block) not seen."
+ },
+ {
+  "id": "profile-header",
+  "name": "Profile header (cover, photo, stats bar)",
+  "category": "Media",
+  "pages": [
+   "/profile/819065-drahkar/"
+  ],
+  "selectors": [
+   "#elProfileHeader",
+   ".ipsPageHead_special",
+   ".ipsCoverPhoto_container",
+   ".ipsCoverPhoto_photo",
+   "#elProfilePhoto",
+   ".cProfileHeader_name",
+   ".ipsPageHead_barText",
+   "#elProfileStats",
+   ".ipsType_minorHeading",
+   "[data-role=switchView]",
+   "#elProfileInfoColumn",
+   ".cProfileSidebarBlock",
+   ".cProfileAchievements"
+  ],
+  "variants": [
+   "default pattern cover with inline hsl background",
+   "rank/achievements widget",
+   "stats: Posts / Joined / Last visited",
+   "Content/Profile switch buttons (veryLight)"
+  ],
+  "markup": "<div class='ipsPageHead_special'><div class='ipsCoverPhoto_container' style='background-color: hsl(71, 100%, 80% )'><img class='ipsCoverPhoto_photo'></div><div class='ipsColumns'><div class='ipsColumn ipsColumn_fixed ipsColumn_narrow' id='elProfilePhoto'><a data-ipsLightbox class='ipsUserPhoto ipsUserPhoto_xlarge'><img ...></a></div><div class='ipsColumn ipsColumn_fluid'><div class='ipsPad cProfileHeader_name'><h1 class='ipsPageHead_barText'>Drahkar</h1><span class='ipsPageHead_barText'><span style='color:#'>Vintarian</span></span></div></div></div></div><div id='elProfileStats'>...</div>",
+  "original": "Pastel pattern cover (inline hsl), name/title in black 60% bar-text chips with white text; stats bar orange rgba(255,187,81,.34) (stock is dark slate) with white 14.7px text.",
+  "coverage": "none",
+  "notes": "No profile rules in style.css. Cover colour is inline per member. Activity tab content uses ipsStream (see activity-stream-item)."
+ },
+ {
+  "id": "home-landing-blocks",
+  "name": "Home landing blocks (hero video, buy CTA, store logos, feature list)",
+  "category": "Content",
+  "pages": [
+   "/"
+  ],
+  "selectors": [
+   "#elCmsPageWrap",
+   ".ipsGrid_span6",
+   ".accountstatsshort",
+   ".alsobuyat",
+   ".store-ihla",
+   ".store-vcc",
+   ".fpIcon",
+   ".fpIcon.ethical",
+   ".fpIcon.social",
+   ".fpIcon.open",
+   ".fpIcon.handmade",
+   "abbr"
+  ],
+  "variants": [
+   "hero YouTube embed",
+   "intro paragraph 18px",
+   "'Early Access...' + player stats (filled by playerstats.js)",
+   "Buy now CTA (buyembedded)",
+   "partner store logos (Ilha Restrita and vintagestory.cc hidden via display:none, Humble shown)",
+   "'Held to high standards' list with 20px PNG icons (fpIcon)",
+   "'Loaded with content' list"
+  ],
+  "markup": "<p style='text-align:center;'>Early Access. Fully playable on Windows, Mac and Linux. <span class='accountstatsshort'> </span></p><p style='text-align:center;'><a class='store-ihla ipsAttachLink ipsAttachLink_image' href='https://ilharestrita.com/...'><img class='alsobuyat ipsImage ipsImage_thumbnailed' style='width:180px;height:auto;' ...></a> <a href='...'><img class='alsobuyat ipsImage ipsImage_thumbnailed' style='width:183px;height:auto;' ...></a></p><p><span style='font-size:16px;'><strong class='fpIcon ethical'>Honest pricing</strong><br>No marketplace...</span></p>",
+  "original": "Widgets on a cream main area; feature headings get 26px left padding with dark PNG icons (Page-Ethical/Social/Open/Handmade); store logos scale 1.2 on hover.",
+  "coverage": "partial",
+  "notes": "Widgets covered; .fpIcon PNGs are dark line icons (need --vse-icon-filter in dark mode); .alsobuyat hover scale untouched; .accountstatsshort content is injected by uploads/page_objects/playerstats.js."
+ },
+ {
+  "id": "store-category-tile",
+  "name": "Store category tile",
+  "category": "Commerce",
+  "pages": [
+   "/store/"
+  ],
+  "selectors": [
+   ".cNexusCategoryBlock",
+   ".cNexusCategoryBlock > a",
+   ".cNexusCategoryBlock .ipsType_sectionHead",
+   "[data-grid-ratio]"
+  ],
+  "variants": [
+   "Game Account & Game Servers",
+   "Game Server Upgrades"
+  ],
+  "markup": "<ul class='ipsGrid ipsGrid_collapsePhone' data-ipsGrid data-ipsGrid-minItemSize='200' data-ipsGrid-maxItemSize='350'><li class='ipsGrid_span4 cNexusCategoryBlock'><a href='/store/category/1-game-account-game-servers/' data-grid-ratio='40' style='background-image: url(...ourstore-icon.png);'><h2 class='ipsType_sectionHead ipsTruncate ipsTruncate_line'>Game Account &amp; Game Servers</h2></a></li></ul>",
+  "original": "Image tile (inline background-image, height from data-grid-ratio via JS) with a 33px caption band (stock rgba(0,0,0,.6), custom.css orange rgba(253,154,0,.34)) and white shadowed 14.7px title.",
+  "coverage": "none",
+  "notes": "Not styled by the extension; caption is a ::before band. Store page also has margin-top:75px quirk on the sidebar box."
+ },
+ {
+  "id": "product-card",
+  "name": "Product card (category grid)",
+  "category": "Commerce",
+  "pages": [
+   "/store/category/1-game-account-game-servers/"
+  ],
+  "selectors": [
+   ".cNexusCategory_grid",
+   ".cNexusProduct",
+   ".cNexusProduct_image",
+   ".cNexusProduct_title",
+   "[data-role=productLink]",
+   ".cNexusProduct__prices",
+   ".ipsTruncate_line"
+  ],
+  "variants": [
+   "grid view (default)",
+   "list view (toggle, not fetched)",
+   "with rating + review count"
+  ],
+  "markup": "<li class='ipsGrid_span3 cNexusProduct ipsPad_half'><a href='...' class='cNexusProduct_image'><img class='ipsImage'></a><div><h2 class='cNexusProduct_title'><a href='...' data-role='productLink'>Single Game Account</a></h2><div class='ipsTruncate ipsTruncate_line'><div class='cNexusProduct__prices'><div><span class='cNexusPrice'>20.00 EUR</span> <span class='cNexusPrice_tax ipsType_light'>(VAT included)</span></div></div></div><div><div class='ipsRating ipsRating_medium'>...</div> <span class='ipsType_small'>(466)</span></div></div></li>",
+  "original": "Centred tiles inside a cream box: logo image max 160px tall, title 14.7px normal, bold price, stars.",
+  "coverage": "partial",
+  "notes": "Container box covered; card itself has no hover/surface treatment; price colour red (see price)."
+ },
+ {
+  "id": "price",
+  "name": "Price",
+  "category": "Commerce",
+  "pages": [
+   "/store/category/*",
+   "/store/product/*"
+  ],
+  "selectors": [
+   ".cNexusPrice",
+   ".cNexusPrice_tax",
+   "[data-role=price]",
+   ".cNexusPrice s"
+  ],
+  "variants": [
+   "card price 14.7px/600",
+   "product header price 21px/500",
+   "tax note (VAT included)",
+   "strike-through old price (rule exists, not seen)"
+  ],
+  "markup": "<span data-role='price'><span class='cNexusPrice'>20.00 EUR</span></span> <span class='cNexusPrice_tax ipsType_light'>(VAT included)</span>",
+  "original": "Coloured by --theme-price rgb(182,63,63) (brick red) per IPS; tax note light grey.",
+  "coverage": "none",
+  "notes": "Red price on dark surface has low contrast; map to accent or text."
+ },
+ {
+  "id": "product-header",
+  "name": "Product header and buy box",
+  "category": "Commerce",
+  "pages": [
+   "/store/product/1-single-game-account/",
+   "/store/product/7-simple-server-hosting-8-slots/"
+  ],
+  "selectors": [
+   ".cNexusProduct_header",
+   ".cNexusProduct_primaryImage",
+   ".ipsColumn_veryWide",
+   ".ipsAreaBackground_light",
+   "#elProductInfo",
+   "#ipsTabs_elProductTabs_elReviews_panel"
+  ],
+  "variants": [
+   "buyable: Add to cart form",
+   "non-buyable: explanatory text in the buy box (server hosting requires game account)",
+   "info section and reviews section each headed by a lone span.ipsTabs_item"
+  ],
+  "markup": "<div class='cNexusProduct_header ipsBox ipsColumns'><div class='ipsColumn ipsColumn_veryWide'><div class='ipsPad'><a class='cNexusProduct_primaryImage' data-ipsLightbox><img ...></a></div></div><div class='ipsColumn ipsColumn_fluid'><div class='ipsPad'><h1 class='ipsType_pageTitle ipsType_largeTitle'>Single Game...</h1>...<span data-role='price'><span class='cNexusPrice'>20.00 EUR</span></span><hr class='ipsHr'><div class='ipsAreaBackground_light ipsPad'><form ...><button type='submit' class='ipsButton ipsButton_primary'>Add to cart</button></form></div></div></div></div>",
+  "original": "Cream box, image left (max 320px), 28px title, red price, cream buy area with green button; info body wrapped in a div with inline padding:10px.",
+  "coverage": "partial",
+  "notes": "Box/area/button covered; the pseudo-tab headings render as active-tab pills; price not themed. Breadcrumb hidden on store pages by custom.css."
+ },
+ {
+  "id": "currency-switcher",
+  "name": "Currency switcher",
+  "category": "Commerce",
+  "pages": [
+   "/store/",
+   "/store/category/*"
+  ],
+  "selectors": [
+   "button[name=currency]",
+   ".ipsButton_veryLight",
+   ".ipsButton_positive"
+  ],
+  "variants": [
+   "selected currency (positive + fa-check)",
+   "other currency (veryLight)"
+  ],
+  "markup": "<div class='ipsType_center ipsBox ipsPadding ipsSpacer_top ipsSpacer_half'><span class='ipsType_normal'>Show prices in</span><br><form action='/store/' method='post'><ul class='ipsList_inline ipsMargin_top'><li><button type='submit' name='currency' value='USD' class='ipsButton ipsButton_veryLight ipsButton_small'> USD</button></li><li><button type='submit' name='currency' value='EUR' class='ipsButton ipsButton_positive ipsButton_small'><i class='fa fa-check'></i> EUR</button></li></ul></form></div>",
+  "original": "Both buttons appear green on the live site (veryLight re-mapped to important colour), the selected one darker IPS green with a check.",
+  "coverage": "full",
+  "notes": "Extension makes unselected ghost and selected accent, which actually fixes the ambiguity."
+ },
+ {
+  "id": "form-field-row",
+  "name": "Form field row (input, label, required, description)",
+  "category": "Forms",
+  "pages": [
+   "/login/",
+   "/register/",
+   "/lostpassword/",
+   "/leaderboard/",
+   "/search/?q=clay",
+   "all (sign-in dropdown, page jump)"
+  ],
+  "selectors": [
+   ".ipsForm",
+   ".ipsForm_vertical",
+   ".ipsForm_horizontal",
+   ".ipsFieldRow",
+   ".ipsFieldRow_fullWidth",
+   ".ipsFieldRow_noLabel",
+   ".ipsFieldRow_label",
+   ".ipsFieldRow_required",
+   ".ipsFieldRow_content",
+   ".ipsFieldRow_desc",
+   ".ipsField_fullWidth",
+   ".ipsField_short",
+   ".ipsField_primary",
+   ".ipsForm_meter",
+   ".ipsForm_meterAdvice",
+   "[data-role=strengthInfo]",
+   "textarea.g-recaptcha-response"
+  ],
+  "variants": [
+   "email/password/text/number inputs",
+   "label with REQUIRED marker",
+   "password strength meter (hidden until typing)",
+   "reCAPTCHA textarea with inline border #c1c1c1",
+   "primary big search field (ipsField_primary)"
+  ],
+  "markup": "<li class='ipsFieldRow ipsFieldRow_fullWidth ipsClearfix'><label class='ipsFieldRow_label' for='auth'>Email Address <span class='ipsFieldRow_required'>Required</span></label><div class='ipsFieldRow_content'><input type='email' placeholder='Email Address' name='auth' id='auth' autocomplete='email'></div></li>",
+  "original": "Inputs white 70% translucent (custom.css), 1px grey border rgba(113,128,150,.4), radius 4px, blue focus ring; REQUIRED 10.5px uppercase red #AA1414.",
+  "coverage": "partial",
+  "notes": "Inputs, labels, focus covered; <meter> strength bar and the red REQUIRED tag untouched; custom.css .ipsApp input... selectors (0,2,1) also set bg, extension uses !important."
+ },
+ {
+  "id": "custom-checkbox-radio",
+  "name": "Custom checkbox / radio",
+  "category": "Forms",
+  "pages": [
+   "/login/",
+   "/register/",
+   "/search/?q=clay",
+   "all (sign-in dropdown)"
+  ],
+  "selectors": [
+   ".ipsCustomInput",
+   ".ipsCustomInput > span",
+   ".ipsFieldRow_checkbox",
+   ".ipsFieldRow_inlineCheckbox"
+  ],
+  "variants": [
+   "checkbox checked (Remember me)",
+   "checkbox unchecked (Send me news / I agree to Terms)",
+   "radio (search terms OR/AND)"
+  ],
+  "markup": "<li class='ipsFieldRow ipsFieldRow_checkbox ipsClearfix'><span class='ipsCustomInput'><input type='checkbox' name='remember_me' id='remember_me_checkbox' value='1' checked aria-checked='true'><span></span></span><div class='ipsFieldRow_content'><label class='ipsFieldRow_label' for='remember_me_checkbox'>Remember me</label><span class='ipsFieldRow_desc'>Not recommended on shared computers</span></div></li>",
+  "original": "16px box drawn by the sibling <span>: cream rgba(255,250,237,.95) fill, grey border; checked = lime brand rgb(143,206,0) fill with FontAwesome check ::after.",
+  "coverage": "none",
+  "notes": "Real input is opacity ~0 on top; style the span and input:checked + span. Lime check colour is the stock brand_primary, not the site green."
+ },
+ {
+  "id": "select-tree",
+  "name": "Node select tree",
+  "category": "Forms",
+  "pages": [
+   "/search/?q=clay"
+  ],
+  "selectors": [
+   ".ipsSelectTree",
+   ".ipsSelectTree_value",
+   ".ipsSelectTree_placeholder",
+   ".ipsSelectTree_expand",
+   ".ipsSelectTree_nodes",
+   ".ipsSelectTree_item",
+   ".ipsSelectTree_itemDisabled",
+   ".ipsSelectTree_withChildren",
+   ".ipsSelectTree_itemOpen",
+   ".ipsSelectTree_toggle",
+   ".ipsScrollbar",
+   ".cToken"
+  ],
+  "variants": [
+   "closed placeholder",
+   "open node list",
+   "disabled category parents",
+   "selected tokens (cToken)"
+  ],
+  "markup": "<div class='ipsSelectTree ipsJS_show' data-name='forums_topic_node' data-ipsSelectTree><input type='hidden' name='forums_topic_node' value=''><div class='ipsSelectTree_value ipsSelectTree_placeholder'></div><span class='ipsSelectTree_expand'><i class='fa fa-chevron-down'></i></span><div class='ipsSelectTree_nodes ipsHide'><div data-role='nodeList' class='ipsScrollbar'><ul class='ipsList_reset'><li><div class='ipsSelectTree_item ipsSelectTree_itemDisabled ipsSelectTree_withChildren ipsSelectTree_itemOpen'><a href='#' class='ipsSelectTree_toggle'></a>...</div></li></ul></div></div></div>",
+  "original": "Looks like a select: min-height 38px, white bg, grey border, radius 4px, max 350px; tokens green like tags (custom.css .cToken).",
+  "coverage": "none",
+  "notes": "Only inside the collapsed 'More search options' panel."
+ },
+ {
+  "id": "search-page-form",
+  "name": "Advanced search form",
+  "category": "Forms",
+  "pages": [
+   "/search/?q=clay"
+  ],
+  "selectors": [
+   "#elSearchFilters",
+   ".cSearchMainBar",
+   ".cSearchPretendButton",
+   ".cSearchWrapper",
+   ".cSearchWrapper__button",
+   "#elMainSearchInput",
+   "#elSearchSubmit",
+   "[data-role=hints]",
+   ".ipsType_brandedLinks",
+   "[data-action=showFilters]",
+   "[data-role=searchFilters]",
+   ".cStreamForm_title",
+   ".cSearchFiltersSubmit",
+   "#elSearchFiltersMain"
+  ],
+  "variants": [
+   "collapsed (term + Search Again)",
+   "expanded filters (tabs Content/Members, type side menu, date/min-count dropdowns with badge counts)",
+   "hint links"
+  ],
+  "markup": "<div class='ipsBox' id='elSearchFilters'><form class='ipsForm ipsForm_vertical' id='elSearchFilters_content'><div class='cSearchMainBar'><button type='submit' class='cSearchPretendButton'><i class='fa fa-search ipsType_huge'></i></button><div><div class='cSearchWrapper'><input type='text' id='elMainSearchInput' name='q' value='clay' class='ipsField_primary ipsField_fullWidth'><div class='cSearchWrapper__button'><button id='elSearchSubmit' class='ipsButton ipsButton_primary ipsButton_verySmall'>Search Again</button></div></div>...</div></div></form></div>",
+  "original": "Cream box with huge magnifier glyph button, large field with the Search Again button overlaid inside it on the right.",
+  "coverage": "partial",
+  "notes": "Box/input/button covered; .cSearchPretendButton (bare <button>) and the inset button positioning not considered; filters panel uses tabs/side menu/select tree gaps."
+ },
+ {
+  "id": "horizontal-rule",
+  "name": "Divider",
+  "category": "Containers",
+  "pages": [
+   "all"
+  ],
+  "selectors": [
+   "hr.ipsHr",
+   ".ipsHr_small",
+   ".ipsBorder_top",
+   ".ipsBorder_bottom"
+  ],
+  "variants": [
+   "ipsHr",
+   "ipsHr_small (leaderboard)",
+   "border utilities on form footers"
+  ],
+  "markup": "<hr class='ipsHr'>",
+  "original": "1px hairline in rgba(text_light,.15).",
+  "coverage": "full",
+  "notes": "Covered by hr/.ipsHr and .ipsBorder* rules."
+ }
+]

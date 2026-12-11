@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Onofficiële UI/UX-verbeteringen voor vintagestory.at – moddatabase, wiki en klantengebied.
+
+theme:
+  toggle: Thema wisselen
+  auto: "Thema: systeem"
+  light: "Thema: licht"
+  dark: "Thema: donker"
+  autoShort: Systeem
+  lightShort: Licht
+  darkShort: Donker
+
+common:
+  backToTop: Naar boven
+  searchHint: Druk op / om te zoeken
+  copied: Link gekopieerd
+  copyLink: Link naar deze sectie kopiëren
+
+mods:
+  searchPlaceholder: Mods zoeken…  (druk op /)
+  filters: Filters
+  collapse: Inklappen
+  reset: Resetten
+  resetTitle: Alle filters wissen
+  sortToggle: Klik om de volgorde om te draaien
+  activeFilters: Actieve filters
+  tagsMore: +$1 meer
+  tagsLess: Minder tonen
+  gvMatch: Voor $1
+  gvBranch: Voor $1, niet gemarkeerd voor $2
+  gvBranchTitle: Werkt zeer waarschijnlijk
+  gvOther: Niet voor $1
+  gvOtherShort: Niet $1
+  gvLatestFor: "Nieuwste voor $1:"
+  gvOnly: Alleen voor $1
+  fuUpdated: Bijgewerkt
+  fuUpdatedTitle: Nieuwe release sinds je deze mod voor het laatst opende
+  fuWas: was $1
+  fuWhatsNew: Wat is er nieuw
+  fuMarkAll: Alles als gezien markeren
+  mlCopy: Modlijst kopiëren
+  mlCopyShort: Kopiëren
+  mlCommands: Servercommando's
+  mlCommandsHint: /moddb install-regels voor de serverchat
+  mlReadable: Leesbare lijst
+  mlReadableHint: Namen, versies en links
+  mlResolving: Mods controleren ($1 van $2)…
+  mlNoVersion: Nieuwste gameversie onbekend, probeer het later opnieuw
+  mlCopied: $1 mods gekopieerd
+  mlCopiedSome: $1 van $2 mods gekopieerd; de rest heeft geen release voor $3
+  mlCopyFailed: Kopiëren naar het klembord is mislukt
+  packTitle: Testpakket
+  packOpen: Testpakket openen
+  packAdd: Aan testpakket toevoegen
+  packIn: In testpakket
+  packRemove: Uit testpakket verwijderen
+  packClose: Sluiten
+  packEmpty: Je testpakket is leeg. Voeg mods toe met + op modkaarten of op een modpagina.
+  packChecking: Controleren…
+  packNoReleases: Nog geen releases
+  packLoadFailed: Kan deze mod niet laden
+  packClear: Leegmaken
+  packClearConfirm: Alle $1 mods verwijderen?
+  packClearYes: Alles wissen
+  packClearNo: Annuleren
+  gvOnlyTitle: Alleen mods tonen die zijn uitgebracht voor de nieuwste stabiele gameversie ($1)
+  hideMod: Deze mod verbergen
+  hideUnhide: Deze mod weer tonen
+  hideUnhideAuthor: Samen met de auteur verborgen. Klik om de mods van de auteur weer te tonen
+  hideAuthor: Alle mods van $1 verbergen
+  hideAuthorUndo: Mods van $1 weer tonen
+  hideShow: $1 verborgen · Tonen
+  hideHideAgain: $1 weer verbergen
+
+www:
+  searchPlaceholder: Zoeken…  (druk op /)
+
+wiki:
+  searchPlaceholder: Wiki doorzoeken  (druk op /)
+  wlAvailable: Deze pagina is ook beschikbaar in het $1.
+  wlAvailablePct: Deze pagina is ook beschikbaar in het $1 (voor $2% vertaald).
+  wlOpen: Openen
+  wlAlways: Altijd openen
+  wlAlwaysTitle: Vertalingen in deze taal automatisch openen als ze voor minstens 90% klaar zijn
+  wlDismiss: Niet voor deze pagina
+
+qs:
+  title: Snel zoeken
+  placeholder: Zoek in de wiki, mods en het forum
+  hint: "↑ ↓ bewegen · Enter openen · Ctrl/⌘+Enter nieuw tabblad · Esc sluiten"
+  groupLinks: Ga naar
+  groupWiki: Wiki
+  groupMods: Mod DB
+  groupMore: Overal zoeken
+  loading: Zoeken…
+  none: Niets gevonden
+  searchWiki: Zoek in de wiki naar “$1”
+  searchMods: Alle mods voor “$1”
+  searchForum: Zoek in het forum naar “$1”
+  linkMods: Moddatabase
+  linkWiki: Hoofdpagina van de wiki
+  linkForum: Forum
+  linkVersions: Versiegeschiedenis van de game
+  linkAccount: Klantengebied
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Verbeteringen voor vintagestory.at
+  appearance: Weergave
+  sites: Sites
+  features: Functies
+  siteWww: Hoofdsite en forum
+  siteMods: Moddatabase
+  siteWiki: Wiki
+  siteAccount: Klantengebied
+  featShortcuts: Sneltoetsen (/ om te zoeken)
+  featBackToTop: Naar-boven-knop
+  featHeadingLinks: Knoppen om links naar wikikoppen te kopiëren
+  featNavIcons: Pictogrammen in de navigatie
+  featGameVersion: Hints over de gameversie in de Mod DB
+  featWikiPreviews: Linkvoorbeelden op de wiki
+  featModLists: "Modlijsten: gevolgde mods kopiëren, testpakket"
+  featFollowedUpdates: Bijgewerkte gevolgde mods markeren
+  featHideMods: Mods en auteurs verbergen in de Mod DB
+  featStickyTables: Vaste koppen in lange wikitabellen
+  featWikiLanguage: Wikipagina's in jouw taal aanbieden
+  featQuickSearch: "Snel zoeken: Ctrl+K / ⌘K"
+  featGameUpdates: Melding bij nieuwe gameversies
+  featNotifyBadge: Ongelezen meldingen op de werkbalkknop
+  wikiLangSet: "Taal: $1"
+  wikiLangAuto: "Taal: $1, opent automatisch"
+  wikiLangReset: Resetten
+  gameUpdateTitle: Vintage Story $1 is uit
+  gameUpdateOpen: Wat is er nieuw
+  gameUpdateDismiss: Begrepen
+  notifications: Meldingen
+  notifyForum: Forummeldingen
+  notifyInbox: Forumberichten
+  notifyMods: Mod DB-meldingen
+  notifyHint: De aantallen komen van de pagina's die je opent; de extensie controleert ze nooit zelf.
+  hidden: Verborgen in de Mod DB
+  hiddenAuthor: alle mods van $1
+  hiddenRemove: Weer tonen
+  statsLabel: Anonieme gebruiksstatistieken
+  statsSub: Welke functies worden gebruikt. Geen pagina's, namen of zoekopdrachten.
+  privacy: Privacy & statistieken
+  statsDetails: Details
+  latestStable: "Nieuwste stabiele game: $1"
+  reloadHint: Wijzigingen op de sites werken na het herladen van de pagina.
+  open: Openen
+  version: Versie $1
+
+privacy:
+  title: Privacy & statistieken
+  welcomeTitle: Vintage Story Enhancer is geïnstalleerd
+  welcomeBody: Open vintagestory.at, de Mod DB of de wiki en de verbeteringen worden vanzelf actief. Alle instellingen vind je achter de knop van de extensie in de werkbalk.
+  askTitle: Help je Vintage Story Enhancer te verbeteren?
+  askBody: Met jouw toestemming verstuurt de extensie anonieme gebruiksstatistieken, bijvoorbeeld welke functies worden gebruikt en hoe vaak. Nooit wat je leest, zoekt of schrijft. Je kunt dit op elk moment hier of in de pop-up wijzigen.
+  allow: Statistieken toestaan
+  deny: Nee, bedankt
+  answered: Bedankt! Je kunt dit hieronder op elk moment wijzigen.
+  toggle: Anonieme gebruiksstatistieken versturen
+  statusOn: "Aan: er worden anonieme gebeurtenissen verstuurd."
+  statusOff: "Uit: er wordt niets verstuurd."
+  notConfigured: In deze build is geen statistiekserver ingesteld, dus er wordt niets verstuurd, ook niet als statistieken aan staan.
+  howTitle: Hoe het werkt
+  how1: "Statistieken gaan naar Umami ($1), een privacyvriendelijke analysedienst: geen cookies, geen advertentieprofielen, geen gebruikers-ID."
+  how2: Gebeurtenissen worden verstuurd door het achtergrondscript van de extensie, dat paginaadressen en -titels verwijdert voordat er iets je browser verlaat.
+  how3: Statistieken blijven uit totdat je ze toestaat. Zet je ze uit, dan stopt het versturen meteen.
+  how4: Al het andere (instellingen, verborgen mods, testpakket, geziene modversies, wikitaal) blijft in de extensieopslag van je browser.
+  neverTitle: Nooit verstuurd
+  never1: Paginaadressen, paginatitels en waar je naar zoekt
+  never2: Modnamen, gebruikersnamen, je account of e-mailadres
+  never3: Alles wat je op de sites typt
+  never4: Een blijvende gebruikers-ID
+  alwaysTitle: Met elke gebeurtenis verstuurd
+  sentVersion: Versie van de extensie
+  sentBrowser: Browser en de versie ervan
+  sentOs: Besturingssysteem en processortype
+  sentLanguage: Browsertaal
+  sentUrl: Alleen welke site, nooit de pagina
+  eventsTitle: Alle gebeurtenissen
+  eventsIntro: Dit is de volledige lijst. De extensie kan geen gebeurtenis versturen die hier niet staat.
+  colEvent: Gebeurtenis
+  colWhen: Wanneer
+  colData: Gegevens
+  areaExtension: Extensie
+  areaSearch: Snel zoeken
+  areaUpdates: Updates en meldingen
+  areaMods: Mod DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Je zet anonieme statistieken aan (één keer verstuurd, direct nadat je akkoord gaat).
+  extension_updated: De extensie is bijgewerkt naar een nieuwe versie.
+  popup_opened: Je opent de pop-up van de extensie.
+  setting_changed: Je wijzigt een instelling in de pop-up.
+  site_active: Je opent een van de sites terwijl de extensie actief is (hooguit één keer per site per dag).
+  theme_toggled: Je gebruikt de themaknop op een site.
+  search_shortcut_used: Je drukt op / om naar het zoekveld van een site te springen.
+  back_to_top_clicked: Je gebruikt de naar-boven-knop.
+  quick_search_opened: Je opent snel zoeken (Ctrl/Cmd+K).
+  quick_search_result_opened: Je opent een resultaat van snel zoeken.
+  game_update_detected: De achtergrondcontrole heeft een nieuwe stabiele gameversie gevonden.
+  game_update_opened: Je opent de melding over de nieuwe gameversie in de pop-up.
+  notifications_opened: Je opent meldingen of berichten vanuit de pop-up.
+  gv_filter_toggled: Je gebruikt de chip “Alleen voor 1.22.x” in de modlijst.
+  gv_latest_download_clicked: Je gebruikt de downloadknop “Nieuwste voor 1.22.x” op een modpagina.
+  followed_whats_new_clicked: Je opent “Wat is er nieuw” bij een bijgewerkte gevolgde mod.
+  followed_mark_all_seen: Je drukt op “Alles als gezien markeren” in Followed Mods.
+  mod_list_copied: Je kopieert een modlijst.
+  test_pack_changed: Je voegt mods toe aan het testpakket of verwijdert ze eruit.
+  test_pack_opened: Je opent het testpakketpaneel.
+  mod_hidden: Je verbergt een mod of auteur, of toont die weer.
+  hidden_shown_toggled: Je toont of verbergt de verborgen mods in een lijst.
+  wiki_preview_shown: Er werd een linkvoorbeeld getoond (hooguit één keer per pagina).
+  heading_link_copied: Je kopieert een link naar een wikikop.
+  wiki_translation_prompt: Je reageert op de balk “Deze pagina is ook beschikbaar in jouw taal”.
+  wiki_translation_redirected: Een pagina werd automatisch in jouw taal geopend.

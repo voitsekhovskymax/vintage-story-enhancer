@@ -1,0 +1,221 @@
+# Default locale. To add a language, copy this file to e.g. `uk.yml` / `de.yml`
+# and translate the values. Keys must stay identical.
+extName: Vintage Story Enhancer
+extDescription: Unofficial UI/UX improvements for vintagestory.at - mod database, wiki and client area.
+
+theme:
+  toggle: Change theme
+  auto: "Theme: system"
+  light: "Theme: light"
+  dark: "Theme: dark"
+  autoShort: System
+  lightShort: Light
+  darkShort: Dark
+
+common:
+  backToTop: Back to top
+  searchHint: Press / to search
+  copied: Link copied
+  copyLink: Copy link to this section
+
+mods:
+  searchPlaceholder: Search mods...  (press /)
+  filters: Filters
+  collapse: Collapse
+  reset: Reset
+  resetTitle: Clear all filters
+  sortToggle: Click to reverse the order
+  activeFilters: Active filters
+  tagsMore: +$1 more
+  tagsLess: Show less
+  gvMatch: For $1
+  gvBranch: For $1, not marked for $2
+  gvBranchTitle: Most likely works
+  gvOther: Not for $1
+  gvOtherShort: Not $1
+  gvLatestFor: "Latest for $1:"
+  gvOnly: Only for $1
+  fuUpdated: Updated
+  fuUpdatedTitle: New release since you last opened this mod
+  fuWas: "was $1"
+  fuWhatsNew: What's new
+  fuMarkAll: Mark all as seen
+  mlCopy: Copy mod list
+  mlCopyShort: Copy
+  mlCommands: Server commands
+  mlCommandsHint: /moddb install lines for the server chat
+  mlReadable: Readable list
+  mlReadableHint: Names, versions and links
+  mlResolving: Checking mods $1 of $2...
+  mlNoVersion: Latest game version unknown, try again later
+  mlCopied: Copied $1 mods
+  mlCopiedSome: Copied $1 of $2 mods; the rest have no release for $3
+  mlCopyFailed: Could not copy to the clipboard
+  packTitle: Test pack
+  packOpen: Open the test pack
+  packAdd: Add to test pack
+  packIn: In test pack
+  packRemove: Remove from test pack
+  packClose: Close
+  packEmpty: Your test pack is empty. Add mods with + on mod cards or on a mod page.
+  packChecking: Checking...
+  packNoReleases: No releases yet
+  packLoadFailed: Could not load this mod
+  packClear: Clear
+  packClearConfirm: Remove all $1 mods?
+  packClearYes: Clear all
+  packClearNo: Cancel
+  gvOnlyTitle: Show only mods released for the latest stable game ($1)
+  hideMod: Hide this mod
+  hideUnhide: Show this mod again
+  hideUnhideAuthor: Hidden with its author. Click to show the author's mods again
+  hideAuthor: Hide all mods by $1
+  hideAuthorUndo: Show mods by $1 again
+  hideShow: $1 hidden · Show
+  hideHideAgain: Hide $1 again
+
+www:
+  searchPlaceholder: Search...  (press /)
+
+wiki:
+  searchPlaceholder: Search wiki  (press /)
+  wlAvailable: This page is available in $1.
+  wlAvailablePct: This page is available in $1 ($2% translated).
+  wlOpen: Open
+  wlAlways: Always open
+  wlAlwaysTitle: Open translations in this language automatically when they are at least 90% done
+  wlDismiss: Not for this page
+
+qs:
+  title: Quick search
+  placeholder: Search the wiki, mods and forum
+  hint: "↑ ↓ move · Enter open · Ctrl/⌘+Enter new tab · Esc close"
+  groupLinks: Go to
+  groupWiki: Wiki
+  groupMods: Mod DB
+  groupMore: Search everywhere
+  loading: Searching...
+  none: Nothing found
+  searchWiki: "Search the wiki for “$1”"
+  searchMods: "All mods matching “$1”"
+  searchForum: "Search the forum for “$1”"
+  linkMods: Mod database
+  linkWiki: Wiki main page
+  linkForum: Forum
+  linkVersions: Game version history
+  linkAccount: Client area
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Tweaks for vintagestory.at
+  appearance: Appearance
+  sites: Sites
+  features: Features
+  siteWww: Main site and forum
+  siteMods: Mod database
+  siteWiki: Wiki
+  siteAccount: Client area
+  featShortcuts: Keyboard shortcuts (/ to search)
+  featBackToTop: Back-to-top button
+  featHeadingLinks: Copy-link buttons on wiki headings
+  featNavIcons: Icons in navigation
+  featGameVersion: Game version hints on the mod DB
+  featWikiPreviews: Link previews on the wiki
+  featModLists: "Mod lists: copy followed mods, test pack"
+  featFollowedUpdates: Mark updated followed mods
+  featHideMods: Hide mods and authors on the mod DB
+  featStickyTables: Sticky headers in long wiki tables
+  featWikiLanguage: Offer wiki pages in your language
+  featQuickSearch: "Quick search: Ctrl+K / ⌘K"
+  featGameUpdates: Notify about new game versions
+  featNotifyBadge: Unread notifications on the toolbar button
+  wikiLangSet: "Language: $1"
+  wikiLangAuto: "Language: $1, opens automatically"
+  wikiLangReset: Reset
+  gameUpdateTitle: Vintage Story $1 is out
+  gameUpdateOpen: What's new
+  gameUpdateDismiss: Got it
+  notifications: Notifications
+  notifyForum: Forum notifications
+  notifyInbox: Forum messages
+  notifyMods: Mod DB notifications
+  notifyHint: Counts come from the pages you open; the extension never checks them by itself.
+  hidden: Hidden on the mod DB
+  hiddenAuthor: "all mods by $1"
+  hiddenRemove: Show again
+  statsLabel: Anonymous usage statistics
+  statsSub: Which features are used. No pages, names or searches.
+  privacy: Privacy & statistics
+  statsDetails: Details
+  latestStable: "Latest stable game: $1"
+  reloadHint: Site changes apply after the page reloads.
+  open: Open
+  version: Version $1
+
+privacy:
+  title: Privacy & statistics
+  welcomeTitle: Vintage Story Enhancer is installed
+  welcomeBody: Open vintagestory.at, the mod DB or the wiki and the improvements turn on by themselves. All settings are behind the extension's toolbar button.
+  askTitle: Help improve Vintage Story Enhancer?
+  askBody: With your permission the extension sends anonymous usage statistics, for example which features are used and how often. Never what you read, search or write. You can change this at any time here or in the popup.
+  allow: Allow statistics
+  deny: No, thanks
+  answered: Thanks! You can change this below at any time.
+  toggle: Send anonymous usage statistics
+  statusOn: "On: anonymous events are sent."
+  statusOff: "Off: nothing is sent."
+  notConfigured: This build has no statistics server set up, so nothing is sent even when statistics are on.
+  howTitle: How it works
+  how1: "Statistics go to Umami ($1), a privacy-focused analytics service: no cookies, no advertising profiles, no user id."
+  how2: Events are sent by the extension's background script, which drops page addresses and titles before anything leaves your browser.
+  how3: Statistics stay off until you allow them. Turning them off stops sending immediately.
+  how4: Everything else (settings, hidden mods, test pack, seen mod versions, wiki language) stays in your browser's extension storage.
+  neverTitle: Never sent
+  never1: Page addresses, page titles and what you search for
+  never2: Mod names, user names, your account or e-mail
+  never3: Anything you type on the sites
+  never4: A persistent user id
+  alwaysTitle: Sent with every event
+  sentVersion: Extension version
+  sentBrowser: Browser and its version
+  sentOs: Operating system and processor type
+  sentLanguage: Browser language
+  sentUrl: Only which site, never the page
+  eventsTitle: All events
+  eventsIntro: This is the complete list. The extension cannot send an event that is not here.
+  colEvent: Event
+  colWhen: When
+  colData: Data
+  areaExtension: Extension
+  areaSearch: Quick search
+  areaUpdates: Updates and notifications
+  areaMods: Mod DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: You turn on anonymous statistics (sent once, right after you agree).
+  extension_updated: The extension was updated to a new version.
+  popup_opened: You open the extension popup.
+  setting_changed: You change a setting in the popup.
+  site_active: You open one of the sites with the extension active (at most once per site per day).
+  theme_toggled: You use the theme button on a site.
+  search_shortcut_used: You press / to jump to a site search box.
+  back_to_top_clicked: You use the back-to-top button.
+  quick_search_opened: You open quick search (Ctrl/Cmd+K).
+  quick_search_result_opened: You open a quick search result.
+  game_update_detected: A new stable game version was found by the background check.
+  game_update_opened: You open the game version notice in the popup.
+  notifications_opened: You open notifications or messages from the popup.
+  gv_filter_toggled: You use the “Only for 1.22.x” chip on the mod list.
+  gv_latest_download_clicked: You use the “Latest for 1.22.x” download button on a mod page.
+  followed_whats_new_clicked: You open “What's new” on an updated followed mod.
+  followed_mark_all_seen: You press “Mark all as seen” in Followed Mods.
+  mod_list_copied: You copy a mod list.
+  test_pack_changed: You add or remove mods in the test pack.
+  test_pack_opened: You open the test pack panel.
+  mod_hidden: You hide or unhide a mod or an author.
+  hidden_shown_toggled: You show or hide the hidden mods on a list.
+  wiki_preview_shown: A link preview card was shown (at most once per page).
+  heading_link_copied: You copy a link to a wiki heading.
+  wiki_translation_prompt: You answer the “This page is available in your language” bar.
+  wiki_translation_redirected: A page opened in your language automatically.

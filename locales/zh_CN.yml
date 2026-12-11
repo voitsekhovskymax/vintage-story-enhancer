@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: vintagestory.at 的非官方界面与体验改进——模组库、Wiki 和账户中心。
+
+theme:
+  toggle: 切换主题
+  auto: 主题：跟随系统
+  light: 主题：浅色
+  dark: 主题：深色
+  autoShort: 系统
+  lightShort: 浅色
+  darkShort: 深色
+
+common:
+  backToTop: 返回顶部
+  searchHint: 按 / 搜索
+  copied: 链接已复制
+  copyLink: 复制此章节的链接
+
+mods:
+  searchPlaceholder: 搜索模组…（按 /）
+  filters: 筛选
+  collapse: 收起
+  reset: 重置
+  resetTitle: 清除所有筛选条件
+  sortToggle: 点击反转排序
+  activeFilters: 已启用的筛选
+  tagsMore: 还有 $1 个
+  tagsLess: 收起
+  gvMatch: 适用于 $1
+  gvBranch: 适用于 $1，未标注 $2
+  gvBranchTitle: 很可能可用
+  gvOther: 不适用于 $1
+  gvOtherShort: 非 $1
+  gvLatestFor: $1 最新版：
+  gvOnly: 仅限 $1
+  fuUpdated: 已更新
+  fuUpdatedTitle: 自你上次打开此模组以来有新版本发布
+  fuWas: 原为 $1
+  fuWhatsNew: 更新内容
+  fuMarkAll: 全部标为已读
+  mlCopy: 复制模组列表
+  mlCopyShort: 复制
+  mlCommands: 服务器命令
+  mlCommandsHint: 用于服务器聊天的 /moddb install 命令
+  mlReadable: 易读列表
+  mlReadableHint: 名称、版本和链接
+  mlResolving: 正在检查模组 $1/$2…
+  mlNoVersion: 最新游戏版本未知，请稍后重试
+  mlCopied: 已复制 $1 个模组
+  mlCopiedSome: 已复制 $1/$2 个模组；其余没有适用于 $3 的版本
+  mlCopyFailed: 无法复制到剪贴板
+  packTitle: 测试包
+  packOpen: 打开测试包
+  packAdd: 加入测试包
+  packIn: 已在测试包中
+  packRemove: 从测试包移除
+  packClose: 关闭
+  packEmpty: 测试包是空的。在模组卡片或模组页面上点击 + 即可添加模组。
+  packChecking: 检查中…
+  packNoReleases: 暂无发布版本
+  packLoadFailed: 无法加载此模组
+  packClear: 清空
+  packClearConfirm: 移除全部 $1 个模组？
+  packClearYes: 全部清空
+  packClearNo: 取消
+  gvOnlyTitle: 仅显示为最新稳定版游戏（$1）发布的模组
+  hideMod: 隐藏此模组
+  hideUnhide: 重新显示此模组
+  hideUnhideAuthor: 已随作者一起隐藏。点击重新显示该作者的模组
+  hideAuthor: 隐藏 $1 的所有模组
+  hideAuthorUndo: 重新显示 $1 的模组
+  hideShow: 已隐藏 $1 个 · 显示
+  hideHideAgain: 重新隐藏 $1 个
+
+www:
+  searchPlaceholder: 搜索…（按 /）
+
+wiki:
+  searchPlaceholder: 搜索 Wiki（按 /）
+  wlAvailable: 此页面有 $1 版本。
+  wlAvailablePct: 此页面有 $1 版本（已翻译 $2%）。
+  wlOpen: 打开
+  wlAlways: 总是打开
+  wlAlwaysTitle: 当此语言的翻译完成度至少达到 90% 时自动打开
+  wlDismiss: 此页面不再提示
+
+qs:
+  title: 快速搜索
+  placeholder: 搜索 Wiki、模组和论坛
+  hint: "↑ ↓ 移动 · Enter 打开 · Ctrl/⌘+Enter 新标签页 · Esc 关闭"
+  groupLinks: 前往
+  groupWiki: Wiki
+  groupMods: 模组库
+  groupMore: 全站搜索
+  loading: 搜索中…
+  none: 未找到结果
+  searchWiki: 在 Wiki 中搜索“$1”
+  searchMods: 所有匹配“$1”的模组
+  searchForum: 在论坛中搜索“$1”
+  linkMods: 模组库
+  linkWiki: Wiki 首页
+  linkForum: 论坛
+  linkVersions: 游戏版本历史
+  linkAccount: 账户中心
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: vintagestory.at 增强工具
+  appearance: 外观
+  sites: 网站
+  features: 功能
+  siteWww: 主站和论坛
+  siteMods: 模组库
+  siteWiki: Wiki
+  siteAccount: 账户中心
+  featShortcuts: 键盘快捷键（按 / 搜索）
+  featBackToTop: 返回顶部按钮
+  featHeadingLinks: Wiki 标题旁的复制链接按钮
+  featNavIcons: 导航栏图标
+  featGameVersion: 模组库中的游戏版本提示
+  featWikiPreviews: Wiki 链接预览
+  featModLists: 模组列表：复制关注的模组、测试包
+  featFollowedUpdates: 标记已更新的关注模组
+  featHideMods: 在模组库中隐藏模组和作者
+  featStickyTables: Wiki 长表格的表头固定
+  featWikiLanguage: 提供你所用语言的 Wiki 页面
+  featQuickSearch: 快速搜索：Ctrl+K / ⌘K
+  featGameUpdates: 游戏新版本通知
+  featNotifyBadge: 在工具栏按钮上显示未读通知
+  wikiLangSet: 语言：$1
+  wikiLangAuto: 语言：$1，自动打开
+  wikiLangReset: 重置
+  gameUpdateTitle: Vintage Story $1 已发布
+  gameUpdateOpen: 更新内容
+  gameUpdateDismiss: 知道了
+  notifications: 通知
+  notifyForum: 论坛通知
+  notifyInbox: 论坛私信
+  notifyMods: 模组库通知
+  notifyHint: 计数来自你打开的页面；扩展从不自行检查。
+  hidden: 在模组库中隐藏
+  hiddenAuthor: $1 的所有模组
+  hiddenRemove: 重新显示
+  statsLabel: 匿名使用统计
+  statsSub: 仅统计使用了哪些功能。不含页面、名称或搜索内容。
+  privacy: 隐私与统计
+  statsDetails: 详情
+  latestStable: 最新稳定版游戏：$1
+  reloadHint: 网站相关的更改在页面重新加载后生效。
+  open: 打开
+  version: 版本 $1
+
+privacy:
+  title: 隐私与统计
+  welcomeTitle: Vintage Story Enhancer 已安装
+  welcomeBody: 打开 vintagestory.at、模组库或 Wiki，改进功能会自动启用。所有设置都在扩展的工具栏按钮中。
+  askTitle: 帮助改进 Vintage Story Enhancer？
+  askBody: 经你允许后，扩展会发送匿名使用统计，例如使用了哪些功能以及使用频率。绝不发送你阅读、搜索或输入的内容。你可以随时在这里或弹出窗口中更改此设置。
+  allow: 允许统计
+  deny: 不用了，谢谢
+  answered: 谢谢！你可以随时在下方更改此设置。
+  toggle: 发送匿名使用统计
+  statusOn: 开启：会发送匿名事件。
+  statusOff: 关闭：不发送任何内容。
+  notConfigured: 此版本未配置统计服务器，因此即使开启统计也不会发送任何内容。
+  howTitle: 工作原理
+  how1: 统计数据发送至 Umami（$1），一个注重隐私的分析服务：不使用 Cookie、不建立广告画像、没有用户 ID。
+  how2: 事件由扩展的后台脚本发送，它会在任何数据离开你的浏览器之前删除页面地址和标题。
+  how3: 在你允许之前，统计始终关闭。关闭后立即停止发送。
+  how4: 其他所有数据（设置、隐藏的模组、测试包、已查看的模组版本、Wiki 语言）都保存在浏览器的扩展存储中。
+  neverTitle: 绝不发送
+  never1: 页面地址、页面标题和你的搜索内容
+  never2: 模组名称、用户名、你的账户或电子邮箱
+  never3: 你在网站上输入的任何内容
+  never4: 持久的用户 ID
+  alwaysTitle: 每个事件都会附带
+  sentVersion: 扩展版本
+  sentBrowser: 浏览器及其版本
+  sentOs: 操作系统和处理器类型
+  sentLanguage: 浏览器语言
+  sentUrl: 仅限是哪个网站，绝不包括具体页面
+  eventsTitle: 所有事件
+  eventsIntro: 这是完整列表。扩展无法发送此处未列出的事件。
+  colEvent: 事件
+  colWhen: 触发时机
+  colData: 数据
+  areaExtension: 扩展
+  areaSearch: 快速搜索
+  areaUpdates: 更新与通知
+  areaMods: 模组库
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: 你开启匿名统计（仅发送一次，在你同意后立即发送）。
+  extension_updated: 扩展已更新到新版本。
+  popup_opened: 你打开扩展弹出窗口。
+  setting_changed: 你在弹出窗口中更改设置。
+  site_active: 你在扩展启用时打开其中一个网站（每个网站每天最多一次）。
+  theme_toggled: 你在网站上使用主题按钮。
+  search_shortcut_used: 你按 / 跳转到网站搜索框。
+  back_to_top_clicked: 你使用返回顶部按钮。
+  quick_search_opened: 你打开快速搜索（Ctrl/Cmd+K）。
+  quick_search_result_opened: 你打开快速搜索的结果。
+  game_update_detected: 后台检查发现了新的稳定版游戏。
+  game_update_opened: 你在弹出窗口中打开游戏版本通知。
+  notifications_opened: 你从弹出窗口打开通知或私信。
+  gv_filter_toggled: 你在模组列表中使用“仅限 1.22.x”标签。
+  gv_latest_download_clicked: 你在模组页面上使用“1.22.x 最新版”下载按钮。
+  followed_whats_new_clicked: 你在已更新的关注模组上打开“更新内容”。
+  followed_mark_all_seen: 你在 Followed Mods 中点击“全部标为已读”。
+  mod_list_copied: 你复制模组列表。
+  test_pack_changed: 你在测试包中添加或移除模组。
+  test_pack_opened: 你打开测试包面板。
+  mod_hidden: 你隐藏或取消隐藏某个模组或作者。
+  hidden_shown_toggled: 你在列表中显示或隐藏已隐藏的模组。
+  wiki_preview_shown: 显示了链接预览卡片（每个页面最多一次）。
+  heading_link_copied: 你复制 Wiki 标题的链接。
+  wiki_translation_prompt: 你回应“此页面有你所用语言的版本”提示栏。
+  wiki_translation_redirected: 页面自动以你的语言打开。

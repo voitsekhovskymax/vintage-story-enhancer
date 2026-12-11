@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Melhorias não oficiais de UI/UX para vintagestory.at - base de dados de mods, wiki e área de cliente.
+
+theme:
+  toggle: Alterar tema
+  auto: "Tema: sistema"
+  light: "Tema: claro"
+  dark: "Tema: escuro"
+  autoShort: Sistema
+  lightShort: Claro
+  darkShort: Escuro
+
+common:
+  backToTop: Voltar ao topo
+  searchHint: Prima / para pesquisar
+  copied: Ligação copiada
+  copyLink: Copiar ligação para esta secção
+
+mods:
+  searchPlaceholder: Pesquisar mods...  (prima /)
+  filters: Filtros
+  collapse: Recolher
+  reset: Repor
+  resetTitle: Limpar todos os filtros
+  sortToggle: Clique para inverter a ordem
+  activeFilters: Filtros ativos
+  tagsMore: +$1 mais
+  tagsLess: Mostrar menos
+  gvMatch: Para $1
+  gvBranch: Para $1, sem indicação para $2
+  gvBranchTitle: Muito provavelmente funciona
+  gvOther: Não é para $1
+  gvOtherShort: Não $1
+  gvLatestFor: "Mais recente para $1:"
+  gvOnly: Só para $1
+  fuUpdated: Atualizado
+  fuUpdatedTitle: Nova versão desde a última vez que abriu este mod
+  fuWas: "era $1"
+  fuWhatsNew: Novidades
+  fuMarkAll: Marcar tudo como visto
+  mlCopy: Copiar lista de mods
+  mlCopyShort: Copiar
+  mlCommands: Comandos do servidor
+  mlCommandsHint: Linhas /moddb install para o chat do servidor
+  mlReadable: Lista legível
+  mlReadableHint: Nomes, versões e ligações
+  mlResolving: A verificar mods $1 de $2...
+  mlNoVersion: Versão mais recente do jogo desconhecida, tente mais tarde
+  mlCopied: $1 mods copiados
+  mlCopiedSome: $1 de $2 mods copiados; os restantes não têm versão para $3
+  mlCopyFailed: Não foi possível copiar para a área de transferência
+  packTitle: Pacote de teste
+  packOpen: Abrir o pacote de teste
+  packAdd: Adicionar ao pacote de teste
+  packIn: No pacote de teste
+  packRemove: Remover do pacote de teste
+  packClose: Fechar
+  packEmpty: O seu pacote de teste está vazio. Adicione mods com + nos cartões de mods ou na página de um mod.
+  packChecking: A verificar...
+  packNoReleases: Ainda sem versões
+  packLoadFailed: Não foi possível carregar este mod
+  packClear: Limpar
+  packClearConfirm: Remover todos os $1 mods?
+  packClearYes: Limpar tudo
+  packClearNo: Cancelar
+  gvOnlyTitle: Mostrar só mods lançados para a versão estável mais recente do jogo ($1)
+  hideMod: Ocultar este mod
+  hideUnhide: Voltar a mostrar este mod
+  hideUnhideAuthor: Oculto juntamente com o autor. Clique para voltar a mostrar os mods do autor
+  hideAuthor: Ocultar todos os mods de $1
+  hideAuthorUndo: Voltar a mostrar os mods de $1
+  hideShow: $1 ocultos · Mostrar
+  hideHideAgain: Voltar a ocultar $1
+
+www:
+  searchPlaceholder: Pesquisar...  (prima /)
+
+wiki:
+  searchPlaceholder: Pesquisar na wiki  (prima /)
+  wlAvailable: Esta página está disponível em $1.
+  wlAvailablePct: Esta página está disponível em $1 ($2% traduzida).
+  wlOpen: Abrir
+  wlAlways: Abrir sempre
+  wlAlwaysTitle: Abrir automaticamente as traduções neste idioma quando estiverem pelo menos 90% concluídas
+  wlDismiss: Não nesta página
+
+qs:
+  title: Pesquisa rápida
+  placeholder: Pesquisar na wiki, mods e fórum
+  hint: "↑ ↓ mover · Enter abrir · Ctrl/⌘+Enter novo separador · Esc fechar"
+  groupLinks: Ir para
+  groupWiki: Wiki
+  groupMods: Mod DB
+  groupMore: Pesquisar em todo o lado
+  loading: A pesquisar...
+  none: Nada encontrado
+  searchWiki: "Pesquisar «$1» na wiki"
+  searchMods: "Todos os mods com «$1»"
+  searchForum: "Pesquisar «$1» no fórum"
+  linkMods: Base de dados de mods
+  linkWiki: Página principal da wiki
+  linkForum: Fórum
+  linkVersions: Histórico de versões do jogo
+  linkAccount: Área de cliente
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Melhorias para vintagestory.at
+  appearance: Aspeto
+  sites: Sites
+  features: Funcionalidades
+  siteWww: Site principal e fórum
+  siteMods: Base de dados de mods
+  siteWiki: Wiki
+  siteAccount: Área de cliente
+  featShortcuts: Atalhos de teclado (/ para pesquisar)
+  featBackToTop: Botão de voltar ao topo
+  featHeadingLinks: Botões para copiar ligação nos títulos da wiki
+  featNavIcons: Ícones na navegação
+  featGameVersion: Indicações de versão do jogo na Mod DB
+  featWikiPreviews: Pré-visualização de ligações na wiki
+  featModLists: "Listas de mods: copiar mods seguidos, pacote de teste"
+  featFollowedUpdates: Assinalar mods seguidos atualizados
+  featHideMods: Ocultar mods e autores na Mod DB
+  featStickyTables: Cabeçalhos fixos em tabelas longas da wiki
+  featWikiLanguage: Sugerir páginas da wiki no seu idioma
+  featQuickSearch: "Pesquisa rápida: Ctrl+K / ⌘K"
+  featGameUpdates: Avisar sobre novas versões do jogo
+  featNotifyBadge: Notificações por ler no botão da barra de ferramentas
+  wikiLangSet: "Idioma: $1"
+  wikiLangAuto: "Idioma: $1, abre automaticamente"
+  wikiLangReset: Repor
+  gameUpdateTitle: Já saiu o Vintage Story $1
+  gameUpdateOpen: Novidades
+  gameUpdateDismiss: Percebi
+  notifications: Notificações
+  notifyForum: Notificações do fórum
+  notifyInbox: Mensagens do fórum
+  notifyMods: Notificações da Mod DB
+  notifyHint: As contagens vêm das páginas que abre; a extensão nunca as verifica por si só.
+  hidden: Ocultos na Mod DB
+  hiddenAuthor: "todos os mods de $1"
+  hiddenRemove: Voltar a mostrar
+  statsLabel: Estatísticas de utilização anónimas
+  statsSub: Que funcionalidades são usadas. Sem páginas, nomes nem pesquisas.
+  privacy: Privacidade e estatísticas
+  statsDetails: Detalhes
+  latestStable: "Versão estável mais recente: $1"
+  reloadHint: As alterações nos sites aplicam-se depois de recarregar a página.
+  open: Abrir
+  version: Versão $1
+
+privacy:
+  title: Privacidade e estatísticas
+  welcomeTitle: O Vintage Story Enhancer está instalado
+  welcomeBody: Abra vintagestory.at, a Mod DB ou a wiki e as melhorias ativam-se sozinhas. Todas as definições estão no botão da extensão na barra de ferramentas.
+  askTitle: Quer ajudar a melhorar o Vintage Story Enhancer?
+  askBody: Com a sua autorização, a extensão envia estatísticas de utilização anónimas, por exemplo que funcionalidades são usadas e com que frequência. Nunca o que lê, pesquisa ou escreve. Pode alterar isto a qualquer momento aqui ou no pop-up.
+  allow: Permitir estatísticas
+  deny: Não, obrigado
+  answered: Obrigado! Pode alterar isto abaixo a qualquer momento.
+  toggle: Enviar estatísticas de utilização anónimas
+  statusOn: "Ativado: são enviados eventos anónimos."
+  statusOff: "Desativado: nada é enviado."
+  notConfigured: Esta compilação não tem servidor de estatísticas configurado, por isso nada é enviado mesmo com as estatísticas ativadas.
+  howTitle: Como funciona
+  how1: "As estatísticas vão para o Umami ($1), um serviço de análise focado na privacidade: sem cookies, sem perfis de publicidade, sem ID de utilizador."
+  how2: Os eventos são enviados pelo script em segundo plano da extensão, que remove os endereços e títulos das páginas antes de qualquer coisa sair do seu navegador.
+  how3: As estatísticas ficam desativadas até as permitir. Ao desativá-las, o envio para imediatamente.
+  how4: Tudo o resto (definições, mods ocultos, pacote de teste, versões de mods vistas, idioma da wiki) fica no armazenamento de extensões do seu navegador.
+  neverTitle: Nunca enviado
+  never1: Endereços e títulos das páginas e o que pesquisa
+  never2: Nomes de mods, nomes de utilizador, a sua conta ou e-mail
+  never3: Qualquer coisa que escreva nos sites
+  never4: Um ID de utilizador persistente
+  alwaysTitle: Enviado com cada evento
+  sentVersion: Versão da extensão
+  sentBrowser: Navegador e respetiva versão
+  sentOs: Sistema operativo e tipo de processador
+  sentLanguage: Idioma do navegador
+  sentUrl: Só qual o site, nunca a página
+  eventsTitle: Todos os eventos
+  eventsIntro: Esta é a lista completa. A extensão não pode enviar um evento que não esteja aqui.
+  colEvent: Evento
+  colWhen: Quando
+  colData: Dados
+  areaExtension: Extensão
+  areaSearch: Pesquisa rápida
+  areaUpdates: Atualizações e notificações
+  areaMods: Mod DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Ativa as estatísticas anónimas (enviado uma vez, logo depois de concordar).
+  extension_updated: A extensão foi atualizada para uma nova versão.
+  popup_opened: Abre o pop-up da extensão.
+  setting_changed: Altera uma definição no pop-up.
+  site_active: Abre um dos sites com a extensão ativa (no máximo uma vez por site por dia).
+  theme_toggled: Usa o botão de tema num site.
+  search_shortcut_used: Prime / para saltar para a caixa de pesquisa de um site.
+  back_to_top_clicked: Usa o botão de voltar ao topo.
+  quick_search_opened: Abre a pesquisa rápida (Ctrl/Cmd+K).
+  quick_search_result_opened: Abre um resultado da pesquisa rápida.
+  game_update_detected: A verificação em segundo plano encontrou uma nova versão estável do jogo.
+  game_update_opened: Abre o aviso de versão do jogo no pop-up.
+  notifications_opened: Abre notificações ou mensagens a partir do pop-up.
+  gv_filter_toggled: Usa o filtro «Só para 1.22.x» na lista de mods.
+  gv_latest_download_clicked: Usa o botão de transferência «Mais recente para 1.22.x» na página de um mod.
+  followed_whats_new_clicked: Abre «Novidades» num mod seguido que foi atualizado.
+  followed_mark_all_seen: Clica em «Marcar tudo como visto» na secção Followed Mods.
+  mod_list_copied: Copia uma lista de mods.
+  test_pack_changed: Adiciona ou remove mods do pacote de teste.
+  test_pack_opened: Abre o painel do pacote de teste.
+  mod_hidden: Oculta ou volta a mostrar um mod ou um autor.
+  hidden_shown_toggled: Mostra ou oculta os mods ocultos numa lista.
+  wiki_preview_shown: Foi mostrada uma pré-visualização de ligação (no máximo uma vez por página).
+  heading_link_copied: Copia uma ligação para um título da wiki.
+  wiki_translation_prompt: Responde à barra «Esta página está disponível no seu idioma».
+  wiki_translation_redirected: Uma página abriu automaticamente no seu idioma.

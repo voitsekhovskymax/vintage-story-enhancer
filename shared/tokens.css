@@ -1,0 +1,83 @@
+/* =========================================================
+   Shared design tokens for all vintagestory.at subdomains.
+   Scoped automatically to html[data-vse-site] (see postcss.config.js).
+   ========================================================= */
+:root {
+  --vse-bg: #f4f1ea;
+  --vse-surface: #ffffff;
+  --vse-surface-2: #faf8f3;
+  --vse-surface-3: #f0ece2;
+  --vse-border: #e4ddcd;
+  --vse-border-strong: #cfc5ae;
+  --vse-text: #23201a;
+  --vse-text-muted: #6f6857;
+  --vse-accent: #b5832a;
+  --vse-accent-hover: #9c6f1f;
+  --vse-accent-soft: rgba(181, 131, 42, .14);
+  --vse-accent-contrast: #ffffff;
+  --vse-link: #8a5d12;
+  --vse-link-new: #c2410c;          /* red links (missing wiki pages) */
+  --vse-success: #4d7c0f;
+  --vse-danger: #c2410c;
+  --vse-info: #2f6f9f;
+  --vse-warning: #b45309;
+  --vse-tab-indicator: #8a5d12;     /* active tab underline: darker than accent for contrast */
+  --vse-shadow: 0 1px 2px rgba(40, 30, 10, .06), 0 4px 16px rgba(40, 30, 10, .06);
+  --vse-shadow-hover: 0 2px 4px rgba(40, 30, 10, .08), 0 12px 28px rgba(40, 30, 10, .12);
+  --vse-radius: 14px;              /* cards */
+  --vse-radius-sm: 10px;           /* controls */
+  --vse-radius-xs: 8px;            /* secondary nav, pagination, small items */
+  --vse-radius-2xs: 6px;           /* code, kbd, badges, menu items */
+  --vse-icon-filter: none;              /* for dark PNG icons */
+  --vse-icon-filter-rev: invert(1);     /* for white PNG icons */
+  /* component contract shared by every subdomain: cards, tabs, buttons */
+  --vse-control-h: 40px;
+  --vse-control-h-sm: 32px;
+  --vse-control-h-lg: 46px;
+  /* type scale */
+  --vse-fs-title: 28px;
+  --vse-fs-h2: 22px;
+  --vse-fs-h3: 18px;
+  --vse-fs-body: 15px;
+  --vse-fs-prose: 16px;
+  --vse-fs-ui: 14px;
+  --vse-fs-sm: 13px;
+  /* one layer scale for every site (dropdown review): never lower a site's own value */
+  --vse-z-float: 900;              /* extension FABs */
+  --vse-z-menu: 10000;             /* menus, autocomplete, Chosen, suggestions (IPS value) */
+  --vse-z-dialog: 20000;
+  --vse-z-toast: 30000;
+  --vse-hover-bg: var(--vse-surface-3);
+  --vse-on-accent: var(--vse-accent-contrast);
+  --vse-tag-text: #1f2a10;
+  --vse-font: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  --vse-font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  color-scheme: light;
+}
+
+:root[data-vse-theme="dark"] {
+  --vse-bg: #121316;
+  --vse-surface: #1b1d21;
+  --vse-surface-2: #22252a;
+  --vse-surface-3: #2a2e34;
+  --vse-border: #2f333a;
+  --vse-border-strong: #3d424b;
+  --vse-text: #e7e4dc;
+  --vse-text-muted: #9a978f;
+  --vse-accent: #e0aa4a;
+  --vse-accent-hover: #f0bd60;
+  --vse-accent-soft: rgba(224, 170, 74, .16);
+  --vse-accent-contrast: #1a1406;
+  --vse-link: #e9b95e;
+  --vse-link-new: #fb923c;
+  --vse-success: #a3e635;
+  --vse-danger: #fb923c;
+  --vse-info: #7cb8e6;
+  --vse-warning: #fbbf24;
+  --vse-tab-indicator: #e0aa4a;
+  --vse-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .25);
+  --vse-shadow-hover: 0 2px 6px rgba(0, 0, 0, .5), 0 14px 32px rgba(0, 0, 0, .4);
+  --vse-icon-filter: invert(1) brightness(.9);
+  --vse-icon-filter-rev: none;
+  color-scheme: dark;
+}

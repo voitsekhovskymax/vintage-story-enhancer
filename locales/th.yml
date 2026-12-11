@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: ปรับปรุง UI/UX แบบไม่เป็นทางการสำหรับ vintagestory.at - ฐานข้อมูลม็อด วิกิ และหน้าบัญชี
+
+theme:
+  toggle: เปลี่ยนธีม
+  auto: "ธีม: ตามระบบ"
+  light: "ธีม: สว่าง"
+  dark: "ธีม: มืด"
+  autoShort: ตามระบบ
+  lightShort: สว่าง
+  darkShort: มืด
+
+common:
+  backToTop: กลับขึ้นด้านบน
+  searchHint: กด / เพื่อค้นหา
+  copied: คัดลอกลิงก์แล้ว
+  copyLink: คัดลอกลิงก์ไปยังส่วนนี้
+
+mods:
+  searchPlaceholder: ค้นหาม็อด…  (กด /)
+  filters: ตัวกรอง
+  collapse: ยุบ
+  reset: รีเซ็ต
+  resetTitle: ล้างตัวกรองทั้งหมด
+  sortToggle: คลิกเพื่อกลับลำดับ
+  activeFilters: ตัวกรองที่ใช้อยู่
+  tagsMore: +อีก $1
+  tagsLess: แสดงน้อยลง
+  gvMatch: สำหรับ $1
+  gvBranch: สำหรับ $1 แต่ไม่ได้ระบุ $2
+  gvBranchTitle: น่าจะใช้งานได้
+  gvOther: ไม่ได้ทำมาสำหรับ $1
+  gvOtherShort: ไม่ใช่ $1
+  gvLatestFor: "ล่าสุดสำหรับ $1:"
+  gvOnly: เฉพาะ $1
+  fuUpdated: อัปเดตแล้ว
+  fuUpdatedTitle: มีรีลีสใหม่ตั้งแต่ที่คุณเปิดม็อดนี้ครั้งล่าสุด
+  fuWas: เดิม $1
+  fuWhatsNew: มีอะไรใหม่
+  fuMarkAll: ทำเครื่องหมายว่าดูแล้วทั้งหมด
+  mlCopy: คัดลอกรายการม็อด
+  mlCopyShort: คัดลอก
+  mlCommands: คำสั่งเซิร์ฟเวอร์
+  mlCommandsHint: บรรทัด /moddb install สำหรับแชตเซิร์ฟเวอร์
+  mlReadable: รายการแบบอ่านง่าย
+  mlReadableHint: ชื่อ เวอร์ชัน และลิงก์
+  mlResolving: กำลังตรวจสอบม็อด $1 จาก $2…
+  mlNoVersion: ไม่ทราบเวอร์ชันเกมล่าสุด โปรดลองอีกครั้งภายหลัง
+  mlCopied: คัดลอกม็อด $1 รายการแล้ว
+  mlCopiedSome: คัดลอกม็อด $1 จาก $2 รายการแล้ว ที่เหลือไม่มีรีลีสสำหรับ $3
+  mlCopyFailed: คัดลอกไปยังคลิปบอร์ดไม่ได้
+  packTitle: ชุดทดสอบ
+  packOpen: เปิดชุดทดสอบ
+  packAdd: เพิ่มในชุดทดสอบ
+  packIn: อยู่ในชุดทดสอบ
+  packRemove: นำออกจากชุดทดสอบ
+  packClose: ปิด
+  packEmpty: ชุดทดสอบของคุณยังว่างอยู่ เพิ่มม็อดได้ด้วยปุ่ม + บนการ์ดม็อดหรือในหน้าม็อด
+  packChecking: กำลังตรวจสอบ…
+  packNoReleases: ยังไม่มีรีลีส
+  packLoadFailed: โหลดม็อดนี้ไม่ได้
+  packClear: ล้าง
+  packClearConfirm: นำม็อดทั้งหมด $1 รายการออกหรือไม่
+  packClearYes: ล้างทั้งหมด
+  packClearNo: ยกเลิก
+  gvOnlyTitle: แสดงเฉพาะม็อดที่ออกสำหรับเกมเวอร์ชันเสถียรล่าสุด ($1)
+  hideMod: ซ่อนม็อดนี้
+  hideUnhide: แสดงม็อดนี้อีกครั้ง
+  hideUnhideAuthor: ถูกซ่อนพร้อมกับผู้สร้าง คลิกเพื่อแสดงม็อดของผู้สร้างคนนี้อีกครั้ง
+  hideAuthor: ซ่อนม็อดทั้งหมดของ $1
+  hideAuthorUndo: แสดงม็อดของ $1 อีกครั้ง
+  hideShow: ซ่อนอยู่ $1 · แสดง
+  hideHideAgain: ซ่อน $1 รายการอีกครั้ง
+
+www:
+  searchPlaceholder: ค้นหา…  (กด /)
+
+wiki:
+  searchPlaceholder: ค้นหาในวิกิ  (กด /)
+  wlAvailable: หน้านี้มีให้อ่านเป็น $1
+  wlAvailablePct: หน้านี้มีให้อ่านเป็น $1 (แปลแล้ว $2%)
+  wlOpen: เปิด
+  wlAlways: เปิดเสมอ
+  wlAlwaysTitle: เปิดคำแปลในภาษานี้โดยอัตโนมัติเมื่อแปลเสร็จอย่างน้อย 90%
+  wlDismiss: ไม่ต้องสำหรับหน้านี้
+
+qs:
+  title: ค้นหาด่วน
+  placeholder: ค้นหาในวิกิ ม็อด และฟอรัม
+  hint: "↑ ↓ เลื่อน · Enter เปิด · Ctrl/⌘+Enter แท็บใหม่ · Esc ปิด"
+  groupLinks: ไปที่
+  groupWiki: วิกิ
+  groupMods: ฐานข้อมูลม็อด
+  groupMore: ค้นหาทุกที่
+  loading: กำลังค้นหา…
+  none: ไม่พบผลลัพธ์
+  searchWiki: ค้นหา “$1” ในวิกิ
+  searchMods: ม็อดทั้งหมดที่ตรงกับ “$1”
+  searchForum: ค้นหา “$1” ในฟอรัม
+  linkMods: ฐานข้อมูลม็อด
+  linkWiki: หน้าหลักวิกิ
+  linkForum: ฟอรัม
+  linkVersions: ประวัติเวอร์ชันเกม
+  linkAccount: หน้าบัญชี
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: ส่วนเสริมสำหรับ vintagestory.at
+  appearance: รูปลักษณ์
+  sites: เว็บไซต์
+  features: ฟีเจอร์
+  siteWww: เว็บไซต์หลักและฟอรัม
+  siteMods: ฐานข้อมูลม็อด
+  siteWiki: วิกิ
+  siteAccount: หน้าบัญชี
+  featShortcuts: แป้นพิมพ์ลัด (/ เพื่อค้นหา)
+  featBackToTop: ปุ่มกลับขึ้นด้านบน
+  featHeadingLinks: ปุ่มคัดลอกลิงก์ที่หัวข้อในวิกิ
+  featNavIcons: ไอคอนในเมนูนำทาง
+  featGameVersion: คำแนะนำเวอร์ชันเกมในฐานข้อมูลม็อด
+  featWikiPreviews: ตัวอย่างลิงก์ในวิกิ
+  featModLists: "รายการม็อด: คัดลอกม็อดที่ติดตาม, ชุดทดสอบ"
+  featFollowedUpdates: ทำเครื่องหมายม็อดที่ติดตามซึ่งอัปเดตแล้ว
+  featHideMods: ซ่อนม็อดและผู้สร้างในฐานข้อมูลม็อด
+  featStickyTables: ตรึงหัวตารางในตารางยาวของวิกิ
+  featWikiLanguage: เสนอหน้าวิกิในภาษาของคุณ
+  featQuickSearch: "ค้นหาด่วน: Ctrl+K / ⌘K"
+  featGameUpdates: แจ้งเตือนเมื่อมีเกมเวอร์ชันใหม่
+  featNotifyBadge: แสดงการแจ้งเตือนที่ยังไม่อ่านบนปุ่มในแถบเครื่องมือ
+  wikiLangSet: "ภาษา: $1"
+  wikiLangAuto: "ภาษา: $1 เปิดอัตโนมัติ"
+  wikiLangReset: รีเซ็ต
+  gameUpdateTitle: Vintage Story $1 ออกแล้ว
+  gameUpdateOpen: มีอะไรใหม่
+  gameUpdateDismiss: รับทราบ
+  notifications: การแจ้งเตือน
+  notifyForum: การแจ้งเตือนฟอรัม
+  notifyInbox: ข้อความในฟอรัม
+  notifyMods: การแจ้งเตือนฐานข้อมูลม็อด
+  notifyHint: ตัวเลขมาจากหน้าที่คุณเปิด ส่วนขยายไม่เคยตรวจสอบเอง
+  hidden: ซ่อนในฐานข้อมูลม็อด
+  hiddenAuthor: ม็อดทั้งหมดของ $1
+  hiddenRemove: แสดงอีกครั้ง
+  statsLabel: สถิติการใช้งานแบบไม่ระบุตัวตน
+  statsSub: เฉพาะว่าใช้ฟีเจอร์ใดบ้าง ไม่มีหน้าเว็บ ชื่อ หรือคำค้นหา
+  privacy: ความเป็นส่วนตัวและสถิติ
+  statsDetails: รายละเอียด
+  latestStable: "เกมเวอร์ชันเสถียรล่าสุด: $1"
+  reloadHint: การเปลี่ยนแปลงของเว็บไซต์จะมีผลหลังโหลดหน้าใหม่
+  open: เปิด
+  version: เวอร์ชัน $1
+
+privacy:
+  title: ความเป็นส่วนตัวและสถิติ
+  welcomeTitle: ติดตั้ง Vintage Story Enhancer แล้ว
+  welcomeBody: เปิด vintagestory.at ฐานข้อมูลม็อด หรือวิกิ แล้วการปรับปรุงจะเริ่มทำงานเอง การตั้งค่าทั้งหมดอยู่ที่ปุ่มของส่วนขยายในแถบเครื่องมือ
+  askTitle: ช่วยปรับปรุง Vintage Story Enhancer ไหม
+  askBody: เมื่อคุณอนุญาต ส่วนขยายจะส่งสถิติการใช้งานแบบไม่ระบุตัวตน เช่น ฟีเจอร์ใดถูกใช้และบ่อยแค่ไหน จะไม่ส่งสิ่งที่คุณอ่าน ค้นหา หรือเขียนเด็ดขาด คุณเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อที่นี่หรือในป๊อปอัป
+  allow: อนุญาตสถิติ
+  deny: ไม่ ขอบคุณ
+  answered: ขอบคุณ! คุณเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อด้านล่าง
+  toggle: ส่งสถิติการใช้งานแบบไม่ระบุตัวตน
+  statusOn: "เปิด: ส่งเหตุการณ์แบบไม่ระบุตัวตน"
+  statusOff: "ปิด: ไม่ส่งอะไรเลย"
+  notConfigured: บิลด์นี้ไม่ได้ตั้งค่าเซิร์ฟเวอร์สถิติไว้ จึงไม่ส่งอะไรเลยแม้จะเปิดสถิติ
+  howTitle: ทำงานอย่างไร
+  how1: สถิติจะส่งไปยัง Umami ($1) บริการวิเคราะห์ที่เน้นความเป็นส่วนตัว ไม่มีคุกกี้ ไม่มีโปรไฟล์โฆษณา ไม่มี ID ผู้ใช้
+  how2: เหตุการณ์ถูกส่งโดยสคริปต์เบื้องหลังของส่วนขยาย ซึ่งจะลบที่อยู่และชื่อหน้าออกก่อนที่ข้อมูลใดๆ จะออกจากเบราว์เซอร์ของคุณ
+  how3: สถิติจะปิดอยู่จนกว่าคุณจะอนุญาต เมื่อปิด การส่งจะหยุดทันที
+  how4: ข้อมูลอื่นทั้งหมด (การตั้งค่า ม็อดที่ซ่อน ชุดทดสอบ เวอร์ชันม็อดที่ดูแล้ว ภาษาวิกิ) อยู่ในพื้นที่จัดเก็บของส่วนขยายในเบราว์เซอร์ของคุณ
+  neverTitle: ไม่ส่งเด็ดขาด
+  never1: ที่อยู่หน้าเว็บ ชื่อหน้า และสิ่งที่คุณค้นหา
+  never2: ชื่อม็อด ชื่อผู้ใช้ บัญชีหรืออีเมลของคุณ
+  never3: ทุกสิ่งที่คุณพิมพ์บนเว็บไซต์
+  never4: ID ผู้ใช้แบบถาวร
+  alwaysTitle: ส่งไปพร้อมทุกเหตุการณ์
+  sentVersion: เวอร์ชันส่วนขยาย
+  sentBrowser: เบราว์เซอร์และเวอร์ชัน
+  sentOs: ระบบปฏิบัติการและชนิดโปรเซสเซอร์
+  sentLanguage: ภาษาของเบราว์เซอร์
+  sentUrl: เฉพาะว่าเป็นเว็บไซต์ใด ไม่ส่งหน้าเว็บเด็ดขาด
+  eventsTitle: เหตุการณ์ทั้งหมด
+  eventsIntro: นี่คือรายการทั้งหมด ส่วนขยายไม่สามารถส่งเหตุการณ์ที่ไม่อยู่ในรายการนี้ได้
+  colEvent: เหตุการณ์
+  colWhen: เมื่อใด
+  colData: ข้อมูล
+  areaExtension: ส่วนขยาย
+  areaSearch: ค้นหาด่วน
+  areaUpdates: อัปเดตและการแจ้งเตือน
+  areaMods: ฐานข้อมูลม็อด
+  areaWiki: วิกิ
+
+ev:
+  analytics_enabled: คุณเปิดสถิติแบบไม่ระบุตัวตน (ส่งครั้งเดียวทันทีหลังคุณยินยอม)
+  extension_updated: ส่วนขยายได้รับการอัปเดตเป็นเวอร์ชันใหม่
+  popup_opened: คุณเปิดป๊อปอัปของส่วนขยาย
+  setting_changed: คุณเปลี่ยนการตั้งค่าในป๊อปอัป
+  site_active: คุณเปิดเว็บไซต์ใดเว็บไซต์หนึ่งขณะที่ส่วนขยายทำงานอยู่ (สูงสุดวันละครั้งต่อเว็บไซต์)
+  theme_toggled: คุณใช้ปุ่มธีมบนเว็บไซต์
+  search_shortcut_used: คุณกด / เพื่อไปยังช่องค้นหาของเว็บไซต์
+  back_to_top_clicked: คุณใช้ปุ่มกลับขึ้นด้านบน
+  quick_search_opened: คุณเปิดค้นหาด่วน (Ctrl/Cmd+K)
+  quick_search_result_opened: คุณเปิดผลลัพธ์จากค้นหาด่วน
+  game_update_detected: การตรวจสอบเบื้องหลังพบเกมเวอร์ชันเสถียรใหม่
+  game_update_opened: คุณเปิดประกาศเวอร์ชันเกมในป๊อปอัป
+  notifications_opened: คุณเปิดการแจ้งเตือนหรือข้อความจากป๊อปอัป
+  gv_filter_toggled: คุณใช้ชิป “เฉพาะ 1.22.x” ในรายการม็อด
+  gv_latest_download_clicked: คุณใช้ปุ่มดาวน์โหลด “ล่าสุดสำหรับ 1.22.x” ในหน้าม็อด
+  followed_whats_new_clicked: คุณเปิด “มีอะไรใหม่” บนม็อดที่ติดตามซึ่งอัปเดตแล้ว
+  followed_mark_all_seen: คุณกด “ทำเครื่องหมายว่าดูแล้วทั้งหมด” ใน Followed Mods
+  mod_list_copied: คุณคัดลอกรายการม็อด
+  test_pack_changed: คุณเพิ่มหรือนำม็อดออกจากชุดทดสอบ
+  test_pack_opened: คุณเปิดแผงชุดทดสอบ
+  mod_hidden: คุณซ่อนหรือเลิกซ่อนม็อดหรือผู้สร้าง
+  hidden_shown_toggled: คุณแสดงหรือซ่อนม็อดที่ถูกซ่อนในรายการ
+  wiki_preview_shown: มีการแสดงการ์ดตัวอย่างลิงก์ (สูงสุดหนึ่งครั้งต่อหน้า)
+  heading_link_copied: คุณคัดลอกลิงก์ไปยังหัวข้อในวิกิ
+  wiki_translation_prompt: คุณตอบแถบ “หน้านี้มีให้อ่านเป็นภาษาของคุณ”
+  wiki_translation_redirected: หน้าเปิดเป็นภาษาของคุณโดยอัตโนมัติ

@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Miglioramenti non ufficiali dell’interfaccia di vintagestory.at - database dei mod, wiki e area clienti.
+
+theme:
+  toggle: Cambia tema
+  auto: "Tema: sistema"
+  light: "Tema: chiaro"
+  dark: "Tema: scuro"
+  autoShort: Sistema
+  lightShort: Chiaro
+  darkShort: Scuro
+
+common:
+  backToTop: Torna su
+  searchHint: Premi / per cercare
+  copied: Link copiato
+  copyLink: Copia il link a questa sezione
+
+mods:
+  searchPlaceholder: Cerca mod...  (premi /)
+  filters: Filtri
+  collapse: Comprimi
+  reset: Reimposta
+  resetTitle: Rimuovi tutti i filtri
+  sortToggle: Clicca per invertire l’ordine
+  activeFilters: Filtri attivi
+  tagsMore: +$1 altri
+  tagsLess: Mostra meno
+  gvMatch: Per $1
+  gvBranch: Per $1, non indicato per $2
+  gvBranchTitle: Molto probabilmente funziona
+  gvOther: Non per $1
+  gvOtherShort: Non $1
+  gvLatestFor: "Ultima per $1:"
+  gvOnly: Solo per $1
+  fuUpdated: Aggiornato
+  fuUpdatedTitle: Nuova versione dall’ultima volta che hai aperto questo mod
+  fuWas: "prima $1"
+  fuWhatsNew: Novità
+  fuMarkAll: Segna tutto come visto
+  mlCopy: Copia elenco mod
+  mlCopyShort: Copia
+  mlCommands: Comandi server
+  mlCommandsHint: Righe /moddb install per la chat del server
+  mlReadable: Elenco leggibile
+  mlReadableHint: Nomi, versioni e link
+  mlResolving: Controllo dei mod, $1 di $2...
+  mlNoVersion: Ultima versione del gioco sconosciuta, riprova più tardi
+  mlCopied: $1 mod copiati
+  mlCopiedSome: Copiati $1 mod su $2; gli altri non hanno versioni per $3
+  mlCopyFailed: Impossibile copiare negli appunti
+  packTitle: Pacchetto di prova
+  packOpen: Apri il pacchetto di prova
+  packAdd: Aggiungi al pacchetto di prova
+  packIn: Nel pacchetto di prova
+  packRemove: Rimuovi dal pacchetto di prova
+  packClose: Chiudi
+  packEmpty: Il tuo pacchetto di prova è vuoto. Aggiungi mod con il + sulle schede dei mod o nella pagina di un mod.
+  packChecking: Controllo...
+  packNoReleases: Ancora nessuna versione
+  packLoadFailed: Impossibile caricare questo mod
+  packClear: Svuota
+  packClearConfirm: Rimuovere tutti i $1 mod?
+  packClearYes: Rimuovi tutti
+  packClearNo: Annulla
+  gvOnlyTitle: Mostra solo i mod pubblicati per l’ultima versione stabile del gioco ($1)
+  hideMod: Nascondi questo mod
+  hideUnhide: Mostra di nuovo questo mod
+  hideUnhideAuthor: Nascosto insieme al suo autore. Clicca per mostrare di nuovo i mod dell’autore
+  hideAuthor: Nascondi tutti i mod di $1
+  hideAuthorUndo: Mostra di nuovo i mod di $1
+  hideShow: $1 nascosti · Mostra
+  hideHideAgain: Nascondi di nuovo $1
+
+www:
+  searchPlaceholder: Cerca...  (premi /)
+
+wiki:
+  searchPlaceholder: Cerca nella wiki  (premi /)
+  wlAvailable: Questa pagina è disponibile in $1.
+  wlAvailablePct: Questa pagina è disponibile in $1 (tradotta al $2%).
+  wlOpen: Apri
+  wlAlways: Apri sempre
+  wlAlwaysTitle: Apri automaticamente le traduzioni in questa lingua quando sono complete almeno al 90%
+  wlDismiss: Non per questa pagina
+
+qs:
+  title: Ricerca rapida
+  placeholder: Cerca nella wiki, nei mod e nel forum
+  hint: "↑ ↓ sposta · Enter apri · Ctrl/⌘+Enter nuova scheda · Esc chiudi"
+  groupLinks: Vai a
+  groupWiki: Wiki
+  groupMods: Database dei mod
+  groupMore: Cerca ovunque
+  loading: Ricerca in corso...
+  none: Nessun risultato
+  searchWiki: "Cerca «$1» nella wiki"
+  searchMods: "Tutti i mod che corrispondono a «$1»"
+  searchForum: "Cerca «$1» nel forum"
+  linkMods: Database dei mod
+  linkWiki: Pagina principale della wiki
+  linkForum: Forum
+  linkVersions: Cronologia delle versioni del gioco
+  linkAccount: Area clienti
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Migliorie per vintagestory.at
+  appearance: Aspetto
+  sites: Siti
+  features: Funzioni
+  siteWww: Sito principale e forum
+  siteMods: Database dei mod
+  siteWiki: Wiki
+  siteAccount: Area clienti
+  featShortcuts: Scorciatoie da tastiera (/ per cercare)
+  featBackToTop: Pulsante per tornare su
+  featHeadingLinks: Pulsanti per copiare il link sui titoli della wiki
+  featNavIcons: Icone nella navigazione
+  featGameVersion: Indicazioni sulla versione del gioco nel database dei mod
+  featWikiPreviews: Anteprime dei link nella wiki
+  featModLists: "Elenchi di mod: copia dei mod seguiti, pacchetto di prova"
+  featFollowedUpdates: Segnala i mod seguiti aggiornati
+  featHideMods: Nascondi mod e autori nel database dei mod
+  featStickyTables: Intestazioni fisse nelle tabelle lunghe della wiki
+  featWikiLanguage: Proponi le pagine della wiki nella tua lingua
+  featQuickSearch: "Ricerca rapida: Ctrl+K / ⌘K"
+  featGameUpdates: Avvisa delle nuove versioni del gioco
+  featNotifyBadge: Notifiche non lette sul pulsante della barra degli strumenti
+  wikiLangSet: "Lingua: $1"
+  wikiLangAuto: "Lingua: $1, si apre automaticamente"
+  wikiLangReset: Reimposta
+  gameUpdateTitle: È uscito Vintage Story $1
+  gameUpdateOpen: Novità
+  gameUpdateDismiss: Ho capito
+  notifications: Notifiche
+  notifyForum: Notifiche del forum
+  notifyInbox: Messaggi del forum
+  notifyMods: Notifiche del database dei mod
+  notifyHint: I conteggi vengono dalle pagine che apri; l’estensione non li controlla mai da sola.
+  hidden: Nascosti nel database dei mod
+  hiddenAuthor: "tutti i mod di $1"
+  hiddenRemove: Mostra di nuovo
+  statsLabel: Statistiche d’uso anonime
+  statsSub: Quali funzioni vengono usate. Niente pagine, nomi o ricerche.
+  privacy: Privacy e statistiche
+  statsDetails: Dettagli
+  latestStable: "Ultima versione stabile del gioco: $1"
+  reloadHint: Le modifiche ai siti si applicano dopo aver ricaricato la pagina.
+  open: Apri
+  version: Versione $1
+
+privacy:
+  title: Privacy e statistiche
+  welcomeTitle: Vintage Story Enhancer è installato
+  welcomeBody: Apri vintagestory.at, il database dei mod o la wiki e i miglioramenti si attivano da soli. Tutte le impostazioni sono nel pulsante dell’estensione sulla barra degli strumenti.
+  askTitle: Vuoi aiutare a migliorare Vintage Story Enhancer?
+  askBody: Con il tuo permesso, l’estensione invia statistiche d’uso anonime, per esempio quali funzioni vengono usate e quanto spesso. Mai ciò che leggi, cerchi o scrivi. Puoi cambiare idea in qualsiasi momento qui o nella finestra dell’estensione.
+  allow: Consenti le statistiche
+  deny: No, grazie
+  answered: Grazie! Puoi cambiare questa scelta qui sotto in qualsiasi momento.
+  toggle: Invia statistiche d’uso anonime
+  statusOn: "Attive: vengono inviati eventi anonimi."
+  statusOff: "Disattivate: non viene inviato nulla."
+  notConfigured: Questa build non ha un server di statistiche configurato, quindi non viene inviato nulla anche con le statistiche attive.
+  howTitle: Come funziona
+  how1: "Le statistiche vanno a Umami ($1), un servizio di analisi attento alla privacy: niente cookie, niente profili pubblicitari, nessun ID utente."
+  how2: Gli eventi vengono inviati dallo script in background dell’estensione, che rimuove indirizzi e titoli delle pagine prima che qualsiasi cosa lasci il tuo browser.
+  how3: Le statistiche restano disattivate finché non le consenti. Disattivandole, l’invio si interrompe immediatamente.
+  how4: Tutto il resto (impostazioni, mod nascosti, pacchetto di prova, versioni dei mod viste, lingua della wiki) resta nello spazio di archiviazione delle estensioni del tuo browser.
+  neverTitle: Mai inviati
+  never1: Indirizzi e titoli delle pagine e ciò che cerchi
+  never2: Nomi dei mod, nomi utente, il tuo account o la tua e-mail
+  never3: Qualsiasi cosa tu scriva sui siti
+  never4: Un ID utente persistente
+  alwaysTitle: Inviati con ogni evento
+  sentVersion: Versione dell’estensione
+  sentBrowser: Browser e relativa versione
+  sentOs: Sistema operativo e tipo di processore
+  sentLanguage: Lingua del browser
+  sentUrl: Solo quale sito, mai la pagina
+  eventsTitle: Tutti gli eventi
+  eventsIntro: Questo è l’elenco completo. L’estensione non può inviare eventi che non siano qui.
+  colEvent: Evento
+  colWhen: Quando
+  colData: Dati
+  areaExtension: Estensione
+  areaSearch: Ricerca rapida
+  areaUpdates: Aggiornamenti e notifiche
+  areaMods: Database dei mod
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Attivi le statistiche anonime (inviato una sola volta, subito dopo il tuo consenso).
+  extension_updated: L’estensione è stata aggiornata a una nuova versione.
+  popup_opened: Apri la finestra dell’estensione.
+  setting_changed: Cambi un’impostazione nella finestra dell’estensione.
+  site_active: Apri uno dei siti con l’estensione attiva (al massimo una volta per sito al giorno).
+  theme_toggled: Usi il pulsante del tema su un sito.
+  search_shortcut_used: Premi / per passare alla casella di ricerca di un sito.
+  back_to_top_clicked: Usi il pulsante per tornare su.
+  quick_search_opened: Apri la ricerca rapida (Ctrl/Cmd+K).
+  quick_search_result_opened: Apri un risultato della ricerca rapida.
+  game_update_detected: Il controllo in background ha trovato una nuova versione stabile del gioco.
+  game_update_opened: Apri l’avviso della versione del gioco nella finestra dell’estensione.
+  notifications_opened: Apri notifiche o messaggi dalla finestra dell’estensione.
+  gv_filter_toggled: Usi il filtro «Solo per 1.22.x» nell’elenco dei mod.
+  gv_latest_download_clicked: Usi il pulsante di download «Ultima per 1.22.x» nella pagina di un mod.
+  followed_whats_new_clicked: Apri «Novità» su un mod seguito aggiornato.
+  followed_mark_all_seen: Premi «Segna tutto come visto» in Followed Mods.
+  mod_list_copied: Copi un elenco di mod.
+  test_pack_changed: Aggiungi o rimuovi mod dal pacchetto di prova.
+  test_pack_opened: Apri il pannello del pacchetto di prova.
+  mod_hidden: Nascondi o mostri di nuovo un mod o un autore.
+  hidden_shown_toggled: Mostri o nascondi i mod nascosti in un elenco.
+  wiki_preview_shown: È stata mostrata una scheda di anteprima di un link (al massimo una volta per pagina).
+  heading_link_copied: Copi un link a un titolo della wiki.
+  wiki_translation_prompt: Rispondi alla barra «Questa pagina è disponibile nella tua lingua».
+  wiki_translation_redirected: Una pagina si è aperta automaticamente nella tua lingua.

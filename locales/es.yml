@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Mejoras no oficiales de la interfaz de vintagestory.at - base de mods, wiki y área de cliente.
+
+theme:
+  toggle: Cambiar tema
+  auto: "Tema: sistema"
+  light: "Tema: claro"
+  dark: "Tema: oscuro"
+  autoShort: Sistema
+  lightShort: Claro
+  darkShort: Oscuro
+
+common:
+  backToTop: Volver arriba
+  searchHint: Pulsa / para buscar
+  copied: Enlace copiado
+  copyLink: Copiar enlace a esta sección
+
+mods:
+  searchPlaceholder: Buscar mods...  (pulsa /)
+  filters: Filtros
+  collapse: Contraer
+  reset: Restablecer
+  resetTitle: Quitar todos los filtros
+  sortToggle: Haz clic para invertir el orden
+  activeFilters: Filtros activos
+  tagsMore: +$1 más
+  tagsLess: Mostrar menos
+  gvMatch: Para $1
+  gvBranch: Para $1, sin marcar para $2
+  gvBranchTitle: Lo más probable es que funcione
+  gvOther: No es para $1
+  gvOtherShort: No $1
+  gvLatestFor: "Última para $1:"
+  gvOnly: Solo para $1
+  fuUpdated: Actualizado
+  fuUpdatedTitle: Nueva versión desde la última vez que abriste este mod
+  fuWas: "antes $1"
+  fuWhatsNew: Novedades
+  fuMarkAll: Marcar todo como visto
+  mlCopy: Copiar lista de mods
+  mlCopyShort: Copiar
+  mlCommands: Comandos del servidor
+  mlCommandsHint: Líneas /moddb install para el chat del servidor
+  mlReadable: Lista legible
+  mlReadableHint: Nombres, versiones y enlaces
+  mlResolving: Comprobando mods, $1 de $2...
+  mlNoVersion: No se conoce la última versión del juego; inténtalo más tarde
+  mlCopied: $1 mods copiados
+  mlCopiedSome: Copiados $1 de $2 mods; el resto no tiene versión para $3
+  mlCopyFailed: No se pudo copiar al portapapeles
+  packTitle: Pack de prueba
+  packOpen: Abrir el pack de prueba
+  packAdd: Añadir al pack de prueba
+  packIn: En el pack de prueba
+  packRemove: Quitar del pack de prueba
+  packClose: Cerrar
+  packEmpty: Tu pack de prueba está vacío. Añade mods con el + de las tarjetas de mods o de la página de un mod.
+  packChecking: Comprobando...
+  packNoReleases: Aún no hay versiones
+  packLoadFailed: No se pudo cargar este mod
+  packClear: Vaciar
+  packClearConfirm: ¿Quitar los $1 mods?
+  packClearYes: Quitar todos
+  packClearNo: Cancelar
+  gvOnlyTitle: Mostrar solo los mods publicados para la última versión estable del juego ($1)
+  hideMod: Ocultar este mod
+  hideUnhide: Volver a mostrar este mod
+  hideUnhideAuthor: Oculto junto con su autor. Haz clic para volver a mostrar los mods del autor
+  hideAuthor: Ocultar todos los mods de $1
+  hideAuthorUndo: Volver a mostrar los mods de $1
+  hideShow: $1 ocultos · Mostrar
+  hideHideAgain: Volver a ocultar $1
+
+www:
+  searchPlaceholder: Buscar...  (pulsa /)
+
+wiki:
+  searchPlaceholder: Buscar en la wiki  (pulsa /)
+  wlAvailable: Esta página está disponible en $1.
+  wlAvailablePct: Esta página está disponible en $1 (traducida al $2 %).
+  wlOpen: Abrir
+  wlAlways: Abrir siempre
+  wlAlwaysTitle: Abrir automáticamente las traducciones a este idioma cuando estén completas al menos al 90 %
+  wlDismiss: No en esta página
+
+qs:
+  title: Búsqueda rápida
+  placeholder: Buscar en la wiki, los mods y el foro
+  hint: "↑ ↓ moverse · Enter abrir · Ctrl/⌘+Enter nueva pestaña · Esc cerrar"
+  groupLinks: Ir a
+  groupWiki: Wiki
+  groupMods: Base de mods
+  groupMore: Buscar en todas partes
+  loading: Buscando...
+  none: No se encontró nada
+  searchWiki: "Buscar «$1» en la wiki"
+  searchMods: "Todos los mods que coinciden con «$1»"
+  searchForum: "Buscar «$1» en el foro"
+  linkMods: Base de mods
+  linkWiki: Portada de la wiki
+  linkForum: Foro
+  linkVersions: Historial de versiones del juego
+  linkAccount: Área de cliente
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Mejoras para vintagestory.at
+  appearance: Apariencia
+  sites: Sitios
+  features: Funciones
+  siteWww: Sitio principal y foro
+  siteMods: Base de mods
+  siteWiki: Wiki
+  siteAccount: Área de cliente
+  featShortcuts: Atajos de teclado (/ para buscar)
+  featBackToTop: Botón de volver arriba
+  featHeadingLinks: Botones para copiar enlaces en los títulos de la wiki
+  featNavIcons: Iconos en la navegación
+  featGameVersion: Avisos de versión del juego en la base de mods
+  featWikiPreviews: Vista previa de enlaces en la wiki
+  featModLists: "Listas de mods: copiar mods seguidos, pack de prueba"
+  featFollowedUpdates: Marcar los mods seguidos actualizados
+  featHideMods: Ocultar mods y autores en la base de mods
+  featStickyTables: Encabezados fijos en las tablas largas de la wiki
+  featWikiLanguage: Ofrecer las páginas de la wiki en tu idioma
+  featQuickSearch: "Búsqueda rápida: Ctrl+K / ⌘K"
+  featGameUpdates: Avisar de nuevas versiones del juego
+  featNotifyBadge: Notificaciones sin leer en el botón de la barra de herramientas
+  wikiLangSet: "Idioma: $1"
+  wikiLangAuto: "Idioma: $1, se abre automáticamente"
+  wikiLangReset: Restablecer
+  gameUpdateTitle: Ya está disponible Vintage Story $1
+  gameUpdateOpen: Novedades
+  gameUpdateDismiss: Entendido
+  notifications: Notificaciones
+  notifyForum: Notificaciones del foro
+  notifyInbox: Mensajes del foro
+  notifyMods: Notificaciones de la base de mods
+  notifyHint: Los contadores salen de las páginas que abres; la extensión nunca los consulta por su cuenta.
+  hidden: Ocultos en la base de mods
+  hiddenAuthor: "todos los mods de $1"
+  hiddenRemove: Volver a mostrar
+  statsLabel: Estadísticas de uso anónimas
+  statsSub: Qué funciones se usan. Sin páginas, nombres ni búsquedas.
+  privacy: Privacidad y estadísticas
+  statsDetails: Detalles
+  latestStable: "Última versión estable del juego: $1"
+  reloadHint: Los cambios en los sitios se aplican al recargar la página.
+  open: Abrir
+  version: Versión $1
+
+privacy:
+  title: Privacidad y estadísticas
+  welcomeTitle: Vintage Story Enhancer está instalado
+  welcomeBody: Abre vintagestory.at, la base de mods o la wiki y las mejoras se activarán solas. Todos los ajustes están en el botón de la extensión en la barra de herramientas.
+  askTitle: ¿Quieres ayudar a mejorar Vintage Story Enhancer?
+  askBody: Con tu permiso, la extensión envía estadísticas de uso anónimas, por ejemplo qué funciones se usan y con qué frecuencia. Nunca lo que lees, buscas o escribes. Puedes cambiarlo en cualquier momento aquí o en la ventana de la extensión.
+  allow: Permitir estadísticas
+  deny: No, gracias
+  answered: ¡Gracias! Puedes cambiarlo abajo en cualquier momento.
+  toggle: Enviar estadísticas de uso anónimas
+  statusOn: "Activado: se envían eventos anónimos."
+  statusOff: "Desactivado: no se envía nada."
+  notConfigured: Esta versión no tiene configurado ningún servidor de estadísticas, así que no se envía nada aunque las estadísticas estén activadas.
+  howTitle: Cómo funciona
+  how1: "Las estadísticas van a Umami ($1), un servicio de analítica centrado en la privacidad: sin cookies, sin perfiles publicitarios, sin identificador de usuario."
+  how2: Los eventos los envía el script en segundo plano de la extensión, que elimina las direcciones y los títulos de las páginas antes de que nada salga de tu navegador.
+  how3: Las estadísticas están desactivadas hasta que las permitas. Al desactivarlas, el envío se detiene de inmediato.
+  how4: Todo lo demás (ajustes, mods ocultos, pack de prueba, versiones de mods vistas, idioma de la wiki) se queda en el almacenamiento de extensiones de tu navegador.
+  neverTitle: Nunca se envía
+  never1: Las direcciones y los títulos de las páginas, y lo que buscas
+  never2: Nombres de mods, nombres de usuario, tu cuenta o tu correo electrónico
+  never3: Nada de lo que escribes en los sitios
+  never4: Un identificador de usuario persistente
+  alwaysTitle: Se envía con cada evento
+  sentVersion: Versión de la extensión
+  sentBrowser: Navegador y su versión
+  sentOs: Sistema operativo y tipo de procesador
+  sentLanguage: Idioma del navegador
+  sentUrl: Solo qué sitio, nunca la página
+  eventsTitle: Todos los eventos
+  eventsIntro: Esta es la lista completa. La extensión no puede enviar ningún evento que no esté aquí.
+  colEvent: Evento
+  colWhen: Cuándo
+  colData: Datos
+  areaExtension: Extensión
+  areaSearch: Búsqueda rápida
+  areaUpdates: Actualizaciones y notificaciones
+  areaMods: Base de mods
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Activas las estadísticas anónimas (se envía una sola vez, justo después de aceptar).
+  extension_updated: La extensión se actualizó a una nueva versión.
+  popup_opened: Abres la ventana de la extensión.
+  setting_changed: Cambias un ajuste en la ventana de la extensión.
+  site_active: Abres uno de los sitios con la extensión activa (como máximo una vez por sitio y día).
+  theme_toggled: Usas el botón de tema en un sitio.
+  search_shortcut_used: Pulsas / para ir al cuadro de búsqueda de un sitio.
+  back_to_top_clicked: Usas el botón de volver arriba.
+  quick_search_opened: Abres la búsqueda rápida (Ctrl/Cmd+K).
+  quick_search_result_opened: Abres un resultado de la búsqueda rápida.
+  game_update_detected: La comprobación en segundo plano encontró una nueva versión estable del juego.
+  game_update_opened: Abres el aviso de versión del juego en la ventana de la extensión.
+  notifications_opened: Abres notificaciones o mensajes desde la ventana de la extensión.
+  gv_filter_toggled: Usas el filtro «Solo para 1.22.x» en la lista de mods.
+  gv_latest_download_clicked: Usas el botón de descarga «Última para 1.22.x» en la página de un mod.
+  followed_whats_new_clicked: Abres «Novedades» en un mod seguido actualizado.
+  followed_mark_all_seen: Pulsas «Marcar todo como visto» en Followed Mods.
+  mod_list_copied: Copias una lista de mods.
+  test_pack_changed: Añades o quitas mods del pack de prueba.
+  test_pack_opened: Abres el panel del pack de prueba.
+  mod_hidden: Ocultas o vuelves a mostrar un mod o un autor.
+  hidden_shown_toggled: Muestras u ocultas los mods ocultos de una lista.
+  wiki_preview_shown: Se mostró una tarjeta de vista previa de enlace (como máximo una vez por página).
+  heading_link_copied: Copias un enlace a un título de la wiki.
+  wiki_translation_prompt: Respondes a la barra «Esta página está disponible en tu idioma».
+  wiki_translation_redirected: Una página se abrió automáticamente en tu idioma.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  vse-fixture: TinyMCE 5.10 comment editor as mods.vintagestory.at builds it (toolbar from /web/js/script.js).
+  url: https://mods.vintagestory.at/show/mod/38761
+  Render: python3 tools/snap.py docs/styleguide/fixtures/mods/tinymce-comment.html --js
+-->
+<html lang="en">
+<head>
+<base href="https://mods.vintagestory.at/show/mod/38761">
+<meta charset="utf-8">
+<link href="/web/css/style.css" rel="stylesheet" type="text/css">
+<link href="/web/js/tinymce/plugins/spoiler/css/spoiler.css?v=3" rel="stylesheet" type="text/css">
+<script src="/web/js/jquery-1.11.1.min.js"></script>
+<script src="/web/js/tinymce/tinymce.min.js?v=2"></script>
+</head>
+<body>
+<div class="content">
+  <main class="innercontent padded">
+    <div class="comments">
+      <h3>2 Comments</h3>
+      <div class="editbox comment">
+        <form method="post">
+          <p>Add new comment:</p>
+          <textarea name="commenttext" class="editor" id="c">Some <b>bold</b> text, a <a href="#">link</a> and a list:<ul><li>one</li><li>two</li></ul></textarea>
+          <p><button type="submit" class="button btnsubmit">Add Comment</button></p>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+tinymce.init({
+  selector: '#c', menubar: false, branding: true, height: 260,
+  plugins: 'link image emoticons lists advlist wordcount',
+  toolbar: 'bold italic strikethrough | link image emoticons | alignleft aligncenter alignright alignjustify  | numlist bullist outdent indent | removeformat',
+  content_css: '/web/css/editor_content.css?ver=6'
+});
+</script>
+</body>
+</html>

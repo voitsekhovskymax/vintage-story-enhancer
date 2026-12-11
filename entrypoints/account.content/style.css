@@ -1,0 +1,350 @@
+/* =========================================================
+   account.vintagestory.at - client area, style guide implementation
+   Skeleton: div.top (header) / div.content > .menuBar + .innercontent / ul.footer
+   Scoped to html[data-vse-site="account"] at build time.
+   Only the guest pages were inspected; logged-in parts (tabs, download button,
+   messages, .reedeemtitle, .code, .logoutlink) are styled from site CSS class names.
+   ========================================================= */
+
+/* =========================================================
+   Foundation
+   ========================================================= */
+html, body {
+  background: var(--vse-bg) !important;
+  background-image: none !important;
+  color: var(--vse-text) !important;
+  font-family: var(--vse-font) !important;
+}
+body { margin: 0; font-size: var(--vse-fs-body); line-height: 1.5; }
+a { color: var(--vse-link); text-underline-offset: 2px; }
+a:visited { color: var(--vse-link); }
+a:hover { color: var(--vse-link); text-decoration: underline; }
+abbr[title] { text-decoration: underline dotted var(--vse-text-muted); text-underline-offset: 3px; cursor: help; }
+:focus-visible { outline: 2px solid var(--vse-accent); outline-offset: 2px; }
+
+/* =========================================================
+   Header & navigation
+   ========================================================= */
+
+/* ---------- Header: full-width surface bar, content aligned to the 960px column ---------- */
+div.top {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  box-sizing: border-box;
+  width: auto !important; max-width: none !important; min-height: 64px; height: auto !important;
+  margin: 0 0 16px !important;
+  padding: 10px max(16px, calc((100% - 960px) / 2 + 24px)) !important;
+  background: var(--vse-surface) !important;
+  border-bottom: 1px solid var(--vse-border);
+  box-shadow: var(--vse-shadow);
+}
+div.top .logoimg { display: inline-flex !important; position: static !important; }
+div.top .logoimg img { width: auto !important; max-width: 100%; height: auto; max-height: 44px; display: block; }
+:root[data-vse-theme="dark"] div.top .logoimg img { filter: brightness(1.15) drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+div.top .titleRight {
+  position: static !important; float: none !important;
+  margin: 0 !important; padding: 0 !important;
+  background: transparent !important;
+  color: var(--vse-text-muted) !important;
+  font: 600 var(--vse-fs-ui)/1.3 var(--vse-font) !important;
+  text-align: right;
+}
+div.top .logoutlink, div.top .logoutlink a { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+div.top .logoutlink a:hover { color: var(--vse-accent) !important; }
+
+/* ---------- Main column ---------- */
+div.content {
+  box-sizing: border-box;
+  max-width: 960px !important; width: auto !important;
+  margin: 0 auto !important; padding: 0 24px !important;
+  background: transparent !important;
+}
+
+/* ---------- Menu bar (primary navigation) ---------- */
+.menuBar {
+  display: flex !important; align-items: center; flex-wrap: wrap; gap: 2px;
+  box-sizing: border-box; width: auto !important; height: auto !important;
+  padding: 6px !important; margin-bottom: 16px;
+  font-size: var(--vse-fs-ui) !important;
+  background: var(--vse-surface) !important; background-image: none !important;
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius);
+  box-shadow: var(--vse-shadow);
+}
+.menuBar .menuItem {
+  display: inline-flex !important; float: none !important;
+  margin: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important;
+}
+.menuBar .menuItem.right { margin-left: auto !important; }
+.menuBar .menuItem a {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: var(--vse-control-h); padding: 0 14px !important;
+  border-radius: var(--vse-radius-sm);
+  background: transparent !important;
+  color: var(--vse-text) !important;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font);
+  text-decoration: none !important; white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.menuBar .menuItem:not(.active) a:not(.active, [data-vse-active]):hover { background: var(--vse-hover-bg) !important; }
+.menuBar .menuItem.active a, .menuBar .menuItem a.active, .menuBar .menuItem a[data-vse-active],
+.menuBar .menuItem.active a:hover, .menuBar .menuItem a.active:hover, .menuBar .menuItem a[data-vse-active]:hover {
+  background: var(--vse-accent) !important;
+  color: var(--vse-on-accent) !important;
+}
+.menuBar .menuItem a .vse-icon { opacity: .85; }
+.menuBar .vse-spacer { flex: 1; }
+.menuBar > .vse-theme-toggle { flex: 0 0 auto; }
+
+/* =========================================================
+   Containers
+   ========================================================= */
+
+/* ---------- Content panel ---------- */
+.innercontent {
+  background: var(--vse-surface) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow);
+  padding: 24px !important;
+  font-size: var(--vse-fs-body);
+  line-height: 1.6;
+}
+.innercontent > :first-child { margin-top: 0; }
+.innercontent p { margin: 0 0 12px; }
+.innercontent h1, .innercontent h2, .innercontent h3 { color: var(--vse-text); line-height: 1.25; }
+.innercontent h1 { font-size: var(--vse-fs-title); }
+.innercontent h2 { font-size: var(--vse-fs-h2); }
+.innercontent h3 { font-size: var(--vse-fs-h3); }
+
+/* Page title is a plain div.title on /createaccount, /requestresetpwd, /resetpwd */
+.innercontent > .title {
+  margin: 0 0 12px;
+  font: 700 var(--vse-fs-title)/1.2 var(--vse-font);
+  color: var(--vse-text);
+}
+
+/* ---------- Help / FAQ panel (shown and hidden by the site's jQuery: never set display) ---------- */
+.innercontent .faq {
+  margin-top: 4px;
+  padding: 14px 18px !important;
+  background: var(--vse-surface-2) !important; color: var(--vse-text);
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm);
+  font-size: var(--vse-fs-ui);
+}
+/* #help: the site highlights the panel with an inline 2px blue border */
+.innercontent .faq[style*="47, 58, 207"], .innercontent .faq[style*="2f3acf"] {
+  border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft);
+}
+.innercontent .faq > ul > li { padding: 10px 0; border-top: 1px solid var(--vse-border); }
+.innercontent .faq > ul > li:first-child { padding-top: 0; border-top: 0; }
+.innercontent .faq > ul > li:last-child { padding-bottom: 0; }
+.innercontent .faq b { font-weight: 600; }
+.innercontent .faq p, .innercontent .faq ol { margin: 4px 0 0; color: var(--vse-text-muted); }
+.innercontent .faq li li { color: var(--vse-text-muted); }
+
+/* Logged-in boxes (guess): key redeem title, copyable code */
+.innercontent .reedeemtitle {
+  padding: 12px 14px !important;
+  background: var(--vse-surface-2) !important; color: var(--vse-text);
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm);
+}
+.innercontent .code {
+  padding: 8px 12px !important;
+  background: var(--vse-surface-3) !important; color: var(--vse-text);
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius-2xs);
+  font-family: var(--vse-font-mono);
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.innercontent input[type="submit"], .innercontent button:not(.vse-theme-toggle),
+.innercontent .button, .confirmbutton input, a.downloadbutton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  box-sizing: border-box;
+  height: var(--vse-control-h); padding: 0 18px !important;
+  background: var(--vse-accent) !important; background-image: none !important;
+  color: var(--vse-on-accent) !important;
+  border: 0 !important; border-radius: var(--vse-radius-sm) !important;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font) !important;
+  text-decoration: none !important; text-shadow: none !important; box-shadow: none !important;
+  cursor: pointer; transition: background .15s;
+}
+.innercontent input[type="submit"]:hover, .innercontent button:not(.vse-theme-toggle):hover,
+.innercontent .button:hover, a.downloadbutton:hover {
+  background: var(--vse-accent-hover) !important; color: var(--vse-on-accent) !important;
+}
+.confirmbutton { margin: 20px 0 8px !important; }
+
+/* =========================================================
+   Navigation: secondary links, logged-in tabs (guess)
+   ========================================================= */
+
+/* "Reset your password | Redeem a game key" */
+.innercontent > p:has(> a[href*="requestresetpwd"]),
+.innercontent > p:has(> a[href*="createaccount"]) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin-top: 8px; color: var(--vse-border-strong); font-size: var(--vse-fs-ui);
+}
+.innercontent > p:has(> a[href*="requestresetpwd"]) > br { display: none; }
+.innercontent > p > a[href*="requestresetpwd"], .innercontent > p > a[href*="createaccount"],
+.innercontent > p > a[href="#faq"] { font-weight: 600; }
+
+/* Tabs (ul.tabs / div.tabpane in site CSS; logged-in only) */
+.innercontent ul.tabs {
+  display: flex !important; flex-wrap: wrap; gap: 2px;
+  height: auto !important; margin: 0 !important; padding: 0 !important;
+  border-bottom: 1px solid var(--vse-border);
+}
+.innercontent ul.tabs li { float: none !important; margin: 0 !important; }
+.innercontent ul.tabs li a {
+  display: inline-flex; align-items: center;
+  position: static !important; top: auto !important; margin: 0 0 -1px !important;
+  padding: 10px 16px !important;
+  background: transparent !important; color: var(--vse-text-muted) !important;
+  border: 0 !important; border-bottom: 3px solid transparent !important;
+  border-radius: var(--vse-radius-sm) var(--vse-radius-sm) 0 0 !important;
+  font: 600 var(--vse-fs-ui)/1.2 var(--vse-font); text-decoration: none !important;
+  transition: background .15s, color .15s;
+}
+.innercontent ul.tabs li a:hover { background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; }
+.innercontent ul.tabs li a.active {
+  background: var(--vse-accent-soft) !important; color: var(--vse-text) !important;
+  border-bottom-color: var(--vse-tab-indicator) !important;
+}
+.innercontent div.tabpane {
+  margin: 0 0 16px !important; padding: 16px 0 0 !important;
+  background: transparent !important; border: 0 !important;
+}
+
+/* =========================================================
+   Forms
+   ========================================================= */
+.inputname {
+  margin: 16px 0 6px !important;
+  color: var(--vse-text); font: 600 var(--vse-fs-sm)/1.3 var(--vse-font);
+}
+.innercontent input[type="text"], .innercontent input[type="email"], .innercontent input[type="password"],
+.innercontent input[type="number"], .innercontent input:not([type]), .innercontent textarea, .innercontent select {
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--vse-control-h);
+  padding: 0 12px !important;
+  background: var(--vse-surface) !important; color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border-strong) !important; border-radius: var(--vse-radius-sm) !important;
+  box-shadow: none !important;
+  font: 15px/1.4 var(--vse-font);
+  transition: border-color .15s, box-shadow .15s;
+}
+/* No inline width: full width up to 420px. Inline widths (gamekeycode 350px) are kept. */
+.innercontent .input > input:not([style*="width"]) { width: 100%; max-width: 420px; }
+/* Hint inside a label (profile: "N days until you can change your player name", inline #999) */
+.inputname > span[style*="color"] { color: var(--vse-text-muted) !important; font-weight: 500; }
+/* Links right after a field (profile: Change Password / Remove 2FA) */
+.innercontent form .input + p { margin-top: 16px !important; }
+.innercontent form p + p { margin-top: 8px !important; }
+.innercontent textarea { height: auto; min-height: calc(4 * 1.4em + 22px); padding: 10px 12px !important; }
+.innercontent input:focus, .innercontent textarea:focus, .innercontent select:focus {
+  outline: none; border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft) !important;
+}
+.innercontent input::placeholder { color: var(--vse-text-muted); opacity: 1; }
+.innercontent input[readonly] { background: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important; }
+.innercontent input[type="checkbox"], .innercontent input[type="radio"] { accent-color: var(--vse-accent); }
+
+/* reCAPTCHA: third-party iframe, only spacing (and a light frame in dark mode) */
+.g-recaptcha { margin: 12px 0; }
+:root[data-vse-theme="dark"] .g-recaptcha > div { border-radius: 4px; box-shadow: 0 0 0 1px var(--vse-border); }
+
+/* =========================================================
+   Feedback: error / notice / ok messages (not seen: appear after a form POST)
+   ========================================================= */
+.errormessage, .noticemessage, .okmessage {
+  --vse-alert: var(--vse-info);
+  position: relative;
+  margin: 0 0 16px !important;
+  padding: 12px 14px 12px 42px !important;
+  background: color-mix(in srgb, var(--vse-alert) 12%, transparent) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid color-mix(in srgb, var(--vse-alert) 35%, transparent);
+  border-radius: var(--vse-radius-sm) !important;
+  text-shadow: none !important;
+  font-size: var(--vse-fs-ui); line-height: 1.45;
+}
+.errormessage::before, .noticemessage::before, .okmessage::before {
+  position: absolute; left: 14px; top: 12px;
+  font: normal 18px/1.1 "VSE FontAwesome", FontAwesome;
+  color: var(--vse-alert);
+}
+.errormessage { --vse-alert: var(--vse-danger); }
+.errormessage::before { content: "\f057"; }
+.noticemessage { --vse-alert: var(--vse-warning); }
+.noticemessage::before { content: "\f071"; }
+.okmessage { --vse-alert: var(--vse-success); }
+.okmessage::before { content: "\f058"; }
+
+/* Tooltip (site CSS defines .tooltip/.tooltiptext; unused on guest pages) */
+.tooltip .tooltiptext {
+  padding: 6px 8px !important;
+  background: var(--vse-text) !important; color: var(--vse-bg) !important;
+  border-radius: var(--vse-radius-2xs) !important;
+  font: 500 12px/1.3 var(--vse-font);
+}
+
+/* =========================================================
+   Tables
+   ========================================================= */
+.innercontent table {
+  border-collapse: separate; border-spacing: 0;
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius-sm);
+  color: var(--vse-text); font-size: var(--vse-fs-ui);
+}
+.innercontent th {
+  padding: 8px 12px; text-align: left;
+  background: var(--vse-surface-3) !important; color: var(--vse-text) !important;
+  font: 650 var(--vse-fs-sm)/1.3 var(--vse-font);
+  border: 0 !important; border-bottom: 1px solid var(--vse-border) !important;
+}
+.innercontent tr:first-child > th:first-child { border-top-left-radius: var(--vse-radius-sm); }
+.innercontent tr:first-child > th:last-child { border-top-right-radius: var(--vse-radius-sm); }
+.innercontent tr, .innercontent tr:hover { background: transparent !important; }
+.innercontent td {
+  padding: 8px 12px; border: 0 !important; border-bottom: 1px solid var(--vse-border) !important;
+  transition: background .15s;
+}
+.innercontent tr:last-child > td { border-bottom: 0 !important; }
+.innercontent tbody tr:nth-child(even) > td { background: var(--vse-surface-2); }
+.innercontent tbody tr:hover > td { background: var(--vse-hover-bg); }
+
+/* Inline light backgrounds from the site in dark mode */
+:root[data-vse-theme="dark"] .innercontent [style*="background-color:#eee"],
+:root[data-vse-theme="dark"] .innercontent [style*="background-color: #eee"],
+:root[data-vse-theme="dark"] .innercontent [style*="background:#fff"],
+:root[data-vse-theme="dark"] .innercontent [style*="background-color:white"] { background: var(--vse-surface-2) !important; }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+ul.footer {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px;
+  box-sizing: border-box;
+  width: auto !important; max-width: 960px;
+  margin: 48px auto 0 !important; padding: 28px 16px 40px !important;
+  background: transparent !important;
+  border-top: 1px solid var(--vse-border);
+  color: var(--vse-text-muted) !important; list-style: none;
+  font-size: var(--vse-fs-ui); text-align: center !important;
+}
+ul.footer li { float: none !important; margin: 0 !important; padding: 0 !important; }
+ul.footer li:empty { display: none; }
+ul.footer a { color: var(--vse-text-muted) !important; text-decoration: none; }
+ul.footer a:hover { color: var(--vse-accent) !important; text-decoration: underline; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 640px) {
+  div.content { padding: 0 12px !important; }
+  .innercontent { padding: 16px !important; }
+  div.top .titleRight { display: none; }
+  .innercontent .input > input[style*="width"] { width: 100% !important; }
+}

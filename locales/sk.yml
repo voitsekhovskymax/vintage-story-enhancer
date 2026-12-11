@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Neoficiálne vylepšenia UI/UX pre vintagestory.at - databáza modov, wiki a klientska zóna.
+
+theme:
+  toggle: Zmeniť motív
+  auto: "Motív: podľa systému"
+  light: "Motív: svetlý"
+  dark: "Motív: tmavý"
+  autoShort: Systém
+  lightShort: Svetlý
+  darkShort: Tmavý
+
+common:
+  backToTop: Hore
+  searchHint: Stlač / na vyhľadávanie
+  copied: Odkaz skopírovaný
+  copyLink: Kopírovať odkaz na túto sekciu
+
+mods:
+  searchPlaceholder: Hľadať mody...  (stlač /)
+  filters: Filtre
+  collapse: Zbaliť
+  reset: Resetovať
+  resetTitle: Zrušiť všetky filtre
+  sortToggle: Kliknutím obrátiš poradie
+  activeFilters: Aktívne filtre
+  tagsMore: +$1 ďalšie
+  tagsLess: Zobraziť menej
+  gvMatch: Pre $1
+  gvBranch: Pre $1, bez označenia pre $2
+  gvBranchTitle: Pravdepodobne funguje
+  gvOther: Nie pre $1
+  gvOtherShort: Nie $1
+  gvLatestFor: "Najnovšia pre $1:"
+  gvOnly: Len pre $1
+  fuUpdated: Aktualizované
+  fuUpdatedTitle: Nové vydanie od posledného otvorenia tohto modu
+  fuWas: "predtým $1"
+  fuWhatsNew: Čo je nové
+  fuMarkAll: Označiť všetko ako videné
+  mlCopy: Kopírovať zoznam modov
+  mlCopyShort: Kopírovať
+  mlCommands: Serverové príkazy
+  mlCommandsHint: Riadky /moddb install pre serverový chat
+  mlReadable: Čitateľný zoznam
+  mlReadableHint: Názvy, verzie a odkazy
+  mlResolving: Kontrolujem mody $1 z $2...
+  mlNoVersion: Najnovšia verzia hry nie je známa, skús to neskôr
+  mlCopied: "Skopírované mody: $1"
+  mlCopiedSome: Skopírovaných $1 z $2 modov; ostatné nemajú vydanie pre $3
+  mlCopyFailed: Kopírovanie do schránky zlyhalo
+  packTitle: Testovací balíček
+  packOpen: Otvoriť testovací balíček
+  packAdd: Pridať do testovacieho balíčka
+  packIn: V testovacom balíčku
+  packRemove: Odobrať z testovacieho balíčka
+  packClose: Zavrieť
+  packEmpty: Tvoj testovací balíček je prázdny. Pridávaj mody tlačidlom + na kartách modov alebo na stránke modu.
+  packChecking: Kontrolujem...
+  packNoReleases: Zatiaľ žiadne vydania
+  packLoadFailed: Tento mod sa nepodarilo načítať
+  packClear: Vyprázdniť
+  packClearConfirm: Odobrať všetky mody ($1)?
+  packClearYes: Vyprázdniť všetko
+  packClearNo: Zrušiť
+  gvOnlyTitle: Zobraziť len mody vydané pre najnovšiu stabilnú verziu hry ($1)
+  hideMod: Skryť tento mod
+  hideUnhide: Znova zobraziť tento mod
+  hideUnhideAuthor: Skryté spolu s autorom. Kliknutím znova zobrazíš mody autora
+  hideAuthor: Skryť všetky mody autora $1
+  hideAuthorUndo: Znova zobraziť mody autora $1
+  hideShow: "Skryté: $1 · Zobraziť"
+  hideHideAgain: Znova skryť ($1)
+
+www:
+  searchPlaceholder: Hľadať...  (stlač /)
+
+wiki:
+  searchPlaceholder: Hľadať na wiki  (stlač /)
+  wlAvailable: "Táto stránka je dostupná v jazyku: $1."
+  wlAvailablePct: "Táto stránka je dostupná v jazyku: $1 (preložené na $2 %)."
+  wlOpen: Otvoriť
+  wlAlways: Vždy otvárať
+  wlAlwaysTitle: Automaticky otvárať preklady v tomto jazyku, keď sú hotové aspoň na 90 %
+  wlDismiss: Nie pre túto stránku
+
+qs:
+  title: Rýchle hľadanie
+  placeholder: Hľadať na wiki, v modoch a na fóre
+  hint: "↑ ↓ pohyb · Enter otvoriť · Ctrl/⌘+Enter nová karta · Esc zavrieť"
+  groupLinks: Prejsť na
+  groupWiki: Wiki
+  groupMods: Databáza modov
+  groupMore: Hľadať všade
+  loading: Hľadám...
+  none: Nič sa nenašlo
+  searchWiki: Hľadať „$1“ na wiki
+  searchMods: Všetky mody zodpovedajúce „$1“
+  searchForum: Hľadať „$1“ na fóre
+  linkMods: Databáza modov
+  linkWiki: Hlavná stránka wiki
+  linkForum: Fórum
+  linkVersions: História verzií hry
+  linkAccount: Klientska zóna
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Vylepšenia pre vintagestory.at
+  appearance: Vzhľad
+  sites: Weby
+  features: Funkcie
+  siteWww: Hlavný web a fórum
+  siteMods: Databáza modov
+  siteWiki: Wiki
+  siteAccount: Klientska zóna
+  featShortcuts: Klávesové skratky (/ na vyhľadávanie)
+  featBackToTop: Tlačidlo „Hore“
+  featHeadingLinks: Tlačidlá na kopírovanie odkazov pri nadpisoch na wiki
+  featNavIcons: Ikony v navigácii
+  featGameVersion: Pomôcky k verzii hry v databáze modov
+  featWikiPreviews: Náhľady odkazov na wiki
+  featModLists: "Zoznamy modov: kopírovanie sledovaných, testovací balíček"
+  featFollowedUpdates: Označovať aktualizované sledované mody
+  featHideMods: Skrývanie modov a autorov v databáze modov
+  featStickyTables: Pripnuté hlavičky v dlhých tabuľkách na wiki
+  featWikiLanguage: Ponúkať stránky wiki v tvojom jazyku
+  featQuickSearch: "Rýchle hľadanie: Ctrl+K / ⌘K"
+  featGameUpdates: Upozorňovať na nové verzie hry
+  featNotifyBadge: Neprečítané upozornenia na tlačidle v lište
+  wikiLangSet: "Jazyk: $1"
+  wikiLangAuto: "Jazyk: $1, otvára sa automaticky"
+  wikiLangReset: Resetovať
+  gameUpdateTitle: Vyšlo Vintage Story $1
+  gameUpdateOpen: Čo je nové
+  gameUpdateDismiss: Rozumiem
+  notifications: Upozornenia
+  notifyForum: Upozornenia z fóra
+  notifyInbox: Správy na fóre
+  notifyMods: Upozornenia z databázy modov
+  notifyHint: Počty pochádzajú zo stránok, ktoré otvoríš; rozšírenie ich nikdy samo nekontroluje.
+  hidden: Skryté v databáze modov
+  hiddenAuthor: "všetky mody autora $1"
+  hiddenRemove: Znova zobraziť
+  statsLabel: Anonymné štatistiky používania
+  statsSub: Ktoré funkcie sa používajú. Žiadne stránky, mená ani hľadania.
+  privacy: Súkromie a štatistiky
+  statsDetails: Podrobnosti
+  latestStable: "Najnovšia stabilná verzia hry: $1"
+  reloadHint: Zmeny sa na weboch prejavia po obnovení stránky.
+  open: Otvoriť
+  version: Verzia $1
+
+privacy:
+  title: Súkromie a štatistiky
+  welcomeTitle: Vintage Story Enhancer je nainštalovaný
+  welcomeBody: Otvor vintagestory.at, databázu modov alebo wiki a vylepšenia sa zapnú samy. Všetky nastavenia nájdeš pod tlačidlom rozšírenia v lište prehliadača.
+  askTitle: Pomôžeš vylepšiť Vintage Story Enhancer?
+  askBody: S tvojím súhlasom rozšírenie odosiela anonymné štatistiky používania, napríklad ktoré funkcie sa používajú a ako často. Nikdy nie to, čo čítaš, hľadáš alebo píšeš. Zmeniť to môžeš kedykoľvek tu alebo v okne rozšírenia.
+  allow: Povoliť štatistiky
+  deny: Nie, ďakujem
+  answered: Vďaka! Nižšie to môžeš kedykoľvek zmeniť.
+  toggle: Odosielať anonymné štatistiky používania
+  statusOn: "Zapnuté: odosielajú sa anonymné udalosti."
+  statusOff: "Vypnuté: nič sa neodosiela."
+  notConfigured: Táto zostava nemá nastavený server pre štatistiky, takže sa nič neodosiela, ani keď sú štatistiky zapnuté.
+  howTitle: Ako to funguje
+  how1: "Štatistiky idú do Umami ($1), analytickej služby zameranej na súkromie: žiadne cookies, žiadne reklamné profily, žiadne ID používateľa."
+  how2: Udalosti odosiela skript rozšírenia bežiaci na pozadí, ktorý odstráni adresy a názvy stránok skôr, než čokoľvek opustí tvoj prehliadač.
+  how3: Štatistiky zostávajú vypnuté, kým ich nepovolíš. Ich vypnutím sa odosielanie okamžite zastaví.
+  how4: Všetko ostatné (nastavenia, skryté mody, testovací balíček, videné verzie modov, jazyk wiki) zostáva v úložisku rozšírení tvojho prehliadača.
+  neverTitle: Nikdy sa neodosiela
+  never1: Adresy a názvy stránok a to, čo hľadáš
+  never2: Názvy modov, používateľské mená, tvoj účet ani e-mail
+  never3: Nič, čo na weboch napíšeš
+  never4: Trvalé ID používateľa
+  alwaysTitle: Odosiela sa s každou udalosťou
+  sentVersion: Verzia rozšírenia
+  sentBrowser: Prehliadač a jeho verzia
+  sentOs: Operačný systém a typ procesora
+  sentLanguage: Jazyk prehliadača
+  sentUrl: Len ktorý web, nikdy ktorá stránka
+  eventsTitle: Všetky udalosti
+  eventsIntro: Toto je úplný zoznam. Rozšírenie nemôže odoslať udalosť, ktorá tu nie je.
+  colEvent: Udalosť
+  colWhen: Kedy
+  colData: Údaje
+  areaExtension: Rozšírenie
+  areaSearch: Rýchle hľadanie
+  areaUpdates: Aktualizácie a upozornenia
+  areaMods: Databáza modov
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Zapneš anonymné štatistiky (odoslané raz, hneď po tvojom súhlase).
+  extension_updated: Rozšírenie bolo aktualizované na novú verziu.
+  popup_opened: Otvoríš okno rozšírenia.
+  setting_changed: Zmeníš nastavenie v okne rozšírenia.
+  site_active: Otvoríš jeden z webov s aktívnym rozšírením (najviac raz denne pre každý web).
+  theme_toggled: Použiješ tlačidlo motívu na webe.
+  search_shortcut_used: Stlačíš / a preskočíš do vyhľadávacieho poľa webu.
+  back_to_top_clicked: Použiješ tlačidlo „Hore“.
+  quick_search_opened: Otvoríš rýchle hľadanie (Ctrl/Cmd+K).
+  quick_search_result_opened: Otvoríš výsledok rýchleho hľadania.
+  game_update_detected: Kontrola na pozadí našla novú stabilnú verziu hry.
+  game_update_opened: Otvoríš v okne rozšírenia oznámenie o novej verzii hry.
+  notifications_opened: Otvoríš z okna rozšírenia upozornenia alebo správy.
+  gv_filter_toggled: Použiješ prepínač „Len pre 1.22.x“ v zozname modov.
+  gv_latest_download_clicked: Použiješ tlačidlo na stiahnutie „Najnovšia pre 1.22.x“ na stránke modu.
+  followed_whats_new_clicked: Otvoríš „Čo je nové“ pri aktualizovanom sledovanom mode.
+  followed_mark_all_seen: Stlačíš „Označiť všetko ako videné“ v sledovaných modoch.
+  mod_list_copied: Skopíruješ zoznam modov.
+  test_pack_changed: Pridáš alebo odoberieš mody v testovacom balíčku.
+  test_pack_opened: Otvoríš panel testovacieho balíčka.
+  mod_hidden: Skryješ alebo znova zobrazíš mod alebo autora.
+  hidden_shown_toggled: Zobrazíš alebo schováš skryté mody v zozname.
+  wiki_preview_shown: Zobrazila sa karta s náhľadom odkazu (najviac raz na stránku).
+  heading_link_copied: Skopíruješ odkaz na nadpis na wiki.
+  wiki_translation_prompt: Odpovieš na lištu „Táto stránka je dostupná v tvojom jazyku“.
+  wiki_translation_redirected: Stránka sa automaticky otvorila v tvojom jazyku.

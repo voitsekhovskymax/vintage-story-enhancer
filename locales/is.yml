@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Óopinberar UI/UX-endurbætur fyrir vintagestory.at – mod-gagnagrunnur, wiki og notendasvæði.
+
+theme:
+  toggle: Skipta um þema
+  auto: "Þema: eins og kerfið"
+  light: "Þema: ljóst"
+  dark: "Þema: dökkt"
+  autoShort: Kerfi
+  lightShort: Ljóst
+  darkShort: Dökkt
+
+common:
+  backToTop: Efst á síðu
+  searchHint: Ýttu á / til að leita
+  copied: Tengill afritaður
+  copyLink: Afrita tengil á þennan hluta
+
+mods:
+  searchPlaceholder: Leita að modum…  (ýttu á /)
+  filters: Síur
+  collapse: Fella saman
+  reset: Endurstilla
+  resetTitle: Hreinsa allar síur
+  sortToggle: Smelltu til að snúa röðinni við
+  activeFilters: Virkar síur
+  tagsMore: +$1 í viðbót
+  tagsLess: Sýna færri
+  gvMatch: Fyrir $1
+  gvBranch: Fyrir $1, ekki merkt fyrir $2
+  gvBranchTitle: Virkar mjög líklega
+  gvOther: Ekki fyrir $1
+  gvOtherShort: Ekki $1
+  gvLatestFor: "Nýjasta fyrir $1:"
+  gvOnly: Aðeins fyrir $1
+  fuUpdated: Uppfært
+  fuUpdatedTitle: Ný útgáfa síðan þú opnaðir þetta mod síðast
+  fuWas: áður $1
+  fuWhatsNew: Hvað er nýtt
+  fuMarkAll: Merkja allt sem séð
+  mlCopy: Afrita mod-lista
+  mlCopyShort: Afrita
+  mlCommands: Skipanir fyrir netþjón
+  mlCommandsHint: /moddb install-línur fyrir spjall netþjónsins
+  mlReadable: Læsilegur listi
+  mlReadableHint: Nöfn, útgáfur og tenglar
+  mlResolving: Athuga mod ($1 af $2)…
+  mlNoVersion: Nýjasta útgáfa leiksins er óþekkt, reyndu aftur síðar
+  mlCopied: $1 mod afrituð
+  mlCopiedSome: $1 af $2 modum afrituð; hin eru ekki með útgáfu fyrir $3
+  mlCopyFailed: Ekki tókst að afrita á klippispjaldið
+  packTitle: Prófunarpakki
+  packOpen: Opna prófunarpakkann
+  packAdd: Bæta í prófunarpakka
+  packIn: Í prófunarpakka
+  packRemove: Fjarlægja úr prófunarpakka
+  packClose: Loka
+  packEmpty: Prófunarpakkinn þinn er tómur. Bættu við modum með + á mod-spjöldum eða á síðu mods.
+  packChecking: Athuga…
+  packNoReleases: Engar útgáfur enn
+  packLoadFailed: Ekki tókst að hlaða þessu modi
+  packClear: Hreinsa
+  packClearConfirm: Fjarlægja öll $1 mod?
+  packClearYes: Hreinsa allt
+  packClearNo: Hætta við
+  gvOnlyTitle: Sýna aðeins mod sem eru gefin út fyrir nýjustu stöðugu útgáfu leiksins ($1)
+  hideMod: Fela þetta mod
+  hideUnhide: Sýna þetta mod aftur
+  hideUnhideAuthor: Falið ásamt höfundinum. Smelltu til að sýna mod höfundarins aftur
+  hideAuthor: Fela öll mod frá $1
+  hideAuthorUndo: Sýna mod frá $1 aftur
+  hideShow: $1 falin · Sýna
+  hideHideAgain: Fela $1 aftur
+
+www:
+  searchPlaceholder: Leita…  (ýttu á /)
+
+wiki:
+  searchPlaceholder: Leita í wiki  (ýttu á /)
+  wlAvailable: Þessi síða er líka til á tungumálinu $1.
+  wlAvailablePct: Þessi síða er líka til á tungumálinu $1 ($2% þýtt).
+  wlOpen: Opna
+  wlAlways: Opna alltaf
+  wlAlwaysTitle: Opna þýðingar á þessu tungumáli sjálfkrafa þegar þær eru minnst 90% tilbúnar
+  wlDismiss: Ekki fyrir þessa síðu
+
+qs:
+  title: Flýtileit
+  placeholder: Leita í wiki, modum og spjallborði
+  hint: "↑ ↓ færa · Enter opna · Ctrl/⌘+Enter nýr flipi · Esc loka"
+  groupLinks: Fara á
+  groupWiki: Wiki
+  groupMods: Mod DB
+  groupMore: Leita alls staðar
+  loading: Leita…
+  none: Ekkert fannst
+  searchWiki: Leita að „$1“ í wiki
+  searchMods: Öll mod sem passa við „$1“
+  searchForum: Leita að „$1“ á spjallborðinu
+  linkMods: Mod-gagnagrunnur
+  linkWiki: Forsíða wiki
+  linkForum: Spjallborð
+  linkVersions: Útgáfusaga leiksins
+  linkAccount: Notendasvæði
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Endurbætur fyrir vintagestory.at
+  appearance: Útlit
+  sites: Vefsvæði
+  features: Eiginleikar
+  siteWww: Aðalvefur og spjallborð
+  siteMods: Mod-gagnagrunnur
+  siteWiki: Wiki
+  siteAccount: Notendasvæði
+  featShortcuts: Flýtilyklar (/ til að leita)
+  featBackToTop: Hnappur til að fara efst
+  featHeadingLinks: Hnappar til að afrita tengla á fyrirsagnir í wiki
+  featNavIcons: Tákn í valmyndum
+  featGameVersion: Ábendingar um útgáfu leiksins í Mod DB
+  featWikiPreviews: Forskoðun tengla í wiki
+  featModLists: "Mod-listar: afrita mod sem þú fylgist með, prófunarpakki"
+  featFollowedUpdates: Merkja uppfærð mod sem þú fylgist með
+  featHideMods: Fela mod og höfunda í Mod DB
+  featStickyTables: Fastir hausar í löngum wiki-töflum
+  featWikiLanguage: Bjóða wiki-síður á þínu tungumáli
+  featQuickSearch: "Flýtileit: Ctrl+K / ⌘K"
+  featGameUpdates: Láta vita af nýjum útgáfum leiksins
+  featNotifyBadge: Ólesnar tilkynningar á hnappi á tækjastikunni
+  wikiLangSet: "Tungumál: $1"
+  wikiLangAuto: "Tungumál: $1, opnast sjálfkrafa"
+  wikiLangReset: Endurstilla
+  gameUpdateTitle: Vintage Story $1 er komið út
+  gameUpdateOpen: Hvað er nýtt
+  gameUpdateDismiss: Ég skil
+  notifications: Tilkynningar
+  notifyForum: Tilkynningar á spjallborði
+  notifyInbox: Skilaboð á spjallborði
+  notifyMods: Tilkynningar í Mod DB
+  notifyHint: Fjöldinn kemur frá síðunum sem þú opnar; viðbótin athugar hann aldrei sjálf.
+  hidden: Falið í Mod DB
+  hiddenAuthor: öll mod frá $1
+  hiddenRemove: Sýna aftur
+  statsLabel: Nafnlaus notkunartölfræði
+  statsSub: Hvaða eiginleikar eru notaðir. Engar síður, nöfn eða leitarorð.
+  privacy: Persónuvernd og tölfræði
+  statsDetails: Nánar
+  latestStable: "Nýjasta stöðuga útgáfa leiksins: $1"
+  reloadHint: Breytingar á vefsvæðum taka gildi þegar síðan er endurhlaðin.
+  open: Opna
+  version: Útgáfa $1
+
+privacy:
+  title: Persónuvernd og tölfræði
+  welcomeTitle: Vintage Story Enhancer er uppsett
+  welcomeBody: Opnaðu vintagestory.at, Mod DB eða wiki og endurbæturnar virkjast sjálfkrafa. Allar stillingar eru undir hnappi viðbótarinnar á tækjastikunni.
+  askTitle: Viltu hjálpa til við að bæta Vintage Story Enhancer?
+  askBody: Með þínu leyfi sendir viðbótin nafnlausa notkunartölfræði, til dæmis hvaða eiginleikar eru notaðir og hversu oft. Aldrei það sem þú lest, leitar að eða skrifar. Þú getur breytt þessu hvenær sem er hér eða í sprettglugganum.
+  allow: Leyfa tölfræði
+  deny: Nei, takk
+  answered: Takk! Þú getur breytt þessu hér fyrir neðan hvenær sem er.
+  toggle: Senda nafnlausa notkunartölfræði
+  statusOn: "Kveikt: nafnlausir atburðir eru sendir."
+  statusOff: "Slökkt: ekkert er sent."
+  notConfigured: Enginn tölfræðiþjónn er settur upp í þessari útgáfu, svo ekkert er sent jafnvel þótt kveikt sé á tölfræði.
+  howTitle: Hvernig þetta virkar
+  how1: "Tölfræðin fer til Umami ($1), greiningarþjónustu sem leggur áherslu á persónuvernd: engar vafrakökur, engin auglýsingasnið, ekkert notandaauðkenni."
+  how2: Atburðir eru sendir af bakgrunnsskriftu viðbótarinnar, sem fjarlægir vefslóðir og titla síðna áður en nokkuð fer úr vafranum þínum.
+  how3: Slökkt er á tölfræði þar til þú leyfir hana. Ef þú slekkur á henni hættir sending strax.
+  how4: Allt annað (stillingar, falin mod, prófunarpakki, séðar útgáfur moda, tungumál wiki) er geymt í viðbótageymslu vafrans þíns.
+  neverTitle: Aldrei sent
+  never1: Vefslóðir síðna, titlar síðna og það sem þú leitar að
+  never2: Nöfn moda, notendanöfn, aðgangurinn þinn eða netfang
+  never3: Allt sem þú slærð inn á vefsvæðunum
+  never4: Varanlegt notandaauðkenni
+  alwaysTitle: Sent með hverjum atburði
+  sentVersion: Útgáfa viðbótarinnar
+  sentBrowser: Vafri og útgáfa hans
+  sentOs: Stýrikerfi og gerð örgjörva
+  sentLanguage: Tungumál vafrans
+  sentUrl: Aðeins hvaða vefsvæði, aldrei síðan
+  eventsTitle: Allir atburðir
+  eventsIntro: Þetta er tæmandi listi. Viðbótin getur ekki sent atburð sem er ekki hér.
+  colEvent: Atburður
+  colWhen: Hvenær
+  colData: Gögn
+  areaExtension: Viðbót
+  areaSearch: Flýtileit
+  areaUpdates: Uppfærslur og tilkynningar
+  areaMods: Mod DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Þú kveikir á nafnlausri tölfræði (sent einu sinni, strax eftir að þú samþykkir).
+  extension_updated: Viðbótin var uppfærð í nýja útgáfu.
+  popup_opened: Þú opnar sprettglugga viðbótarinnar.
+  setting_changed: Þú breytir stillingu í sprettglugganum.
+  site_active: Þú opnar eitt af vefsvæðunum með viðbótina virka (í mesta lagi einu sinni á hvert vefsvæði á dag).
+  theme_toggled: Þú notar þemahnappinn á vefsvæði.
+  search_shortcut_used: Þú ýtir á / til að fara í leitarreit vefsvæðis.
+  back_to_top_clicked: Þú notar hnappinn til að fara efst.
+  quick_search_opened: Þú opnar flýtileit (Ctrl/Cmd+K).
+  quick_search_result_opened: Þú opnar niðurstöðu úr flýtileit.
+  game_update_detected: Bakgrunnsathugun fann nýja stöðuga útgáfu leiksins.
+  game_update_opened: Þú opnar tilkynninguna um nýja útgáfu leiksins í sprettglugganum.
+  notifications_opened: Þú opnar tilkynningar eða skilaboð úr sprettglugganum.
+  gv_filter_toggled: Þú notar síuna „Aðeins fyrir 1.22.x“ á mod-listanum.
+  gv_latest_download_clicked: Þú notar niðurhalshnappinn „Nýjasta fyrir 1.22.x“ á síðu mods.
+  followed_whats_new_clicked: Þú opnar „Hvað er nýtt“ á uppfærðu modi sem þú fylgist með.
+  followed_mark_all_seen: Þú ýtir á „Merkja allt sem séð“ í Followed Mods.
+  mod_list_copied: Þú afritar mod-lista.
+  test_pack_changed: Þú bætir modum í prófunarpakkann eða fjarlægir þau.
+  test_pack_opened: Þú opnar spjald prófunarpakkans.
+  mod_hidden: Þú felur mod eða höfund, eða sýnir aftur.
+  hidden_shown_toggled: Þú sýnir eða felur falin mod á lista.
+  wiki_preview_shown: Forskoðunarspjald tengils var sýnt (í mesta lagi einu sinni á síðu).
+  heading_link_copied: Þú afritar tengil á fyrirsögn í wiki.
+  wiki_translation_prompt: Þú svarar stikunni „Þessi síða er líka til á tungumálinu þínu“.
+  wiki_translation_redirected: Síða opnaðist sjálfkrafa á tungumálinu þínu.

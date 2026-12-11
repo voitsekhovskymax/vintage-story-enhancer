@@ -1,0 +1,15 @@
+node_modules
+.output
+.wxt
+.incoming
+web-ext.config.ts
+*.log
+.DS_Store
+.env
+.env.local
+
+# Local-only: design notes/plans and packaged builds
+docs/superpowers/
+releases/
+__pycache__/
+*.pyc

@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Nem hivatalos UI/UX-fejlesztések a vintagestory.at oldalhoz – moddatabázis, wiki és ügyfélterület.
+
+theme:
+  toggle: Téma váltása
+  auto: "Téma: rendszer"
+  light: "Téma: világos"
+  dark: "Téma: sötét"
+  autoShort: Rendszer
+  lightShort: Világos
+  darkShort: Sötét
+
+common:
+  backToTop: Vissza a tetejére
+  searchHint: Nyomd meg a / billentyűt a kereséshez
+  copied: Link másolva
+  copyLink: Link másolása erre a szakaszra
+
+mods:
+  searchPlaceholder: Modok keresése…  (/ billentyű)
+  filters: Szűrők
+  collapse: Összecsukás
+  reset: Visszaállítás
+  resetTitle: Összes szűrő törlése
+  sortToggle: Kattints a sorrend megfordításához
+  activeFilters: Aktív szűrők
+  tagsMore: +$1 további
+  tagsLess: Kevesebb
+  gvMatch: $1 verzióhoz
+  gvBranch: $1 verzióhoz, de $2 verzióhoz nincs jelölve
+  gvBranchTitle: Nagy valószínűséggel működik
+  gvOther: Nem $1 verzióhoz
+  gvOtherShort: Nem $1
+  gvLatestFor: "Legújabb $1 verzióhoz:"
+  gvOnly: Csak $1 verzióhoz
+  fuUpdated: Frissült
+  fuUpdatedTitle: Új kiadás jelent meg, mióta legutóbb megnyitottad ezt a modot
+  fuWas: korábban $1
+  fuWhatsNew: Újdonságok
+  fuMarkAll: Összes megjelölése látottként
+  mlCopy: Modlista másolása
+  mlCopyShort: Másolás
+  mlCommands: Szerverparancsok
+  mlCommandsHint: /moddb install sorok a szerver chatjébe
+  mlReadable: Olvasható lista
+  mlReadableHint: Nevek, verziók és linkek
+  mlResolving: Modok ellenőrzése ($1/$2)…
+  mlNoVersion: A legújabb játékverzió ismeretlen, próbáld újra később
+  mlCopied: $1 mod másolva
+  mlCopiedSome: $2 modból $1 másolva; a többinek nincs kiadása $3 verzióhoz
+  mlCopyFailed: Nem sikerült a vágólapra másolni
+  packTitle: Tesztcsomag
+  packOpen: Tesztcsomag megnyitása
+  packAdd: Hozzáadás a tesztcsomaghoz
+  packIn: A tesztcsomagban
+  packRemove: Eltávolítás a tesztcsomagból
+  packClose: Bezárás
+  packEmpty: A tesztcsomagod üres. Modokat a modkártyákon vagy egy mod oldalán lévő + gombbal adhatsz hozzá.
+  packChecking: Ellenőrzés…
+  packNoReleases: Még nincs kiadás
+  packLoadFailed: Nem sikerült betölteni ezt a modot
+  packClear: Ürítés
+  packClearConfirm: Eltávolítod mind a(z) $1 modot?
+  packClearYes: Összes törlése
+  packClearNo: Mégse
+  gvOnlyTitle: Csak a legújabb stabil játékverzióhoz ($1) kiadott modok megjelenítése
+  hideMod: Mod elrejtése
+  hideUnhide: Mod megjelenítése újra
+  hideUnhideAuthor: A szerzővel együtt elrejtve. Kattints, hogy újra lásd a szerző modjait
+  hideAuthor: $1 összes modjának elrejtése
+  hideAuthorUndo: $1 modjainak megjelenítése újra
+  hideShow: $1 elrejtve · Mutasd
+  hideHideAgain: Újra elrejtés ($1)
+
+www:
+  searchPlaceholder: Keresés…  (/ billentyű)
+
+wiki:
+  searchPlaceholder: Keresés a wikiben  (/ billentyű)
+  wlAvailable: Ez az oldal $1 nyelven is elérhető.
+  wlAvailablePct: Ez az oldal $1 nyelven is elérhető ($2%-ban lefordítva).
+  wlOpen: Megnyitás
+  wlAlways: Mindig nyisd meg
+  wlAlwaysTitle: Az ezen a nyelven készült fordítások automatikus megnyitása, ha legalább 90%-ban készen vannak
+  wlDismiss: Ennél az oldalnál ne
+
+qs:
+  title: Gyorskeresés
+  placeholder: Keresés a wikiben, a modok és a fórum között
+  hint: "↑ ↓ mozgás · Enter megnyitás · Ctrl/⌘+Enter új lap · Esc bezárás"
+  groupLinks: Ugrás
+  groupWiki: Wiki
+  groupMods: Mod DB
+  groupMore: Keresés mindenhol
+  loading: Keresés…
+  none: Nincs találat
+  searchWiki: „$1” keresése a wikiben
+  searchMods: „$1” keresése a modok között
+  searchForum: „$1” keresése a fórumon
+  linkMods: Moddatabázis
+  linkWiki: A wiki főoldala
+  linkForum: Fórum
+  linkVersions: Játékverziók története
+  linkAccount: Ügyfélterület
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Fejlesztések a vintagestory.at oldalhoz
+  appearance: Megjelenés
+  sites: Oldalak
+  features: Funkciók
+  siteWww: Főoldal és fórum
+  siteMods: Moddatabázis
+  siteWiki: Wiki
+  siteAccount: Ügyfélterület
+  featShortcuts: Billentyűparancsok (/ a kereséshez)
+  featBackToTop: Vissza a tetejére gomb
+  featHeadingLinks: Linkmásoló gombok a wiki címsorainál
+  featNavIcons: Ikonok a navigációban
+  featGameVersion: Játékverzió-jelzések a Mod DB-n
+  featWikiPreviews: Linkelőnézetek a wikiben
+  featModLists: "Modlisták: követett modok másolása, tesztcsomag"
+  featFollowedUpdates: Frissült követett modok jelölése
+  featHideMods: Modok és szerzők elrejtése a Mod DB-n
+  featStickyTables: Rögzített fejléc a hosszú wikitáblázatokban
+  featWikiLanguage: Wikioldalak felajánlása a nyelveden
+  featQuickSearch: "Gyorskeresés: Ctrl+K / ⌘K"
+  featGameUpdates: Értesítés új játékverziókról
+  featNotifyBadge: Olvasatlan értesítések az eszköztárgombon
+  wikiLangSet: "Nyelv: $1"
+  wikiLangAuto: "Nyelv: $1, automatikusan megnyílik"
+  wikiLangReset: Visszaállítás
+  gameUpdateTitle: Megjelent a Vintage Story $1
+  gameUpdateOpen: Újdonságok
+  gameUpdateDismiss: Értem
+  notifications: Értesítések
+  notifyForum: Fórumértesítések
+  notifyInbox: Fórumüzenetek
+  notifyMods: Mod DB-értesítések
+  notifyHint: A számok a megnyitott oldalakról származnak; a bővítmény magától soha nem ellenőrzi őket.
+  hidden: Elrejtve a Mod DB-n
+  hiddenAuthor: $1 összes modja
+  hiddenRemove: Megjelenítés újra
+  statsLabel: Névtelen használati statisztika
+  statsSub: Mely funkciókat használják. Nincsenek oldalak, nevek vagy keresések.
+  privacy: Adatvédelem és statisztika
+  statsDetails: Részletek
+  latestStable: "Legújabb stabil játékverzió: $1"
+  reloadHint: A változtatások az oldal újratöltése után lépnek életbe.
+  open: Megnyitás
+  version: Verzió $1
+
+privacy:
+  title: Adatvédelem és statisztika
+  welcomeTitle: A Vintage Story Enhancer telepítve
+  welcomeBody: Nyisd meg a vintagestory.at oldalt, a Mod DB-t vagy a wikit, és a fejlesztések maguktól bekapcsolnak. Minden beállítás a bővítmény eszköztárgombja mögött található.
+  askTitle: Segítesz jobbá tenni a Vintage Story Enhancert?
+  askBody: Az engedélyeddel a bővítmény névtelen használati statisztikát küld, például hogy mely funkciókat és milyen gyakran használják. Soha nem azt, amit olvasol, keresel vagy írsz. Ezt bármikor megváltoztathatod itt vagy a felugró ablakban.
+  allow: Statisztika engedélyezése
+  deny: Nem, köszönöm
+  answered: Köszönjük! Ezt lent bármikor megváltoztathatod.
+  toggle: Névtelen használati statisztika küldése
+  statusOn: "Be: a bővítmény névtelen eseményeket küld."
+  statusOff: "Ki: a bővítmény semmit sem küld."
+  notConfigured: Ebben a buildben nincs statisztikai szerver beállítva, így semmi sem kerül elküldésre, még bekapcsolt statisztika esetén sem.
+  howTitle: Hogyan működik
+  how1: "A statisztika az Umamihoz ($1) kerül, egy adatvédelem-központú analitikai szolgáltatáshoz: nincsenek sütik, nincsenek hirdetési profilok, nincs felhasználói azonosító."
+  how2: Az eseményeket a bővítmény háttérszkriptje küldi el, amely eltávolítja az oldalcímeket és az oldalak URL-jeit, mielőtt bármi elhagyná a böngésződet.
+  how3: A statisztika kikapcsolva marad, amíg nem engedélyezed. Ha kikapcsolod, a küldés azonnal leáll.
+  how4: Minden más (beállítások, elrejtett modok, tesztcsomag, látott modverziók, wikinyelv) a böngésződ bővítménytárhelyén marad.
+  neverTitle: Soha nem kerül elküldésre
+  never1: Oldalak URL-jei, oldalcímek és amire keresel
+  never2: Modnevek, felhasználónevek, a fiókod vagy az e-mail-címed
+  never3: Bármi, amit az oldalakon begépelsz
+  never4: Állandó felhasználói azonosító
+  alwaysTitle: Minden eseménnyel elküldve
+  sentVersion: A bővítmény verziója
+  sentBrowser: Böngésző és annak verziója
+  sentOs: Operációs rendszer és processzortípus
+  sentLanguage: A böngésző nyelve
+  sentUrl: Csak az, hogy melyik webhely, az oldal soha
+  eventsTitle: Összes esemény
+  eventsIntro: Ez a teljes lista. A bővítmény nem tud olyan eseményt küldeni, amely nem szerepel itt.
+  colEvent: Esemény
+  colWhen: Mikor
+  colData: Adatok
+  areaExtension: Bővítmény
+  areaSearch: Gyorskeresés
+  areaUpdates: Frissítések és értesítések
+  areaMods: Mod DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Bekapcsolod a névtelen statisztikát (egyszer kerül elküldésre, közvetlenül a hozzájárulásod után).
+  extension_updated: A bővítmény új verzióra frissült.
+  popup_opened: Megnyitod a bővítmény felugró ablakát.
+  setting_changed: Megváltoztatsz egy beállítást a felugró ablakban.
+  site_active: Megnyitod valamelyik webhelyet aktív bővítménnyel (webhelyenként naponta legfeljebb egyszer).
+  theme_toggled: Használod a témaváltó gombot egy webhelyen.
+  search_shortcut_used: Megnyomod a / billentyűt, hogy egy webhely keresőmezőjére ugorj.
+  back_to_top_clicked: Használod a Vissza a tetejére gombot.
+  quick_search_opened: Megnyitod a gyorskeresést (Ctrl/Cmd+K).
+  quick_search_result_opened: Megnyitsz egy gyorskeresési találatot.
+  game_update_detected: A háttérben futó ellenőrzés új stabil játékverziót talált.
+  game_update_opened: Megnyitod az új játékverzióról szóló értesítést a felugró ablakban.
+  notifications_opened: Megnyitod az értesítéseket vagy az üzeneteket a felugró ablakból.
+  gv_filter_toggled: Használod a „Csak 1.22.x verzióhoz” szűrőt a modlistán.
+  gv_latest_download_clicked: Használod a „Legújabb 1.22.x verzióhoz” letöltés gombot egy mod oldalán.
+  followed_whats_new_clicked: Megnyitod az „Újdonságok” részt egy frissült követett modnál.
+  followed_mark_all_seen: Megnyomod az „Összes megjelölése látottként” gombot a Followed Mods részben.
+  mod_list_copied: Kimásolsz egy modlistát.
+  test_pack_changed: Modokat adsz hozzá a tesztcsomaghoz vagy eltávolítasz belőle.
+  test_pack_opened: Megnyitod a tesztcsomag panelt.
+  mod_hidden: Elrejtesz vagy újra megjelenítesz egy modot vagy egy szerzőt.
+  hidden_shown_toggled: Megjeleníted vagy elrejted az elrejtett modokat egy listán.
+  wiki_preview_shown: Megjelent egy linkelőnézet (oldalanként legfeljebb egyszer).
+  heading_link_copied: Kimásolsz egy linket egy wiki-címsorhoz.
+  wiki_translation_prompt: Válaszolsz az „Ez az oldal a te nyelveden is elérhető” sávra.
+  wiki_translation_redirected: Egy oldal automatikusan a te nyelveden nyílt meg.

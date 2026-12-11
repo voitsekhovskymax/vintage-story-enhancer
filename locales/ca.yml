@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Millores no oficials de la interfície de vintagestory.at - base de mods, wiki i àrea de client.
+
+theme:
+  toggle: Canvia el tema
+  auto: "Tema: sistema"
+  light: "Tema: clar"
+  dark: "Tema: fosc"
+  autoShort: Sistema
+  lightShort: Clar
+  darkShort: Fosc
+
+common:
+  backToTop: Torna a dalt
+  searchHint: Premeu / per cercar
+  copied: Enllaç copiat
+  copyLink: Copia l’enllaç a aquesta secció
+
+mods:
+  searchPlaceholder: Cerca mods...  (premeu /)
+  filters: Filtres
+  collapse: Redueix
+  reset: Restableix
+  resetTitle: Esborra tots els filtres
+  sortToggle: Feu clic per invertir l’ordre
+  activeFilters: Filtres actius
+  tagsMore: +$1 més
+  tagsLess: Mostra’n menys
+  gvMatch: Per a $1
+  gvBranch: Per a $1, no marcat per a $2
+  gvBranchTitle: Molt probablement funciona
+  gvOther: No és per a $1
+  gvOtherShort: No $1
+  gvLatestFor: "Última per a $1:"
+  gvOnly: Només per a $1
+  fuUpdated: Actualitzat
+  fuUpdatedTitle: Versió nova des de l’última vegada que vau obrir aquest mod
+  fuWas: "abans $1"
+  fuWhatsNew: Novetats
+  fuMarkAll: Marca-ho tot com a vist
+  mlCopy: Copia la llista de mods
+  mlCopyShort: Copia
+  mlCommands: Ordres del servidor
+  mlCommandsHint: Línies /moddb install per al xat del servidor
+  mlReadable: Llista llegible
+  mlReadableHint: Noms, versions i enllaços
+  mlResolving: S’estan comprovant els mods, $1 de $2...
+  mlNoVersion: No se sap quina és l’última versió del joc; torneu-ho a provar més tard
+  mlCopied: S’han copiat $1 mods
+  mlCopiedSome: S’han copiat $1 de $2 mods; la resta no tenen cap versió per a $3
+  mlCopyFailed: No s’ha pogut copiar al porta-retalls
+  packTitle: Paquet de prova
+  packOpen: Obre el paquet de prova
+  packAdd: Afegeix al paquet de prova
+  packIn: Al paquet de prova
+  packRemove: Treu del paquet de prova
+  packClose: Tanca
+  packEmpty: El paquet de prova és buit. Afegiu-hi mods amb el + de les targetes de mods o de la pàgina d’un mod.
+  packChecking: S’està comprovant...
+  packNoReleases: Encara no hi ha cap versió
+  packLoadFailed: No s’ha pogut carregar aquest mod
+  packClear: Buida
+  packClearConfirm: Voleu treure els $1 mods?
+  packClearYes: Treu-los tots
+  packClearNo: Cancel·la
+  gvOnlyTitle: Mostra només els mods publicats per a l’última versió estable del joc ($1)
+  hideMod: Amaga aquest mod
+  hideUnhide: Torna a mostrar aquest mod
+  hideUnhideAuthor: Amagat amb el seu autor. Feu clic per tornar a mostrar els mods de l’autor
+  hideAuthor: Amaga tots els mods de $1
+  hideAuthorUndo: Torna a mostrar els mods de $1
+  hideShow: $1 amagats · Mostra
+  hideHideAgain: Torna a amagar-ne $1
+
+www:
+  searchPlaceholder: Cerca...  (premeu /)
+
+wiki:
+  searchPlaceholder: Cerca al wiki  (premeu /)
+  wlAvailable: Aquesta pàgina està disponible en $1.
+  wlAvailablePct: Aquesta pàgina està disponible en $1 (traduïda al $2 %).
+  wlOpen: Obre
+  wlAlways: Obre sempre
+  wlAlwaysTitle: Obre automàticament les traduccions en aquesta llengua quan estiguin completes almenys al 90 %
+  wlDismiss: No en aquesta pàgina
+
+qs:
+  title: Cerca ràpida
+  placeholder: Cerca al wiki, als mods i al fòrum
+  hint: "↑ ↓ mou · Enter obre · Ctrl/⌘+Enter pestanya nova · Esc tanca"
+  groupLinks: Vés a
+  groupWiki: Wiki
+  groupMods: Base de mods
+  groupMore: Cerca a tot arreu
+  loading: S’està cercant...
+  none: No s’ha trobat res
+  searchWiki: "Cerca «$1» al wiki"
+  searchMods: "Tots els mods que coincideixen amb «$1»"
+  searchForum: "Cerca «$1» al fòrum"
+  linkMods: Base de mods
+  linkWiki: Pàgina principal del wiki
+  linkForum: Fòrum
+  linkVersions: Historial de versions del joc
+  linkAccount: Àrea de client
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Millores per a vintagestory.at
+  appearance: Aparença
+  sites: Llocs
+  features: Funcions
+  siteWww: Lloc principal i fòrum
+  siteMods: Base de mods
+  siteWiki: Wiki
+  siteAccount: Àrea de client
+  featShortcuts: Dreceres de teclat (/ per cercar)
+  featBackToTop: Botó per tornar a dalt
+  featHeadingLinks: Botons per copiar l’enllaç als títols del wiki
+  featNavIcons: Icones a la navegació
+  featGameVersion: Indicacions de versió del joc a la base de mods
+  featWikiPreviews: Previsualització d’enllaços al wiki
+  featModLists: "Llistes de mods: copia els mods seguits, paquet de prova"
+  featFollowedUpdates: Marca els mods seguits actualitzats
+  featHideMods: Amaga mods i autors a la base de mods
+  featStickyTables: Capçaleres fixes a les taules llargues del wiki
+  featWikiLanguage: Ofereix les pàgines del wiki en la vostra llengua
+  featQuickSearch: "Cerca ràpida: Ctrl+K / ⌘K"
+  featGameUpdates: Avisa de les versions noves del joc
+  featNotifyBadge: Notificacions no llegides al botó de la barra d’eines
+  wikiLangSet: "Llengua: $1"
+  wikiLangAuto: "Llengua: $1, s’obre automàticament"
+  wikiLangReset: Restableix
+  gameUpdateTitle: Ja ha sortit Vintage Story $1
+  gameUpdateOpen: Novetats
+  gameUpdateDismiss: Entesos
+  notifications: Notificacions
+  notifyForum: Notificacions del fòrum
+  notifyInbox: Missatges del fòrum
+  notifyMods: Notificacions de la base de mods
+  notifyHint: Els comptadors surten de les pàgines que obriu; l’extensió mai no els comprova pel seu compte.
+  hidden: Amagats a la base de mods
+  hiddenAuthor: "tots els mods de $1"
+  hiddenRemove: Torna a mostrar
+  statsLabel: Estadístiques d’ús anònimes
+  statsSub: Quines funcions s’utilitzen. Ni pàgines, ni noms, ni cerques.
+  privacy: Privadesa i estadístiques
+  statsDetails: Detalls
+  latestStable: "Última versió estable del joc: $1"
+  reloadHint: Els canvis als llocs s’apliquen en tornar a carregar la pàgina.
+  open: Obre
+  version: Versió $1
+
+privacy:
+  title: Privadesa i estadístiques
+  welcomeTitle: Vintage Story Enhancer s’ha instal·lat
+  welcomeBody: Obriu vintagestory.at, la base de mods o el wiki i les millores s’activaran soles. Tots els paràmetres són al botó de l’extensió a la barra d’eines.
+  askTitle: Voleu ajudar a millorar Vintage Story Enhancer?
+  askBody: Amb el vostre permís, l’extensió envia estadístiques d’ús anònimes, per exemple quines funcions s’utilitzen i amb quina freqüència. Mai el que llegiu, cerqueu o escriviu. Podeu canviar-ho en qualsevol moment aquí o a la finestra de l’extensió.
+  allow: Permet les estadístiques
+  deny: No, gràcies
+  answered: Gràcies! Podeu canviar-ho a sota en qualsevol moment.
+  toggle: Envia estadístiques d’ús anònimes
+  statusOn: "Activat: s’envien esdeveniments anònims."
+  statusOff: "Desactivat: no s’envia res."
+  notConfigured: Aquesta compilació no té cap servidor d’estadístiques configurat, així que no s’envia res encara que les estadístiques estiguin activades.
+  howTitle: Com funciona
+  how1: "Les estadístiques van a Umami ($1), un servei d’analítica centrat en la privadesa: sense galetes, sense perfils publicitaris, sense identificador d’usuari."
+  how2: Els esdeveniments els envia l’script en segon pla de l’extensió, que elimina les adreces i els títols de les pàgines abans que res surti del vostre navegador.
+  how3: Les estadístiques estan desactivades fins que les permeteu. Si les desactiveu, l’enviament s’atura immediatament.
+  how4: Tota la resta (paràmetres, mods amagats, paquet de prova, versions de mods vistes, llengua del wiki) es queda a l’emmagatzematge d’extensions del vostre navegador.
+  neverTitle: No s’envia mai
+  never1: Les adreces i els títols de les pàgines, i el que cerqueu
+  never2: Noms de mods, noms d’usuari, el vostre compte o correu electrònic
+  never3: Res del que escriviu als llocs
+  never4: Un identificador d’usuari persistent
+  alwaysTitle: S’envia amb cada esdeveniment
+  sentVersion: Versió de l’extensió
+  sentBrowser: Navegador i la seva versió
+  sentOs: Sistema operatiu i tipus de processador
+  sentLanguage: Llengua del navegador
+  sentUrl: Només quin lloc, mai la pàgina
+  eventsTitle: Tots els esdeveniments
+  eventsIntro: Aquesta és la llista completa. L’extensió no pot enviar cap esdeveniment que no sigui aquí.
+  colEvent: Esdeveniment
+  colWhen: Quan
+  colData: Dades
+  areaExtension: Extensió
+  areaSearch: Cerca ràpida
+  areaUpdates: Actualitzacions i notificacions
+  areaMods: Base de mods
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Activeu les estadístiques anònimes (s’envia una sola vegada, just després d’acceptar).
+  extension_updated: L’extensió s’ha actualitzat a una versió nova.
+  popup_opened: Obriu la finestra de l’extensió.
+  setting_changed: Canvieu un paràmetre a la finestra de l’extensió.
+  site_active: Obriu un dels llocs amb l’extensió activa (com a màxim una vegada per lloc i dia).
+  theme_toggled: Feu servir el botó de tema en un lloc.
+  search_shortcut_used: Premeu / per anar al quadre de cerca d’un lloc.
+  back_to_top_clicked: Feu servir el botó per tornar a dalt.
+  quick_search_opened: Obriu la cerca ràpida (Ctrl/Cmd+K).
+  quick_search_result_opened: Obriu un resultat de la cerca ràpida.
+  game_update_detected: La comprovació en segon pla ha trobat una versió estable nova del joc.
+  game_update_opened: Obriu l’avís de versió del joc a la finestra de l’extensió.
+  notifications_opened: Obriu notificacions o missatges des de la finestra de l’extensió.
+  gv_filter_toggled: Feu servir el filtre «Només per a 1.22.x» a la llista de mods.
+  gv_latest_download_clicked: Feu servir el botó de baixada «Última per a 1.22.x» a la pàgina d’un mod.
+  followed_whats_new_clicked: Obriu «Novetats» en un mod seguit actualitzat.
+  followed_mark_all_seen: Premeu «Marca-ho tot com a vist» a Followed Mods.
+  mod_list_copied: Copieu una llista de mods.
+  test_pack_changed: Afegiu o traieu mods del paquet de prova.
+  test_pack_opened: Obriu el plafó del paquet de prova.
+  mod_hidden: Amagueu o torneu a mostrar un mod o un autor.
+  hidden_shown_toggled: Mostreu o amagueu els mods amagats d’una llista.
+  wiki_preview_shown: S’ha mostrat una targeta de previsualització d’un enllaç (com a màxim una vegada per pàgina).
+  heading_link_copied: Copieu un enllaç a un títol del wiki.
+  wiki_translation_prompt: Responeu a la barra «Aquesta pàgina està disponible en la vostra llengua».
+  wiki_translation_redirected: Una pàgina s’ha obert automàticament en la vostra llengua.

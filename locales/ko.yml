@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: vintagestory.at 비공식 UI/UX 개선 - 모드 데이터베이스, 위키, 계정 관리.
+
+theme:
+  toggle: 테마 변경
+  auto: "테마: 시스템"
+  light: "테마: 라이트"
+  dark: "테마: 다크"
+  autoShort: 시스템
+  lightShort: 라이트
+  darkShort: 다크
+
+common:
+  backToTop: 맨 위로
+  searchHint: / 키를 눌러 검색
+  copied: 링크를 복사했습니다
+  copyLink: 이 섹션 링크 복사
+
+mods:
+  searchPlaceholder: 모드 검색…  (/ 키)
+  filters: 필터
+  collapse: 접기
+  reset: 초기화
+  resetTitle: 모든 필터 지우기
+  sortToggle: 클릭하면 순서를 반대로 바꿉니다
+  activeFilters: 적용된 필터
+  tagsMore: +$1개 더
+  tagsLess: 간략히
+  gvMatch: $1 지원
+  gvBranch: $1 지원, $2 표시 없음
+  gvBranchTitle: 작동할 가능성이 높음
+  gvOther: $1 미지원
+  gvOtherShort: $1 아님
+  gvLatestFor: "$1 최신 버전:"
+  gvOnly: $1 전용
+  fuUpdated: 업데이트됨
+  fuUpdatedTitle: 이 모드를 마지막으로 연 이후 새 릴리스가 나왔습니다
+  fuWas: 이전 $1
+  fuWhatsNew: 새로운 내용
+  fuMarkAll: 모두 확인함으로 표시
+  mlCopy: 모드 목록 복사
+  mlCopyShort: 복사
+  mlCommands: 서버 명령어
+  mlCommandsHint: 서버 채팅용 /moddb install 명령줄
+  mlReadable: 읽기 쉬운 목록
+  mlReadableHint: 이름, 버전, 링크
+  mlResolving: 모드 확인 중 $1/$2…
+  mlNoVersion: 최신 게임 버전을 알 수 없습니다. 나중에 다시 시도하세요
+  mlCopied: 모드 $1개를 복사했습니다
+  mlCopiedSome: 모드 $2개 중 $1개를 복사했습니다. 나머지는 $3용 릴리스가 없습니다
+  mlCopyFailed: 클립보드에 복사할 수 없습니다
+  packTitle: 테스트 팩
+  packOpen: 테스트 팩 열기
+  packAdd: 테스트 팩에 추가
+  packIn: 테스트 팩에 있음
+  packRemove: 테스트 팩에서 제거
+  packClose: 닫기
+  packEmpty: 테스트 팩이 비어 있습니다. 모드 카드나 모드 페이지의 + 버튼으로 모드를 추가하세요.
+  packChecking: 확인 중…
+  packNoReleases: 아직 릴리스 없음
+  packLoadFailed: 이 모드를 불러올 수 없습니다
+  packClear: 비우기
+  packClearConfirm: 모드 $1개를 모두 제거할까요?
+  packClearYes: 모두 비우기
+  packClearNo: 취소
+  gvOnlyTitle: 최신 안정판 게임($1)용으로 출시된 모드만 표시
+  hideMod: 이 모드 숨기기
+  hideUnhide: 이 모드 다시 표시
+  hideUnhideAuthor: 제작자와 함께 숨겨졌습니다. 클릭하면 이 제작자의 모드를 다시 표시합니다
+  hideAuthor: $1의 모든 모드 숨기기
+  hideAuthorUndo: $1의 모드 다시 표시
+  hideShow: $1개 숨김 · 표시
+  hideHideAgain: $1개 다시 숨기기
+
+www:
+  searchPlaceholder: 검색…  (/ 키)
+
+wiki:
+  searchPlaceholder: 위키 검색  (/ 키)
+  wlAvailable: 이 페이지의 $1 버전이 있습니다.
+  wlAvailablePct: 이 페이지의 $1 버전이 있습니다($2% 번역됨).
+  wlOpen: 열기
+  wlAlways: 항상 열기
+  wlAlwaysTitle: 번역이 90% 이상 완료된 경우 이 언어 버전을 자동으로 열기
+  wlDismiss: 이 페이지에서는 안 함
+
+qs:
+  title: 빠른 검색
+  placeholder: 위키, 모드, 포럼 검색
+  hint: "↑ ↓ 이동 · Enter 열기 · Ctrl/⌘+Enter 새 탭 · Esc 닫기"
+  groupLinks: 바로 가기
+  groupWiki: 위키
+  groupMods: 모드 DB
+  groupMore: 전체 검색
+  loading: 검색 중…
+  none: 결과 없음
+  searchWiki: 위키에서 “$1” 검색
+  searchMods: “$1”에 해당하는 모든 모드
+  searchForum: 포럼에서 “$1” 검색
+  linkMods: 모드 데이터베이스
+  linkWiki: 위키 메인 페이지
+  linkForum: 포럼
+  linkVersions: 게임 버전 기록
+  linkAccount: 계정 관리
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: vintagestory.at 개선 도구
+  appearance: 모양
+  sites: 사이트
+  features: 기능
+  siteWww: 메인 사이트 및 포럼
+  siteMods: 모드 데이터베이스
+  siteWiki: 위키
+  siteAccount: 계정 관리
+  featShortcuts: 단축키 (/ 키로 검색)
+  featBackToTop: 맨 위로 버튼
+  featHeadingLinks: 위키 제목에 링크 복사 버튼
+  featNavIcons: 내비게이션 아이콘
+  featGameVersion: 모드 DB에 게임 버전 안내 표시
+  featWikiPreviews: 위키 링크 미리보기
+  featModLists: "모드 목록: 팔로우한 모드 복사, 테스트 팩"
+  featFollowedUpdates: 업데이트된 팔로우 모드 표시
+  featHideMods: 모드 DB에서 모드와 제작자 숨기기
+  featStickyTables: 긴 위키 표의 머리글 고정
+  featWikiLanguage: 위키 페이지를 내 언어로 제안
+  featQuickSearch: "빠른 검색: Ctrl+K / ⌘K"
+  featGameUpdates: 새 게임 버전 알림
+  featNotifyBadge: 툴바 버튼에 읽지 않은 알림 표시
+  wikiLangSet: "언어: $1"
+  wikiLangAuto: "언어: $1, 자동으로 열기"
+  wikiLangReset: 초기화
+  gameUpdateTitle: Vintage Story $1 출시
+  gameUpdateOpen: 새로운 내용
+  gameUpdateDismiss: 확인
+  notifications: 알림
+  notifyForum: 포럼 알림
+  notifyInbox: 포럼 메시지
+  notifyMods: 모드 DB 알림
+  notifyHint: 개수는 직접 연 페이지에서 가져옵니다. 확장 프로그램이 스스로 확인하는 일은 없습니다.
+  hidden: 모드 DB에서 숨김
+  hiddenAuthor: $1의 모든 모드
+  hiddenRemove: 다시 표시
+  statsLabel: 익명 사용 통계
+  statsSub: 어떤 기능이 쓰이는지만 보냅니다. 페이지, 이름, 검색어는 보내지 않습니다.
+  privacy: 개인정보 및 통계
+  statsDetails: 자세히
+  latestStable: "최신 안정판 게임: $1"
+  reloadHint: 사이트 설정 변경은 페이지를 새로 고친 후 적용됩니다.
+  open: 열기
+  version: 버전 $1
+
+privacy:
+  title: 개인정보 및 통계
+  welcomeTitle: Vintage Story Enhancer가 설치되었습니다
+  welcomeBody: vintagestory.at, 모드 DB 또는 위키를 열면 개선 기능이 자동으로 켜집니다. 모든 설정은 확장 프로그램의 툴바 버튼에 있습니다.
+  askTitle: Vintage Story Enhancer 개선에 도움을 주시겠어요?
+  askBody: 허락해 주시면 확장 프로그램이 어떤 기능이 얼마나 자주 쓰이는지 같은 익명 사용 통계를 보냅니다. 사용자가 읽거나 검색하거나 작성한 내용은 절대 보내지 않습니다. 이 설정은 여기나 팝업에서 언제든지 바꿀 수 있습니다.
+  allow: 통계 허용
+  deny: 괜찮습니다
+  answered: 감사합니다! 아래에서 언제든지 바꿀 수 있습니다.
+  toggle: 익명 사용 통계 보내기
+  statusOn: "켜짐: 익명 이벤트를 보냅니다."
+  statusOff: "꺼짐: 아무것도 보내지 않습니다."
+  notConfigured: 이 빌드에는 통계 서버가 설정되어 있지 않아 통계를 켜도 아무것도 보내지 않습니다.
+  howTitle: 작동 방식
+  how1: 통계는 개인정보 보호 중심의 분석 서비스인 Umami($1)로 전송됩니다. 쿠키, 광고 프로필, 사용자 ID를 사용하지 않습니다.
+  how2: 이벤트는 확장 프로그램의 백그라운드 스크립트가 보내며, 데이터가 브라우저를 떠나기 전에 페이지 주소와 제목을 제거합니다.
+  how3: 허용하기 전까지 통계는 꺼져 있습니다. 끄면 즉시 전송이 중단됩니다.
+  how4: 그 밖의 모든 것(설정, 숨긴 모드, 테스트 팩, 확인한 모드 버전, 위키 언어)은 브라우저의 확장 프로그램 저장소에만 보관됩니다.
+  neverTitle: 절대 보내지 않는 정보
+  never1: 페이지 주소, 페이지 제목, 검색어
+  never2: 모드 이름, 사용자 이름, 계정 또는 이메일
+  never3: 사이트에서 입력하는 모든 내용
+  never4: 영구적인 사용자 ID
+  alwaysTitle: 모든 이벤트와 함께 보내는 정보
+  sentVersion: 확장 프로그램 버전
+  sentBrowser: 브라우저 및 버전
+  sentOs: 운영체제 및 프로세서 종류
+  sentLanguage: 브라우저 언어
+  sentUrl: 어느 사이트인지만 (페이지는 절대 보내지 않음)
+  eventsTitle: 전체 이벤트
+  eventsIntro: 이것이 전체 목록입니다. 확장 프로그램은 여기에 없는 이벤트를 보낼 수 없습니다.
+  colEvent: 이벤트
+  colWhen: 시점
+  colData: 데이터
+  areaExtension: 확장 프로그램
+  areaSearch: 빠른 검색
+  areaUpdates: 업데이트 및 알림
+  areaMods: 모드 DB
+  areaWiki: 위키
+
+ev:
+  analytics_enabled: 익명 통계를 켤 때 (동의 직후 한 번만 전송).
+  extension_updated: 확장 프로그램이 새 버전으로 업데이트되었을 때.
+  popup_opened: 확장 프로그램 팝업을 열 때.
+  setting_changed: 팝업에서 설정을 바꿀 때.
+  site_active: 확장 프로그램이 켜진 상태로 사이트 중 하나를 열 때 (사이트별 하루 최대 한 번).
+  theme_toggled: 사이트에서 테마 버튼을 사용할 때.
+  search_shortcut_used: / 키를 눌러 사이트 검색창으로 이동할 때.
+  back_to_top_clicked: 맨 위로 버튼을 사용할 때.
+  quick_search_opened: 빠른 검색(Ctrl/Cmd+K)을 열 때.
+  quick_search_result_opened: 빠른 검색 결과를 열 때.
+  game_update_detected: 백그라운드 확인에서 새 안정판 게임 버전을 발견했을 때.
+  game_update_opened: 팝업에서 게임 버전 알림을 열 때.
+  notifications_opened: 팝업에서 알림이나 메시지를 열 때.
+  gv_filter_toggled: 모드 목록에서 “1.22.x 전용” 칩을 사용할 때.
+  gv_latest_download_clicked: 모드 페이지에서 “1.22.x 최신 버전” 다운로드 버튼을 사용할 때.
+  followed_whats_new_clicked: 업데이트된 팔로우 모드에서 “새로운 내용”을 열 때.
+  followed_mark_all_seen: Followed Mods에서 “모두 확인함으로 표시”를 누를 때.
+  mod_list_copied: 모드 목록을 복사할 때.
+  test_pack_changed: 테스트 팩에 모드를 추가하거나 제거할 때.
+  test_pack_opened: 테스트 팩 패널을 열 때.
+  mod_hidden: 모드나 제작자를 숨기거나 다시 표시할 때.
+  hidden_shown_toggled: 목록에서 숨긴 모드를 표시하거나 숨길 때.
+  wiki_preview_shown: 링크 미리보기 카드가 표시되었을 때 (페이지당 최대 한 번).
+  heading_link_copied: 위키 제목 링크를 복사할 때.
+  wiki_translation_prompt: “이 페이지의 내 언어 버전이 있습니다” 안내 바에 응답할 때.
+  wiki_translation_redirected: 페이지가 내 언어로 자동으로 열렸을 때.

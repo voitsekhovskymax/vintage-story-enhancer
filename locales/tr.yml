@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: vintagestory.at için resmî olmayan UI/UX iyileştirmeleri - mod veritabanı, wiki ve müşteri alanı.
+
+theme:
+  toggle: Temayı değiştir
+  auto: "Tema: sistem"
+  light: "Tema: açık"
+  dark: "Tema: koyu"
+  autoShort: Sistem
+  lightShort: Açık
+  darkShort: Koyu
+
+common:
+  backToTop: Başa dön
+  searchHint: Aramak için / tuşuna basın
+  copied: Bağlantı kopyalandı
+  copyLink: Bu bölümün bağlantısını kopyala
+
+mods:
+  searchPlaceholder: Mod ara...  (/ tuşu)
+  filters: Filtreler
+  collapse: Daralt
+  reset: Sıfırla
+  resetTitle: Tüm filtreleri temizle
+  sortToggle: Sırayı tersine çevirmek için tıklayın
+  activeFilters: Etkin filtreler
+  tagsMore: +$1 daha
+  tagsLess: Daha az göster
+  gvMatch: $1 için
+  gvBranch: $1 için, $2 için işaretlenmemiş
+  gvBranchTitle: Büyük olasılıkla çalışır
+  gvOther: $1 için değil
+  gvOtherShort: $1 değil
+  gvLatestFor: "$1 için en yeni:"
+  gvOnly: Yalnızca $1 için
+  fuUpdated: Güncellendi
+  fuUpdatedTitle: Bu modu son açışınızdan beri yeni bir sürüm çıktı
+  fuWas: "önceki: $1"
+  fuWhatsNew: Yenilikler
+  fuMarkAll: Tümünü görüldü olarak işaretle
+  mlCopy: Mod listesini kopyala
+  mlCopyShort: Kopyala
+  mlCommands: Sunucu komutları
+  mlCommandsHint: Sunucu sohbeti için /moddb install satırları
+  mlReadable: Okunabilir liste
+  mlReadableHint: Adlar, sürümler ve bağlantılar
+  mlResolving: Modlar denetleniyor ($1 / $2)...
+  mlNoVersion: En son oyun sürümü bilinmiyor, daha sonra yeniden deneyin
+  mlCopied: $1 mod kopyalandı
+  mlCopiedSome: $2 moddan $1 tanesi kopyalandı; diğerlerinin $3 için sürümü yok
+  mlCopyFailed: Panoya kopyalanamadı
+  packTitle: Test paketi
+  packOpen: Test paketini aç
+  packAdd: Test paketine ekle
+  packIn: Test paketinde
+  packRemove: Test paketinden çıkar
+  packClose: Kapat
+  packEmpty: Test paketiniz boş. Mod kartlarındaki veya mod sayfasındaki + ile mod ekleyin.
+  packChecking: Denetleniyor...
+  packNoReleases: Henüz sürüm yok
+  packLoadFailed: Bu mod yüklenemedi
+  packClear: Temizle
+  packClearConfirm: $1 modun tümü kaldırılsın mı?
+  packClearYes: Tümünü temizle
+  packClearNo: İptal
+  gvOnlyTitle: Yalnızca en son kararlı oyun sürümü ($1) için yayınlanan modları göster
+  hideMod: Bu modu gizle
+  hideUnhide: Bu modu yeniden göster
+  hideUnhideAuthor: Yazarıyla birlikte gizlendi. Yazarın modlarını yeniden göstermek için tıklayın
+  hideAuthor: $1 kullanıcısının tüm modlarını gizle
+  hideAuthorUndo: $1 kullanıcısının modlarını yeniden göster
+  hideShow: $1 gizli · Göster
+  hideHideAgain: $1 modu yeniden gizle
+
+www:
+  searchPlaceholder: Ara...  (/ tuşu)
+
+wiki:
+  searchPlaceholder: Wiki'de ara  (/ tuşu)
+  wlAvailable: Bu sayfa $1 dilinde de mevcut.
+  wlAvailablePct: Bu sayfa $1 dilinde de mevcut (%$2 çevrildi).
+  wlOpen: Aç
+  wlAlways: Her zaman aç
+  wlAlwaysTitle: Bu dildeki çevirileri en az %90 tamamlandığında otomatik olarak aç
+  wlDismiss: Bu sayfa için değil
+
+qs:
+  title: Hızlı arama
+  placeholder: Wiki, modlar ve forumda ara
+  hint: "↑ ↓ gezin · Enter aç · Ctrl/⌘+Enter yeni sekme · Esc kapat"
+  groupLinks: Git
+  groupWiki: Wiki
+  groupMods: Mod DB
+  groupMore: Her yerde ara
+  loading: Aranıyor...
+  none: Hiçbir şey bulunamadı
+  searchWiki: "Wiki'de “$1” ara"
+  searchMods: "“$1” ile eşleşen tüm modlar"
+  searchForum: "Forumda “$1” ara"
+  linkMods: Mod veritabanı
+  linkWiki: Wiki ana sayfası
+  linkForum: Forum
+  linkVersions: Oyun sürüm geçmişi
+  linkAccount: Müşteri alanı
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: vintagestory.at için iyileştirmeler
+  appearance: Görünüm
+  sites: Siteler
+  features: Özellikler
+  siteWww: Ana site ve forum
+  siteMods: Mod veritabanı
+  siteWiki: Wiki
+  siteAccount: Müşteri alanı
+  featShortcuts: Klavye kısayolları (arama için /)
+  featBackToTop: Başa dön düğmesi
+  featHeadingLinks: Wiki başlıklarında bağlantı kopyalama düğmeleri
+  featNavIcons: Gezinme menüsünde simgeler
+  featGameVersion: Mod DB'de oyun sürümü ipuçları
+  featWikiPreviews: Wiki'de bağlantı önizlemeleri
+  featModLists: "Mod listeleri: takip edilen modları kopyalama, test paketi"
+  featFollowedUpdates: Güncellenen takip edilen modları işaretle
+  featHideMods: Mod DB'de mod ve yazar gizleme
+  featStickyTables: Uzun wiki tablolarında sabit başlıklar
+  featWikiLanguage: Wiki sayfalarını kendi dilinizde öner
+  featQuickSearch: "Hızlı arama: Ctrl+K / ⌘K"
+  featGameUpdates: Yeni oyun sürümlerini bildir
+  featNotifyBadge: Araç çubuğu düğmesinde okunmamış bildirimler
+  wikiLangSet: "Dil: $1"
+  wikiLangAuto: "Dil: $1, otomatik açılır"
+  wikiLangReset: Sıfırla
+  gameUpdateTitle: Vintage Story $1 çıktı
+  gameUpdateOpen: Yenilikler
+  gameUpdateDismiss: Tamam
+  notifications: Bildirimler
+  notifyForum: Forum bildirimleri
+  notifyInbox: Forum mesajları
+  notifyMods: Mod DB bildirimleri
+  notifyHint: Sayılar açtığınız sayfalardan gelir; uzantı bunları asla kendi başına denetlemez.
+  hidden: Mod DB'de gizlenenler
+  hiddenAuthor: "$1 kullanıcısının tüm modları"
+  hiddenRemove: Yeniden göster
+  statsLabel: Anonim kullanım istatistikleri
+  statsSub: Hangi özelliklerin kullanıldığı. Sayfa, ad veya arama yok.
+  privacy: Gizlilik ve istatistikler
+  statsDetails: Ayrıntılar
+  latestStable: "En son kararlı oyun sürümü: $1"
+  reloadHint: Site değişiklikleri sayfa yeniden yüklendikten sonra geçerli olur.
+  open: Aç
+  version: Sürüm $1
+
+privacy:
+  title: Gizlilik ve istatistikler
+  welcomeTitle: Vintage Story Enhancer yüklendi
+  welcomeBody: vintagestory.at sitesini, Mod DB'yi veya wiki'yi açın; iyileştirmeler kendiliğinden devreye girer. Tüm ayarlar uzantının araç çubuğu düğmesindedir.
+  askTitle: Vintage Story Enhancer'ı geliştirmeye yardım etmek ister misiniz?
+  askBody: İzninizle uzantı anonim kullanım istatistikleri gönderir; örneğin hangi özelliklerin ne sıklıkla kullanıldığı. Okuduklarınız, aradıklarınız veya yazdıklarınız asla gönderilmez. Bunu istediğiniz zaman burada veya açılır pencerede değiştirebilirsiniz.
+  allow: İstatistiklere izin ver
+  deny: Hayır, teşekkürler
+  answered: Teşekkürler! Bunu istediğiniz zaman aşağıdan değiştirebilirsiniz.
+  toggle: Anonim kullanım istatistikleri gönder
+  statusOn: "Açık: anonim olaylar gönderiliyor."
+  statusOff: "Kapalı: hiçbir şey gönderilmiyor."
+  notConfigured: Bu sürümde istatistik sunucusu ayarlanmamış; bu nedenle istatistikler açık olsa bile hiçbir şey gönderilmez.
+  howTitle: Nasıl çalışır
+  how1: "İstatistikler gizlilik odaklı bir analiz hizmeti olan Umami'ye ($1) gider: çerez yok, reklam profili yok, kullanıcı kimliği yok."
+  how2: Olaylar uzantının arka plan betiği tarafından gönderilir; bu betik, herhangi bir veri tarayıcınızdan çıkmadan önce sayfa adreslerini ve başlıklarını siler.
+  how3: İstatistikler siz izin verene kadar kapalı kalır. Kapattığınızda gönderim hemen durur.
+  how4: Geri kalan her şey (ayarlar, gizlenen modlar, test paketi, görülen mod sürümleri, wiki dili) tarayıcınızın uzantı depolama alanında kalır.
+  neverTitle: Asla gönderilmez
+  never1: Sayfa adresleri, sayfa başlıkları ve aradıklarınız
+  never2: Mod adları, kullanıcı adları, hesabınız veya e-posta adresiniz
+  never3: Sitelerde yazdığınız her şey
+  never4: Kalıcı bir kullanıcı kimliği
+  alwaysTitle: Her olayla gönderilir
+  sentVersion: Uzantı sürümü
+  sentBrowser: Tarayıcı ve sürümü
+  sentOs: İşletim sistemi ve işlemci türü
+  sentLanguage: Tarayıcı dili
+  sentUrl: Yalnızca hangi site olduğu, asla sayfa
+  eventsTitle: Tüm olaylar
+  eventsIntro: Bu, listenin tamamıdır. Uzantı burada olmayan bir olayı gönderemez.
+  colEvent: Olay
+  colWhen: Ne zaman
+  colData: Veri
+  areaExtension: Uzantı
+  areaSearch: Hızlı arama
+  areaUpdates: Güncellemeler ve bildirimler
+  areaMods: Mod DB
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Anonim istatistikleri açtığınızda (onay verdikten hemen sonra bir kez gönderilir).
+  extension_updated: Uzantı yeni bir sürüme güncellendiğinde.
+  popup_opened: Uzantının açılır penceresini açtığınızda.
+  setting_changed: Açılır pencerede bir ayarı değiştirdiğinizde.
+  site_active: Uzantı etkinken sitelerden birini açtığınızda (site başına günde en fazla bir kez).
+  theme_toggled: Bir sitede tema düğmesini kullandığınızda.
+  search_shortcut_used: Bir sitenin arama kutusuna geçmek için / tuşuna bastığınızda.
+  back_to_top_clicked: Başa dön düğmesini kullandığınızda.
+  quick_search_opened: Hızlı aramayı açtığınızda (Ctrl/Cmd+K).
+  quick_search_result_opened: Bir hızlı arama sonucunu açtığınızda.
+  game_update_detected: Arka plan denetimi yeni bir kararlı oyun sürümü bulduğunda.
+  game_update_opened: Açılır penceredeki oyun sürümü bildirimini açtığınızda.
+  notifications_opened: Açılır pencereden bildirimleri veya mesajları açtığınızda.
+  gv_filter_toggled: Mod listesinde “Yalnızca 1.22.x için” filtresini kullandığınızda.
+  gv_latest_download_clicked: Bir mod sayfasında “1.22.x için en yeni” indirme düğmesini kullandığınızda.
+  followed_whats_new_clicked: Güncellenen takip edilen bir modda “Yenilikler” bağlantısını açtığınızda.
+  followed_mark_all_seen: Followed Mods bölümünde “Tümünü görüldü olarak işaretle” düğmesine bastığınızda.
+  mod_list_copied: Bir mod listesini kopyaladığınızda.
+  test_pack_changed: Test paketine mod eklediğinizde veya çıkardığınızda.
+  test_pack_opened: Test paketi panelini açtığınızda.
+  mod_hidden: Bir modu veya yazarı gizlediğinizde ya da yeniden gösterdiğinizde.
+  hidden_shown_toggled: Bir listedeki gizli modları gösterdiğinizde veya gizlediğinizde.
+  wiki_preview_shown: Bir bağlantı önizleme kartı gösterildiğinde (sayfa başına en fazla bir kez).
+  heading_link_copied: Bir wiki başlığının bağlantısını kopyaladığınızda.
+  wiki_translation_prompt: "“Bu sayfa sizin dilinizde de mevcut” çubuğuna yanıt verdiğinizde."
+  wiki_translation_redirected: Bir sayfa otomatik olarak sizin dilinizde açıldığında.

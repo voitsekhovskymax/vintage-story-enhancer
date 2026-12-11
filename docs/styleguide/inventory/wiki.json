@@ -1,0 +1,1686 @@
+[
+ {
+  "id": "header-bar",
+  "name": "Header bar",
+  "category": "Shell",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming",
+   "/Special:AllPages"
+  ],
+  "selectors": [
+   "#mw-header-container.ts-container",
+   "#mw-header.ts-inner",
+   "#mw-header-hack.color-bar",
+   "#mw-header-nav-hack .color-bar",
+   ".color-middle-container",
+   ".color-middle",
+   ".color-left",
+   ".color-right",
+   "#menus-cover"
+  ],
+  "variants": [
+   "fixed top bar",
+   "colour-bar strip under header",
+   "#menus-cover overlay (mobile menus open)"
+  ],
+  "markup": "<div id=\"mw-header-container\" class=\"ts-container\"><div id=\"mw-header\" class=\"ts-inner\"><div id=\"user-tools\">…</div><div id=\"p-logo-text\" class=\"mw-portlet\" role=\"banner\">…</div><div class=\"mw-portlet\" id=\"p-search\">…</div></div><div class=\"visualClear\"></div></div><div id=\"mw-header-hack\" class=\"color-bar\"><div class=\"color-middle-container\"><div class=\"color-middle\"></div></div><div class=\"color-left\"></div><div class=\"color-right\"></div></div>",
+  "original": "Timeless fixed white header, recoloured by MediaWiki:Timeless.css to olive #607039 with #eee text; the colour bar under it is #997437 brown.",
+  "coverage": "full",
+  "notes": "The .color-bar divs are separate elements, not borders. style.css paints the bar and the hack divs with --vse-surface. #mw-header-nav-hack gets #fffaf2 between 851 and 1099px in site CSS."
+ },
+ {
+  "id": "wiki-wordmark-logo",
+  "name": "Wordmark and sidebar logo",
+  "category": "Shell",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "#p-logo-text",
+   "a#p-banner.mw-wiki-title.long",
+   "#p-logo.mw-portlet",
+   "a.mw-wiki-logo.timeless-logo",
+   ".mw-wiki-logo.timeless-logo img"
+  ],
+  "variants": [
+   "text wordmark in header (.long = long title)",
+   "PNG logo at the top of the left sidebar"
+  ],
+  "markup": "<div id=\"p-logo-text\" class=\"mw-portlet\" role=\"banner\"><a id=\"p-banner\" class=\"mw-wiki-title long\" href=\"/Special:MyLanguage/Main_Page\">Vintage Story Wiki</a></div>\n<div id=\"p-logo\" class=\"mw-portlet\" role=\"banner\"><a class=\"mw-wiki-logo timeless-logo\" href=\"/Special:MyLanguage/Main_Page\" title=\"Visit the main page\"><img src=\"/images/assets/logo-wiki.png\"></a></div>",
+  "original": "Wordmark in small-caps serif (Linux Libertine), #eee on the green header. The logo PNG is 135px wide, shown above the navigation card at >=1340px.",
+  "coverage": "full",
+  "notes": "The logo is a raster PNG (/images/assets/logo-wiki.png) with its own colours, so it gets no theme filter. Both link to Special:MyLanguage/Main_Page."
+ },
+ {
+  "id": "header-search",
+  "name": "Header search box",
+  "category": "Shell",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "#p-search.mw-portlet",
+   "form#searchform",
+   "#simpleSearch",
+   "#searchInput-container",
+   "input#searchInput[type=search]",
+   "input#mw-searchButton.searchButton.mw-fallbackSearchButton",
+   "input#searchButton.searchButton"
+  ],
+  "variants": [
+   "default",
+   "focus",
+   "Go button (#searchButton) and fallback full-text button (#mw-searchButton)"
+  ],
+  "markup": "<div class=\"mw-portlet\" id=\"p-search\"><h3><label for=\"searchInput\">Search</label></h3><form action=\"/index.php\" id=\"searchform\"><div id=\"simpleSearch\"><div id=\"searchInput-container\"><input type=\"search\" name=\"search\" placeholder=\"Search Vintage Story Wiki\" accesskey=\"f\" id=\"searchInput\"></div><input type=\"hidden\" value=\"Special:Search\" name=\"title\"><input class=\"searchButton mw-fallbackSearchButton\" type=\"submit\" name=\"fulltext\" id=\"mw-searchButton\" value=\"Search\"><input class=\"searchButton\" type=\"submit\" name=\"go\" id=\"searchButton\" value=\"Go\"></div></form></div>",
+  "original": "Timeless: square white field with a 1px #c8ccd1 border and an inset shadow. The magnifier SVG sits on the absolutely positioned, text-indented submit buttons. Site CSS forces a white input background.",
+  "coverage": "full",
+  "notes": "The submit buttons render only as icons (text-indent -99999px, background-image search-ltr.svg). style.css gives them --vse-icon-filter. The extension replaces the placeholder text with i18n wiki.searchPlaceholder and adds a keyboard shortcut."
+ },
+ {
+  "id": "search-suggestions",
+  "name": "Search suggestions dropdown",
+  "category": "Shell",
+  "pages": [
+   "/Clay (any page; JS)"
+  ],
+  "selectors": [
+   ".suggestions",
+   ".suggestions-results",
+   ".suggestions-result",
+   ".suggestions-result-current",
+   ".suggestions-special",
+   ".suggestions-special .special-label",
+   ".suggestions-special .special-query",
+   ".special-hover"
+  ],
+  "variants": [
+   "result rows",
+   "keyboard/hover current row",
+   "'containing…' special row"
+  ],
+  "markup": "<div class=\"suggestions\"><div class=\"suggestions-results\"><a class=\"mw-searchSuggest-link\"><div class=\"suggestions-result suggestions-result-current\">Clay</div></a>…</div><div class=\"suggestions-special\"><div class=\"special-label\">containing…</div><div class=\"special-query\">clay</div></div></div>",
+  "original": "jquery.suggestions: white list with a 1px #a2a9b1 border, black rows, current row #c8ccd1. The 'containing…' row has a grey label and an italic query.",
+  "coverage": "partial",
+  "notes": "Built by JavaScript (mediawiki.searchSuggest, loaded by mediawiki.page.ready), so it is not in the static HTML. Class names come from the jquery.suggestions module CSS. The markup snippet is reconstructed and was not captured. style.css covers the container and the current row only: .special-label, .special-query and .special-hover keep their light colours, which shows in dark mode."
+ },
+ {
+  "id": "personal-tools",
+  "name": "Personal tools menu (Anonymous)",
+  "category": "Shell",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "#user-tools",
+   "#personal",
+   "#personal h2",
+   "#personal-inner.dropdown",
+   "#p-personal.mw-portlet",
+   "#p-personal-label",
+   "li#pt-uls.mw-list-item.active",
+   "li#pt-createaccount",
+   "li#pt-login"
+  ],
+  "variants": [
+   "closed (h2 'Anonymous' + arrow)",
+   "open dropdown (.dropdown-active on JS, :hover on nojs)",
+   "guest links: language, Create account, Log in"
+  ],
+  "markup": "<div id=\"personal\"><h2><span>Anonymous</span></h2><div id=\"personal-inner\" class=\"dropdown\"><div role=\"navigation\" class=\"mw-portlet\" id=\"p-personal\"><h3 id=\"p-personal-label\">Not logged in</h3><div class=\"mw-portlet-body\"><ul><li id=\"pt-uls\" class=\"mw-list-item active\"><a class=\"uls-trigger\" href=\"#\"><span>English</span></a></li><li id=\"pt-createaccount\" class=\"mw-list-item\"><a href=\"…\"><span>Create account</span></a></li><li id=\"pt-login\" class=\"mw-list-item\"><a href=\"…\"><span>Log in</span></a></li></ul></div></div></div></div>",
+  "original": "The serif 'Anonymous' heading has a user-grey.svg icon and a down-arrow ::after. It opens a white card (border #eaecf0, 0.2em bottom border) with a CSS triangle 'pokey' built from ::before/::after borders (#eaecf0/#fff).",
+  "coverage": "partial",
+  "notes": "style.css themes the card, links and h2, but not the ::before/::after triangle (border-bottom #eaecf0 / #fff), which stays white in dark mode. The user-grey.svg and arrow-down-grey.svg icons are dark grey, so they need a filter in dark mode. Logged-in items were not seen."
+ },
+ {
+  "id": "uls-language-selector",
+  "name": "Interface language selector (ULS)",
+  "category": "Shell",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "li#pt-uls",
+   "a.uls-trigger",
+   ".uls-menu (JS)",
+   ".uls-menu.callout"
+  ],
+  "variants": [
+   "trigger link in personal menu",
+   "ULS popup (JS, not captured)"
+  ],
+  "markup": "<li id=\"pt-uls\" class=\"mw-list-item active\"><a class=\"uls-trigger\" href=\"#\"><span>English</span></a></li>",
+  "original": "The trigger is a plain link inside the personal dropdown. The ULS popup (.uls-menu) is a white callout card with a 2px radius and a #c8ccd1 arrow, loaded on click by ext.uls.interface.",
+  "coverage": "partial",
+  "notes": "The trigger inherits the #p-personal link colour. The .uls-menu popup is generated by JavaScript, was not captured, and has no rules in style.css. Its class names come from the ULS module CSS. ext.uls.compactlinks is loaded on every page."
+ },
+ {
+  "id": "sidebar-site-navigation",
+  "name": "Left sidebar: site navigation",
+  "category": "Navigation",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "#mw-site-navigation",
+   "#site-navigation.sidebar-chunk",
+   ".sidebar-inner",
+   ".mw-portlet",
+   "#p-navigation",
+   "#p-vs-related-links",
+   "#p-community-portal",
+   ".mw-portlet h3",
+   ".mw-portlet-body ul",
+   "li.mw-list-item",
+   "#n-mainpage-description",
+   "#n-recentchanges",
+   "#n-randompage",
+   "#n-website",
+   "#n-discord",
+   "#n-forum",
+   "#n-devlog",
+   "#n-vsmoddb",
+   "#n-noticeboard",
+   "#n-editing-the-wiki",
+   "#n-style-guide",
+   "#n-translating-the-wiki",
+   "#n-editing-the-modding-section",
+   "#n-help-mediawiki"
+  ],
+  "variants": [
+   "internal link",
+   "external link (rel=nofollow, extension adds a trailing icon)",
+   "hover"
+  ],
+  "markup": "<div id=\"site-navigation\" class=\"sidebar-chunk\"><h2><span>Navigation</span></h2><div class=\"sidebar-inner\"><div role=\"navigation\" class=\"mw-portlet\" id=\"p-navigation\"><h3 id=\"p-navigation-label\">Navigation</h3><div class=\"mw-portlet-body\"><ul><li id=\"n-mainpage-description\" class=\"mw-list-item\"><a href=\"/Special:MyLanguage/Main_Page\" accesskey=\"z\"><span>Main page</span></a></li>…</ul></div></div><div role=\"navigation\" class=\"mw-portlet\" id=\"p-vs-related-links\"><h3>VS related links</h3>…</div></div></div>",
+  "original": "Timeless card. Site CSS recolours it to #f8ebcc, 0 radius, with an inset 2px #4f2c14 underline on the h3 headings. It is one sidebar card holding three portlets: Navigation, VS related links, Community portal.",
+  "coverage": "full",
+  "notes": "The .sidebar-chunk > h2 is hidden by Timeless, and the visible section labels are the h3. The extension adds lucide icons to the known #n-* ids and a .vse-icon-trailing to external links."
+ },
+ {
+  "id": "sidebar-tools",
+  "name": "Sidebar: wiki tools and page tools",
+  "category": "Navigation",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "#site-tools.sidebar-chunk",
+   "#p-tb",
+   "#t-specialpages",
+   "#t-cargopagevalueslink",
+   "#mw-related-navigation",
+   "#page-tools.sidebar-chunk",
+   "#p-cactions.emptyPortlet",
+   "#p-userpagetools.emptyPortlet",
+   "#p-pagemisc",
+   "#t-whatlinkshere",
+   "#t-recentchangeslinked",
+   "#t-print",
+   "#t-permalink",
+   "#t-info",
+   "#t-pagelog"
+  ],
+  "variants": [
+   "Wiki tools card (left column)",
+   "Page tools card (right column)",
+   "empty portlets hidden (.emptyPortlet)"
+  ],
+  "markup": "<div id=\"mw-related-navigation\"><div id=\"page-tools\" class=\"sidebar-chunk\"><h2><span>Page tools</span></h2><div class=\"sidebar-inner\"><div role=\"navigation\" class=\"mw-portlet emptyPortlet\" id=\"p-cactions\"><h3>Page tools</h3><div class=\"mw-portlet-body\"><ul></ul></div></div><div role=\"navigation\" class=\"mw-portlet\" id=\"p-pagemisc\"><h3 id=\"p-pagemisc-label\">More</h3><div class=\"mw-portlet-body\"><ul><li id=\"t-whatlinkshere\" class=\"mw-list-item\"><a href=\"/Special:WhatLinksHere/Clay\"><span>What links here</span></a></li>…</ul></div></div></div></div>",
+  "original": "Same beige #f8ebcc cards as the navigation. MediaWiki:Timeless.css makes the layout one-sided at >=1340px: the right column (#mw-related-navigation) is moved left, under the site navigation.",
+  "coverage": "full",
+  "notes": "#t-cargopagevalueslink (Cargo extension) appears on articles. As a guest, What links here, Related changes, Permanent link and Page logs lead to login-required pages."
+ },
+ {
+  "id": "sidebar-categories",
+  "name": "Sidebar categories card",
+  "category": "Navigation",
+  "pages": [
+   "/Clay",
+   "/Anvil"
+  ],
+  "selectors": [
+   "#catlinks-sidebar.sidebar-chunk",
+   "#sidebar-normal-catlinks.mw-normal-catlinks",
+   "#p-normal-catlinks.mw-portlet"
+  ],
+  "variants": [
+   "shown instead of the bottom #catlinks at some widths (Timeless toggles one or the other)"
+  ],
+  "markup": "<div id=\"catlinks-sidebar\" class=\"sidebar-chunk\"><h2><span>Categories</span></h2><div class=\"sidebar-inner\"><div id=\"sidebar-normal-catlinks\" class=\"mw-normal-catlinks\"><div role=\"navigation\" class=\"mw-portlet\" id=\"p-normal-catlinks\"><h3>Categories</h3><div class=\"mw-portlet-body\"><ul><li><a href=\"/Category:Blocks\">Blocks</a></li><li><a href=\"/Category:Items\">Items</a></li></ul></div></div></div></div></div>",
+  "original": "Same card style as the other sidebar chunks. Timeless hides #catlinks or #catlinks-sidebar depending on the breakpoint.",
+  "coverage": "full",
+  "notes": "These links are plain <a> without .mw-list-item, and style.css styles them through .sidebar-chunk li a."
+ },
+ {
+  "id": "content-card",
+  "name": "Page layout and content card",
+  "category": "Containers",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "body.skin-timeless",
+   "#mw-wrapper",
+   "#mw-content-container.ts-container",
+   "#mw-content-block.ts-inner",
+   "#mw-content-wrapper",
+   "#mw-content",
+   "#content.mw-body",
+   "#bodyContentOuter",
+   "#bodyContent",
+   "#mw-content-text.mw-body-content",
+   ".mw-parser-output",
+   "#content-bottom-stuff",
+   ".printfooter",
+   ".visualClear"
+  ],
+  "variants": [
+   "one-sided layout >=1340px (site CSS)",
+   "two sidebars 1100-1339px",
+   "mobile <851px"
+  ],
+  "markup": "<div id=\"mw-content-container\" class=\"ts-container\"><div id=\"mw-content-block\" class=\"ts-inner\"><div id=\"mw-content-wrapper\"><div id=\"mw-content\"><div id=\"content\" class=\"mw-body\" role=\"main\"><div class=\"mw-indicators\"></div><h1 id=\"firstHeading\" class=\"firstHeading mw-first-heading\">…</h1><div id=\"bodyContentOuter\"><div id=\"siteSub\">From Vintage Story Wiki</div><div id=\"mw-page-header-links\">…</div><div id=\"bodyContent\"><div id=\"mw-content-text\" class=\"mw-body-content\"><div class=\"mw-content-ltr mw-parser-output\" lang=\"en\">…</div></div></div></div></div></div></div></div></div>",
+  "original": "A fixed full-page background photo (account.vintagestory.at background.jpg). The content card is solid #fff1d2 parchment with 1.5em padding and a 20px top margin, no border and no radius.",
+  "coverage": "full",
+  "notes": "#siteSub and .printfooter are hidden on screen. .mw-indicators is present but empty on every page seen. On translated pages .mw-parser-output carries the target lang (e.g. lang=\"de\")."
+ },
+ {
+  "id": "page-title",
+  "name": "Page title (h1)",
+  "category": "Content",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming",
+   "/index.php?title=Clay&action=edit",
+   "/Special:Search"
+  ],
+  "selectors": [
+   "h1#firstHeading.firstHeading.mw-first-heading",
+   "span.mw-page-title-main",
+   "#siteSub"
+  ],
+  "variants": [
+   "article title",
+   "special page title ('Search results', 'View source for Clay')",
+   "translated title (e.g. 'Ton' on /Clay/de)"
+  ],
+  "markup": "<h1 id=\"firstHeading\" class=\"firstHeading mw-first-heading\"><span class=\"mw-page-title-main\">Clay</span></h1>",
+  "original": "Serif (Linux Libertine) at 2em, normal weight, with a 4px underline recoloured to #95a65d green by site CSS.",
+  "coverage": "full",
+  "notes": "Special pages have plain text in the h1, without the span.mw-page-title-main."
+ },
+ {
+  "id": "content-subtitle",
+  "name": "Content subtitle line",
+  "category": "Content",
+  "pages": [
+   "/Mechanical_Power",
+   "/index.php?title=Clay&action=edit"
+  ],
+  "selectors": [
+   "#contentSub",
+   "#mw-content-subtitle",
+   "span.mw-redirectedfrom",
+   "a.mw-redirect"
+  ],
+  "variants": [
+   "empty (most pages)",
+   "'(Redirected from …)'",
+   "'← Clay' back-link on view-source"
+  ],
+  "markup": "<div id=\"contentSub\"><div id=\"mw-content-subtitle\"><span class=\"mw-redirectedfrom\">(Redirected from <a href=\"/index.php?title=Mechanical_Power&amp;redirect=no\" class=\"mw-redirect\" title=\"Mechanical Power\">Mechanical Power</a>)</span></div></div>",
+  "original": "Small grey line under the tabs.",
+  "coverage": "full",
+  "notes": "The JS module mediawiki.action.view.redirect rewrites the URL to the target page."
+ },
+ {
+  "id": "page-tabs",
+  "name": "Page tabs and actions",
+  "category": "Navigation",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming",
+   "/index.php?title=Clay&action=edit"
+  ],
+  "selectors": [
+   "#mw-page-header-links",
+   ".mw-portlet.tools-inline",
+   "#p-namespaces",
+   "li#ca-nstab-main",
+   "li#ca-nstab-special",
+   "li#ca-talk.new",
+   "#p-more",
+   "li#ca-more.dropdown-toggle",
+   "#p-views",
+   "li#ca-view",
+   "li#ca-viewsource",
+   "li#ca-history",
+   "li.selected"
+  ],
+  "variants": [
+   "selected (Page / Read)",
+   "hover",
+   "red talk tab (li.new + a.new: page does not exist)",
+   "guest 'View source' instead of Edit",
+   "gear 'More' dropdown (#ca-more, usually hidden)"
+  ],
+  "markup": "<div id=\"mw-page-header-links\"><div class=\"mw-portlet tools-inline\" id=\"p-namespaces\"><div class=\"mw-portlet-body\"><ul><li id=\"ca-nstab-main\" class=\"selected mw-list-item\"><a href=\"/Clay\"><span>Page</span></a></li><li id=\"ca-talk\" class=\"new mw-list-item\"><a class=\"new\"><span>Discussion</span></a></li></ul></div></div><div class=\"mw-portlet tools-inline\" id=\"p-views\"><div class=\"mw-portlet-body\"><ul><li id=\"ca-view\" class=\"selected mw-list-item\"><a><span>Read</span></a></li><li id=\"ca-viewsource\" class=\"mw-list-item\"><a><span>View source</span></a></li>…</ul></div></div></div>",
+  "original": "Inline links with grey page/page-misc SVG icons (background-image, padding-left 20px). There is a 3px bottom border: transparent normally, #c8ccd1 on hover, #95a65d when selected (site CSS).",
+  "coverage": "partial",
+  "notes": "Tabs follow the tab contract (muted, hover background, accent-soft + 2px underline), and lucide icons are prepended. Timeless still sets `background-image:url(page-misc-grey.svg / page-grey.svg)` on `.tools-inline li a`, and style.css only resets it through the `background` shorthand on hover and selected. Idle tabs may therefore show the old grey icon behind the lucide icon (needs a visual check). The red-link colour of #ca-talk.new is overridden by the muted colour. #ca-view is hidden by Timeless in #mw-page-header-links at some widths."
+ },
+ {
+  "id": "footer",
+  "name": "Footer",
+  "category": "Shell",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "#mw-footer-container.mw-footer-container.ts-container",
+   "#mw-footer.mw-footer.ts-inner",
+   "ul#footer-icons",
+   "li#footer-copyrightico.footer-icons",
+   "li#footer-poweredbyico.footer-icons",
+   "a.cdx-button.cdx-button--fake-button.cdx-button--size-large.cdx-button--fake-button--enabled",
+   "#footer-list",
+   "ul#footer-info",
+   "#footer-info-lastmod",
+   "#footer-info-copyright",
+   "ul#footer-places",
+   "#footer-places-privacy",
+   "#footer-places-about",
+   "#footer-places-disclaimers",
+   "#footer-places-mobileview a.noprint.stopMobileRedirectToggle"
+  ],
+  "variants": [
+   "license and Powered-by badges",
+   "last-edited line",
+   "policy links"
+  ],
+  "markup": "<div id=\"mw-footer-container\" class=\"mw-footer-container ts-container\"><div id=\"mw-footer\" class=\"mw-footer ts-inner\"><ul id=\"footer-icons\"><li id=\"footer-copyrightico\" class=\"footer-icons\"><a class=\"cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled\"><img src=\"…/cc-by-nc-sa.png\" width=\"88\" height=\"31\"></a></li>…</ul><div id=\"footer-list\"><ul id=\"footer-info\"><li id=\"footer-info-lastmod\">This page was last edited on …</li>…</ul><ul id=\"footer-places\"><li id=\"footer-places-privacy\"><a>Privacy policy</a></li>…</ul></div></div></div>",
+  "original": "Timeless has a dark footer with white text and #dbeaff links. Site CSS shrinks it to 80% font size and 0.8 opacity, and removes the shadow and top border.",
+  "coverage": "partial",
+  "notes": "The 88x31 badges are wrapped in a.cdx-button--fake-button. The generic `.cdx-button:not(...)` ghost-button rule in style.css matches them, so the badges get a 40px-high bordered button frame and 18px side padding. They probably need an exclusion such as `#footer-icons .cdx-button`."
+ },
+ {
+  "id": "section-headings",
+  "name": "Section headings h2-h4",
+  "category": "Content",
+  "pages": [
+   "/Clay",
+   "/Farming",
+   "/Modding:Quick_Start_Tutorial",
+   "/Category:Creatures"
+  ],
+  "selectors": [
+   ".mw-parser-output h2",
+   ".mw-parser-output h3",
+   ".mw-parser-output h4",
+   "span.mw-headline[id]",
+   "h2.mw-specialpagesgroup",
+   "#mw-toc-heading"
+  ],
+  "variants": [
+   "h2 (underlined)",
+   "h3",
+   "h4 (modding pages)",
+   "legacy extra anchor span before .mw-headline (non-ASCII ids)",
+   "no h5/h6 seen"
+  ],
+  "markup": "<h2><span class=\"mw-headline\" id=\"Worldgen_spawn_conditions\">Worldgen spawn conditions</span></h2>\n<h3><span class=\"mw-headline\" id=\"Clay_Types\">Clay Types</span></h3>\n<h4><span id=\"Intermission_.E2.80.93_Finding_object_codes\"></span><span class=\"mw-headline\" id=\"Intermission_–_Finding_object_codes\">Intermission – Finding object codes</span></h4>",
+  "original": "Serif (Linux Libertine), normal weight: h2 1.8em with a 2px border (site CSS adds an ::after rgba(0,0,0,.2) line), h3 1.6em, h4 1.4em.",
+  "coverage": "full",
+  "notes": "The wiki uses the legacy parser markup (span.mw-headline inside hN), with no .mw-heading wrapper. Guests get no .mw-editsection links, so none appear on any page. The extension appends button.vse-heading-link to h2-h4."
+ },
+ {
+  "id": "body-text",
+  "name": "Body text and inline formatting",
+  "category": "Content",
+  "pages": [
+   "/Clay",
+   "/Farming",
+   "/Main_Page",
+   "/Version_history"
+  ],
+  "selectors": [
+   ".mw-parser-output p",
+   "b",
+   "i",
+   "big",
+   "br",
+   "time[datetime]",
+   "span.mw-content-ltr[lang=en]"
+  ],
+  "variants": [
+   "paragraph",
+   "empty spacer paragraphs <p><br></p>",
+   "<big> used for emphasis in templates",
+   "<time> on news and version pages"
+  ],
+  "markup": "<p><br />\n<b>Clay</b> is a terrain block variant created during world generation. Harvesting clay is essential to progress from the stone age to the copper age.\n</p><p><br />\n</p>",
+  "original": "Segoe UI/Lato sans at 0.95em, line-height 1.5, black text. Site CSS raises the body to 105% and sets p margins to 0.4em.",
+  "coverage": "full",
+  "notes": "Editors often use <p><br></p> spacers, so vertical rhythm comes from the content, not only from CSS. <big> is common inside templates. Some pages print broken markup as visible text ('&lt;translate&gt;…', '&lt;abbr title=…')."
+ },
+ {
+  "id": "links",
+  "name": "Links (internal, red, external, redirect, self)",
+  "category": "Content",
+  "pages": [
+   "/Clay",
+   "/Anvil",
+   "/Main_Page",
+   "/Version_history",
+   "/Farming"
+  ],
+  "selectors": [
+   "a",
+   "a:visited",
+   "a.new",
+   "a.mw-redirect",
+   "a.external.text",
+   "a.external.free",
+   ".plainlinks a.external",
+   "a.mw-selflink.selflink",
+   "a.mw-selflink-fragment",
+   "span[style='display:none'] > a (Template:Ll shadow link)"
+  ],
+  "variants": [
+   "internal",
+   "visited",
+   "red link (page missing, ?redlink=1)",
+   "redirect link",
+   "external with icon",
+   "bare URL (.free)",
+   "plainlinks (no icon)",
+   "self link (bold, not clickable)",
+   "self-fragment link"
+  ],
+  "markup": "<a href=\"/Special:MyLanguage/Weather#Precipitation\" title=\"Special:MyLanguage/Weather\">Average rainfall</a><span style=\"display:none\"><a href=\"/Weather#Precipitation\" title=\"Weather\"> </a></span>\n<a href=\"/index.php?title=1.4.6&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"1.4.6 (page does not exist)\">1.4.6</a>\n<a rel=\"nofollow\" class=\"external text\" href=\"https://discord.gg/CkJjdrB\">Discord</a>\n<a class=\"mw-selflink selflink\">Anvil</a>",
+  "original": "Timeless link colours: #36c, visited #2a4b8d, red links #d73333 (visited #b32424), external #37a with an external-ltr.svg icon on the right. Self links are bold and inherit the text colour.",
+  "coverage": "partial",
+  "notes": "Template:Ll makes most article links point to Special:MyLanguage/… and adds a hidden duplicate link in span[style=display:none]; never reveal those spans. style.css gives visited links the same colour as unvisited. Its scoped `a` selector (0,1,2) beats Timeless `a.mw-selflink` (0,1,1), so self links probably turn link-coloured although they are not links. The external-link SVG icon is not recoloured for dark mode. a.mw-redirect has no special styling, except italic inside .catlinks."
+ },
+ {
+  "id": "lists",
+  "name": "Lists (ul, ol, dl/dd)",
+  "category": "Lists",
+  "pages": [
+   "/Clay",
+   "/Main_Page",
+   "/Smithing",
+   "/Modding:Quick_Start_Tutorial",
+   "/Frequently_Asked_Questions_(FAQ)"
+  ],
+  "selectors": [
+   ".mw-parser-output ul",
+   ".mw-parser-output ol",
+   ".mw-parser-output dl",
+   ".mw-parser-output dd",
+   "li::marker"
+  ],
+  "variants": [
+   "bulleted",
+   "numbered (tutorial steps)",
+   "dl/dd used only for indentation (wraps tables)"
+  ],
+  "markup": "<ol><li><b>Load the forge</b>: …</li><li>…</li></ol>\n<dl><dd><table class=\"wikitable sortable mw-collapsible\" style=\"text-align: center;\"><caption>Regional conditions</caption>…</table></dd></dl>",
+  "original": "Browser-default lists. Timeless.css sets .mw-body dd margin-bottom to 0.",
+  "coverage": "partial",
+  "notes": "Only the ul marker colour is themed. Many wikitables sit inside <dl><dd> (the ':' indentation), which shifts them right. No <dt> was seen."
+ },
+ {
+  "id": "horizontal-rule",
+  "name": "Horizontal rule",
+  "category": "Content",
+  "pages": [
+   "/Modding:Quick_Start_Tutorial",
+   "/index.php?title=Clay&action=edit"
+  ],
+  "selectors": [
+   "hr"
+  ],
+  "variants": [
+   "section divider"
+  ],
+  "markup": "<hr />",
+  "original": "MediaWiki default 1px #a2a9b1 line.",
+  "coverage": "full",
+  "notes": "Used inside tutorials and on the view-source page."
+ },
+ {
+  "id": "abbr-tooltip",
+  "name": "Abbreviation and hover tip",
+  "category": "Feedback",
+  "pages": [
+   "/Farming",
+   "/Mechanical_Power",
+   "/Smithing"
+  ],
+  "selectors": [
+   "abbr[title]"
+  ],
+  "variants": [
+   "native title tooltip",
+   "broken un-parsed variant rendered as text '&lt;abbr title=…'"
+  ],
+  "markup": "<abbr title=\"Left mouse button\">Harvesting</abbr>",
+  "original": "Browser default (dotted underline, native tooltip). Used by Template:Hovertip, LMB and RMB.",
+  "coverage": "none",
+  "notes": "There are no custom tooltips or page-preview popups: the Popups extension is not installed. On /Smithing the template output is escaped and shows as raw text."
+ },
+ {
+  "id": "keyboard-key",
+  "name": "Keyboard key (Template:Keypress)",
+  "category": "Content",
+  "pages": [
+   "/Anvil",
+   "/Smithing",
+   "/Getting_started/fr"
+  ],
+  "selectors": [
+   "kbd.keyboard-key.nowrap",
+   "style[data-mw-deduplicate] (.mw-parser-output .keyboard-key)"
+  ],
+  "variants": [
+   "single key"
+  ],
+  "markup": "<style data-mw-deduplicate=\"TemplateStyles:r116235\">.mw-parser-output .keyboard-key{border:1px solid #aaa;border-radius:0.2em;box-shadow:0.1em 0.1em 0.2em rgba(0,0,0,0.1);background-color:#f9f9f9;background-image:linear-gradient(to bottom,#eee,#f9f9f9,#eee);color:#000;padding:0.1em 0.3em;font-family:inherit;font-size:0.85em}</style><kbd class=\"keyboard-key nowrap\">F</kbd>",
+  "original": "TemplateStyles: a light grey gradient keycap with a 1px #aaa border, 0.2em radius and a small drop shadow.",
+  "coverage": "partial",
+  "notes": "style.css styles `kbd` with !important background, colour and border, which overrides the TemplateStyles. The keycap shadow and gradient feel are lost, and the mono font is applied although the template asks for inherit. The `.key` class from Common.css (which the dark-mode filter targets) was not seen in any fetched page."
+ },
+ {
+  "id": "inline-code",
+  "name": "Inline code",
+  "category": "Content",
+  "pages": [
+   "/Modding:Setting_up_your_Development_Environment"
+  ],
+  "selectors": [
+   "code"
+  ],
+  "variants": [
+   "inline in paragraphs"
+  ],
+  "markup": "<p>It should return a list of installed SDK's and should contain a line with <code>10.0.xxx</code>.</p>",
+  "original": "Common.css gives it a pale green background (#f7ffee), a 1px #6dac49 border and a 3px radius, in Menlo/Consolas.",
+  "coverage": "full",
+  "notes": ""
+ },
+ {
+  "id": "code-block",
+  "name": "Code blocks (Highlight.js)",
+  "category": "Content",
+  "pages": [
+   "/Modding:Quick_Start_Tutorial",
+   "/Modding:Setting_up_your_Development_Environment"
+  ],
+  "selectors": [
+   "pre.code2highlight",
+   "pre.code2highlight.lang-json.line.copy",
+   "pre.code2highlight.lang-shell",
+   "pre.code2highlight.lang-cs",
+   ".hljs",
+   ".hljs-keyword",
+   ".hljs-string",
+   ".hljs-attr",
+   ".hljs-comment"
+  ],
+  "variants": [
+   "JSON with line numbers and copy flags",
+   "shell one-liner",
+   "C#",
+   "inside a collapsed wikitable (two-row 'file' box)"
+  ],
+  "markup": "<pre class=\"code2highlight lang-json line copy\">{\n&#160; &quot;code&quot;: &quot;paneledwood&quot;,\n&#160; &quot;drawtype&quot;: &quot;cube&quot;\n}</pre>\n<pre class=\"code2highlight lang-shell\">dotnet --list-sdks</pre>",
+  "original": "ext.HighlightjsIntegration uses a VS-Code-dark theme (.hljs background #1e1e1e, text #dcdcdc, keywords #569cd6, strings #d69d85, attributes #9cdcfe). Without JS, site CSS shows a plain pre: pale green with a #9cbd86 border.",
+  "coverage": "partial",
+  "notes": "These are not SyntaxHighlight/.mw-highlight blocks: highlighting is client-side highlight.js over pre.code2highlight. The 'line' and 'copy' classes ask for line numbers and a copy button, generated by JavaScript and not captured. style.css forces the pre background to surface-2 and the text to --vse-text with !important, but the token colours (designed for a dark background) remain, so contrast in light mode is poor. Either keep a dark code surface in both themes or remap the .hljs-* colours."
+ },
+ {
+  "id": "references",
+  "name": "Footnotes and references",
+  "category": "Content",
+  "pages": [
+   "/Clay",
+   "/Copper",
+   "/Farming",
+   "/Mechanical_Power",
+   "/List_of_server_commands"
+  ],
+  "selectors": [
+   "sup.reference",
+   "span.cite-bracket",
+   "div.mw-references-wrap",
+   "ol.references",
+   "span.mw-cite-backlink",
+   "span.reference-text",
+   "li:target"
+  ],
+  "variants": [
+   "inline marker [1]",
+   "reference list",
+   ":target highlight"
+  ],
+  "markup": "<sup id=\"cite&#95;ref-1\" class=\"reference\"><a href=\"#cite_note-1\"><span class=\"cite-bracket\">&#91;</span>1<span class=\"cite-bracket\">&#93;</span></a></sup>\n<div class=\"mw-references-wrap\"><ol class=\"references\"><li id=\"cite&#95;note-1\"><span class=\"mw-cite-backlink\"><a href=\"#cite_ref-1\">↑</a></span> <span class=\"reference-text\">\\assets\\survival\\worldgen\\deposits\\soil\\clay.json</span></li></ol></div>",
+  "original": "Cite defaults: superscript link, a numbered list under a 'References' h2, and a #eaf3ff light-blue :target highlight.",
+  "coverage": "partial",
+  "notes": "Only the link colour is themed. The light-blue :target background is not adapted for dark mode. Reference texts are often asset paths and would read better in a mono font."
+ },
+ {
+  "id": "toc",
+  "name": "Table of contents",
+  "category": "Navigation",
+  "pages": [
+   "/Clay",
+   "/Farming",
+   "/Mechanical_Power",
+   "/List_of_server_commands",
+   "/Special:SpecialPages"
+  ],
+  "selectors": [
+   "#toc.toc",
+   "input#toctogglecheckbox.toctogglecheckbox",
+   ".toctitle",
+   "h2#mw-toc-heading",
+   ".toctogglespan",
+   "label.toctogglelabel",
+   "li.toclevel-1",
+   "li.toclevel-2",
+   "li.toclevel-3",
+   "li.tocsection-N",
+   "span.tocnumber",
+   "span.toctext"
+  ],
+  "variants": [
+   "expanded",
+   "collapsed (checkbox checked: 'show')",
+   "3 nesting levels",
+   "long (52 entries on /List_of_server_commands)"
+  ],
+  "markup": "<div id=\"toc\" class=\"toc\" role=\"navigation\" aria-labelledby=\"mw-toc-heading\"><input type=\"checkbox\" role=\"button\" id=\"toctogglecheckbox\" class=\"toctogglecheckbox\" style=\"display:none\" /><div class=\"toctitle\"><h2 id=\"mw-toc-heading\">Contents</h2><span class=\"toctogglespan\"><label class=\"toctogglelabel\" for=\"toctogglecheckbox\"></label></span></div><ul><li class=\"toclevel-1 tocsection-1\"><a href=\"#Worldgen_spawn_conditions\"><span class=\"tocnumber\">1</span> <span class=\"toctext\">Worldgen spawn conditions</span></a><ul><li class=\"toclevel-2 tocsection-2\">…</li></ul></li></ul></div>",
+  "original": "Timeless box (display: table) with a #f8f9fa background, a #eaecf0 border with a thick bottom edge, 1.25em 1.75em padding and a 2px underline on the title. Site CSS makes the background rgba(255,255,255,.6).",
+  "coverage": "full",
+  "notes": "The show/hide text comes from CSS ::after on .toctogglelabel, keyed to the checkbox state. Long TOCs are not sticky or limited in height."
+ },
+ {
+  "id": "wikitable",
+  "name": "Wikitable (generic data table)",
+  "category": "Containers",
+  "pages": [
+   "/Clay",
+   "/Farming",
+   "/Mechanical_Power",
+   "/Category:Creatures",
+   "/index.php?title=Clay&action=info",
+   "/File:Releaseimage.webp"
+  ],
+  "selectors": [
+   "table.wikitable",
+   ".wikitable caption",
+   ".wikitable > * > tr > th",
+   ".wikitable > * > tr > td",
+   "table.wikitable.sortable",
+   "table.jquery-tablesorter (JS)",
+   "th.headerSort / .headerSortUp / .headerSortDown (JS)",
+   "table.align-left-N / .align-right-N / .align-center-N",
+   "table.wikitable.mw-page-info",
+   "table.wikitable.filehistory",
+   "td.filehistory-selected"
+  ],
+  "variants": [
+   "plain",
+   "sortable (sort arrows)",
+   "with caption",
+   "collapsible (+.mw-collapsed)",
+   "column-aligned helper classes",
+   "rowspan/colspan headers",
+   "inline style text-align",
+   "page-info and file-history tables on special views"
+  ],
+  "markup": "<table class=\"wikitable sortable align-left-1 align-left-5 align-left-9\" style=\"text-align: right;\">\n<tbody><tr><th rowspan=\"2\">Crop</th><th colspan=\"2\">Total Growth</th>…</tr>\n<tr><th>Months</th><th>Days*</th></tr>\n<tr><td>Amaranth</td><td>…</td></tr></tbody></table>",
+  "original": "Common.css gives cells a translucent rgba(250,255,246,.35) background and a 1px #95c269 green border. Headers get rgba(255,255,255,.6), with 0.2em 0.5em cell padding.",
+  "coverage": "full",
+  "notes": "Common.css also sets a global `th{padding:10px}` through the selector `.tt-table td, th`, which pads every th on the site. Sort arrows are SVG background images that are not inverted for dark mode, unless the skin-theme-clientpref classes apply (they don't). The even-row zebra and hover tint in style.css are extension additions."
+ },
+ {
+  "id": "collapsible",
+  "name": "Collapsible block toggle",
+  "category": "Containers",
+  "pages": [
+   "/Clay",
+   "/Modding:Quick_Start_Tutorial",
+   "/Category:Creatures"
+  ],
+  "selectors": [
+   ".mw-collapsible",
+   ".mw-collapsed",
+   ".mw-made-collapsible (JS)",
+   ".mw-collapsible-toggle (JS)",
+   ".mw-collapsible-text (JS)",
+   ".mw-collapsible-toggle-placeholder"
+  ],
+  "variants": [
+   "expanded",
+   "collapsed",
+   "on wikitable",
+   "on navbox table",
+   "on a plain div (handbook quote)"
+  ],
+  "markup": "<table class=\"wikitable mw-collapsible mw-collapsed\">\n<tbody><tr><td><b>paneledwood.json (unformatted)</b></td></tr>\n<tr><td><pre class=\"code2highlight lang-json line copy\">{…}</pre></td></tr></tbody></table>",
+  "original": "jquery.makeCollapsible injects a right-floated '[Expand]'/'[Collapse]' toggle into the first row or the start of the element. Placeholders exist as CSS ::before content before JS runs.",
+  "coverage": "partial",
+  "notes": "The toggle is generated by JavaScript and its exact markup was not captured. style.css only recolours .mw-collapsible-toggle and .mw-collapsible-text. The bracket and float look comes from MediaWiki, and Timeless.css adds a 5px left margin when collapsed."
+ },
+ {
+  "id": "template-history-table",
+  "name": "Version history table (Template:History)",
+  "category": "Wiki templates",
+  "pages": [
+   "/Anvil",
+   "/Copper"
+  ],
+  "selectors": [
+   "table.wikitable.history",
+   ".history th[scope=col]",
+   ".history th[scope=row]",
+   ".history tr:nth-child(odd/even) td",
+   "style[data-mw-deduplicate='TemplateStyles:r285111']"
+  ],
+  "variants": [
+   "header row",
+   "version row header",
+   "zebra rows"
+  ],
+  "markup": "<table class=\"wikitable history\">\n<tbody><tr><th scope=\"col\" colspan=\"2\">Version</th><th scope=\"col\">Description</th></tr>\n<tr><th scope=\"row\" rowspan=\"1\" colspan=\"2\"><b><a href=\"/1.3.6\" title=\"1.3.6\">1.3.6</a></b></th><td>The smithing system was implemented.</td></tr></tbody></table>",
+  "original": "TemplateStyles: header #5E462A with #EAD3B3 text and a 2px #382b1e border, row headers #D1B296, zebra rows #CCBCAB / #E0CFBB, borderless cells.",
+  "coverage": "full",
+  "notes": "The !important .wikitable rules in style.css override these TemplateStyles, so it becomes a generic themed table and loses the brown 'game' palette. Decide whether that is intended."
+ },
+ {
+  "id": "main-page-portal-tables",
+  "name": "Main page portal panels",
+  "category": "Wiki templates",
+  "pages": [
+   "/Main_Page",
+   "/Main_Page/de",
+   "/Main_Page/uk"
+  ],
+  "selectors": [
+   "table.wikitable.frontnews",
+   "table.wikitable.frontbasegame",
+   "table.wikitable.frontmodding (CSS only)",
+   "span.nondumbimagesizing",
+   ".mw-inputbox-centered",
+   "inline th[style*='#5E462A']",
+   "inline th[style*='#D1B296']"
+  ],
+  "variants": [
+   "welcome panel",
+   "news column (floats right at >=1500px, 24% width)",
+   "'Playing the Game' 4-column link grid with 25px icons",
+   "Modding panel with gallery and InputBox",
+   "Community links banner"
+  ],
+  "markup": "<table class=\"wikitable frontnews\" style=\"background-color: #EAD3B3; border: 2px solid; border-color: #382b1e; margin-top:0px;\">\n<tbody><tr><th valign=\"top\" style=\"background-color: #5E462A; color: #EAD3B3; text-align: center;\">Game Update News</th></tr>\n<tr><th valign=\"top\" style=\"background-color: #D1B296; border-color: transparent; text-align: center;\">Latest stable version</th></tr>\n<tr><td valign=\"top\" style=\"text-align: center; border-color: transparent;\"><p><big><a class=\"external text\" href=\"…\">Version 1.22.7</a></big><br /><i>Auction house upgrades</i></p></td></tr></tbody></table>",
+  "original": "Inline styles: parchment #EAD3B3 panels with a 2px #382b1e border, dark brown #5E462A title bars with #EAD3B3 text, and tan #D1B296 sub-headers. Layout widths come from Common.css.",
+  "coverage": "partial",
+  "notes": "These are .wikitable, so the !important rules in style.css beat their inline backgrounds and borders and flatten them to generic tables. The inline `color: #EAD3B3` on th survives, but style.css also forces th colour, so check the result. The 'Community links' table uses background: transparent with #EFE2CB cells. Dark mode: inline brown colours are not caught by the `[style*=background:#fff]` remaps."
+ },
+ {
+  "id": "template-block-item-infobox",
+  "name": "Block/Item infobox (Template:Block, Template:Item)",
+  "category": "Wiki templates",
+  "pages": [
+   "/Clay",
+   "/Copper",
+   "/Anvil",
+   "/Clay/de"
+  ],
+  "selectors": [
+   "table[border='1'][cellpadding='2'][style*='border-radius:7px']",
+   "td[bgcolor='#000000'] > font[color=white] > b",
+   "td[bgcolor='#d3ab92']",
+   "td.Bloba",
+   "td.TC",
+   "div[style*='display:flex;float:right']"
+  ],
+  "variants": [
+   "block (200px)",
+   "item (300px)",
+   "several stacked in a flex float",
+   "section sub-header (.TC, e.g. 'Smeltable')",
+   "footer category link (.Bloba)"
+  ],
+  "markup": "<table border=\"1\" cellpadding=\"2\" cellspacing=\"0\" style=\"position:relative; border-radius:7px; font-size:90%; width:200px; float:right; margin-left:5px;\"><tbody><tr><td bgcolor=\"#000000\" colspan=\"2\" style=\"border-top-right-radius:7px; …\"><font color=\"white\"><b>Blue clay in soil</b></font></td></tr><tr><td bgcolor=\"#d3ab92\" colspan=\"2\"><span typeof=\"mw:File\"><a class=\"mw-file-description\"><img width=\"100\" class=\"mw-file-element\"/></a></span></td></tr><tr><td><b>Material</b></td><td>Soil</td></tr><tr><td bgcolor=\"#000000\" colspan=\"2\" class=\"Bloba\">…Blocks…</td></tr></tbody></table>",
+  "original": "Legacy HTML attributes: a black title bar with white <font>, a tan #d3ab92 image cell, browser-default grey border=\"1\" lines, a 7px rounded table, and a black footer bar linking to the category.",
+  "coverage": "none",
+  "notes": "There is no infobox class: target it through attributes ([border=\"1\"][style*=\"border-radius:7px\"]) or td[bgcolor]. Colours come from bgcolor and <font color>, which only !important CSS can override. Rows have no background, so in dark mode text sits on the page surface while the cells keep border=1 grey lines. Several boxes are stacked in div[style=\"display:flex;float:right\"] and are separated by <br style=\"clear:both\">."
+ },
+ {
+  "id": "template-side-infobox",
+  "name": "Side infobox (Template:Infobox)",
+  "category": "Wiki templates",
+  "pages": [
+   "/Farming",
+   "/Version_history"
+  ],
+  "selectors": [
+   "div[style*='float:right; width:250px'][style*='#e0cfbb']",
+   "table[style*='border-spacing: 2px']",
+   "th[style*='linear-gradient']"
+  ],
+  "variants": [
+   "image + key/value rows"
+  ],
+  "markup": "<div style=\"margin: 0 1em 1em; padding: 4px; border-color: #382b1e; border-width: 3px; border-style: solid; float:right; width:250px; border-radius: 4px; background-color: #e0cfbb;\"><table style=\"border-spacing: 2px; width: 100%;\"><tbody><tr><th colspan=\"2\" style=\"background: rgb(91,76,62); background: linear-gradient(…);\"><big><b><span style=\"color: #e0cfbb\">Farming</span></b></big></th></tr><tr><td colspan=\"2\"><img width=\"180\"/></td></tr><tr><td style=\"width:60%\"><b>Resource Production</b></td><td>Vegetables, …</td></tr></tbody></table></div>",
+  "original": "Game-UI look: #e0cfbb parchment, a 3px #382b1e dark frame, 4px radius, and a bevelled brown gradient title bar.",
+  "coverage": "none",
+  "notes": "Inline styles only, no class. It shares the frame and gradient with the navbox. The th has a stray '}}' in its style attribute (template bug). Dark mode leaves it light beige."
+ },
+ {
+  "id": "template-navbox",
+  "name": "Navbox (Template:Navbox and *_navbox)",
+  "category": "Wiki templates",
+  "pages": [
+   "/Clay",
+   "/Anvil",
+   "/Smithing",
+   "/Category:Creatures",
+   "/Modding:Code_Mods_Portal",
+   "/Modding:Setting_up_your_Development_Environment"
+  ],
+  "selectors": [
+   "div[style*='border-color: #382b1e'][style*='width: 90%']",
+   "table.mw-collapsible.mw-collapsed[style*='border-spacing: 2px']",
+   "th[colspan=2][style*='linear-gradient']",
+   "td[style*='background: #5B4C3E'] (group label)",
+   "td[style*='background: #e0cfbb'] (list)",
+   "td[style*='background: #CCBCAB'] (alt row, modding)"
+  ],
+  "variants": [
+   "collapsed by default (Blocks/Game/Metals/Farming navboxes)",
+   "nested group tables",
+   "modding navbox (NatsNavboxLines) with centred rows and hidden label cells",
+   "links with 25px item icons and ' • ' separators",
+   "current section in <b><big>"
+  ],
+  "markup": "<div style=\"margin: auto; padding: 4px; border-color: #382b1e; border-width: 3px; border-style: solid; width: 90%; border-radius: 4px; background-color: #e0cfbb;\"><table class=\"mw-collapsible mw-collapsed\" style=\"border-spacing: 2px; width: 100%;\"><tbody><tr><th colspan=\"2\" style=\"background: linear-gradient(…);\"><big><b><span style=\"color: #e0cfbb\">Blocks</span></b></big></th></tr><tr><td style=\"height: 30px; width: 10%; background: #5B4C3E; color:#e0cfbb;\"><b>Natural</b></td><td style=\"background: #e0cfbb;\"><a>Clay</a> • <a>Cob</a> • …</td></tr></tbody></table></div>",
+  "original": "Brown 'game inventory' look: a #e0cfbb parchment body, a 3px #382b1e frame, a bevelled gradient title, and dark #5B4C3E group cells with parchment text.",
+  "coverage": "none",
+  "notes": "There is no .navbox class (the name only appears in the parser report). Target it by inline style or as a div wrapping table.mw-collapsible. The [Expand] toggle sits in the gradient header. Several navboxes stack at the bottom of an article. Dark mode leaves them light beige."
+ },
+ {
+  "id": "template-crafting-grid",
+  "name": "Crafting grid (Template:Crafting / Grid/Crafting)",
+  "category": "Wiki templates",
+  "pages": [
+   "/Clay",
+   "/Mechanical_Power",
+   "/Farming"
+  ],
+  "selectors": [
+   ".gridItem",
+   ".gridItemNumber",
+   "style[data-mw-deduplicate='TemplateStyles:r429685']",
+   "div[style*='width:174px; height:248px']",
+   "img[src*='Crafting_GUI_wide_with_output.png']"
+  ],
+  "variants": [
+   "3x3 grid with output slot",
+   "stack counts (.gridItemNumber)",
+   "several recipes side by side (display:inline-block wrappers)"
+  ],
+  "markup": "<style data-mw-deduplicate=\"TemplateStyles:r429685\">.mw-parser-output .gridItem{width:50px;height:50px;position:absolute}…</style><div style=\"float:left;\"><div style=\"width:174px; height:248px; transform:translate(0,0); -webkit-text-stroke:0.13em black; paint-order:stroke fill;\"><span class=\"mw-default-size\" typeof=\"mw:File\"><span><img src=\"…/Crafting_GUI_wide_with_output.png\"/></span></span><div style=\"left:11px; top:13px; position:absolute;\"><div class=\"gridItem\" style=\"left:0px; top:0px;\"><span typeof=\"mw:File\"><a href=\"/Clay\"><img width=\"50\"/></a></span></div>…</div></div></div>",
+  "original": "A pixel-exact game GUI: a background PNG of the crafting window with 50px item icons absolutely positioned over the slots. Counts are white Arial with a black text stroke.",
+  "coverage": "none",
+  "notes": "Do not restyle it: any border, radius, padding or max-width on img/span[typeof=mw:File] inside it will misalign the slots. Generic image rules need a guard such as :not(.gridItem *). It looks the same in light and dark mode."
+ },
+ {
+  "id": "template-messagebox",
+  "name": "Notice / message boxes (Template:Messagebox family)",
+  "category": "Feedback",
+  "pages": [
+   "/Clay",
+   "/Main_Page",
+   "/Smithing",
+   "/Modding:Quick_Start_Tutorial",
+   "/List_of_server_commands",
+   "/Modding:Setting_up_your_Development_Environment"
+  ],
+  "selectors": [
+   "div.center[style*='border-color: #88acf5'] (GameVersion)",
+   "div.center[style*='background-color: #d9e1e4'] (handbook quote)",
+   "div.center[style*='rgba(120,90,60,0.4)'] (Outdated / Disclaimer)",
+   "span.mw-valign-middle (64px icon)"
+  ],
+  "variants": [
+   "GameVersion: 'last verified for version X' (blue left bar)",
+   "in-game Handbook quote (blue-grey, inside .mw-collapsible)",
+   "Outdated warning with rusty-gear icon",
+   "Main-page 'Disclaimer: Incomplete' with sapling icon"
+  ],
+  "markup": "<div class=\"center\" style=\"background-color: rgba(120,90,60,0.4); border: 1px solid #7a7c7d; border-radius: 4px; font-size: 85%; width: 90%; padding: 0.2em; margin: 0.5em auto;\"><div style=\"display: flex; justify-content: flex-start; align-items: center; padding-left: 10px\">\n<span class=\"mw-valign-middle\" typeof=\"mw:File\"><a href=\"/File:Rusty_gear.png\" class=\"mw-file-description\"><img src=\"…/64px-Rusty_gear.png\" width=\"64\" height=\"64\"/></a></span><div style=\"margin-left: 10px; text-align: left;\">\n<p><big><b>This page is outdated.</b></big><br /><b>Reason:</b> <i>…</i></p></div></div></div>",
+  "original": "Inline-styled callouts at 85% font size and 90% width, 4px radius. GameVersion is #eee with a 4px #88acf5 left border. The handbook quote is #d9e1e4 with a #7a7c7d border. Outdated/Disclaimer is translucent brown rgba(120,90,60,.4) with an icon.",
+  "coverage": "none",
+  "notes": "There are no ambox/.messagebox classes: style.css targets .mw-warning/.messagebox/.mw-message-box, which never appear. Hook on div.center[style*=\"border-radius: 4px\"][style*=\"font-size: 85%\"] or on the colour values. The GameVersion box shows literal '&lt;translate&gt;' text. In dark mode the #eee and #d9e1e4 backgrounds stay light."
+ },
+ {
+  "id": "template-protip",
+  "name": "Tip box (Template:Protip)",
+  "category": "Feedback",
+  "pages": [
+   "/Smithing"
+  ],
+  "selectors": [
+   "table > tbody > tr > td > span[typeof='mw:File'] + td > b + pre"
+  ],
+  "variants": [
+   "icon + 'Tip:' + text in <pre>"
+  ],
+  "markup": "<table>\n<tbody><tr>\n<td><span typeof=\"mw:File\"><a href=\"/File:Plate-iron.png\" class=\"mw-file-description\"><img src=\"/images/1/10/Plate-iron.png\" width=\"100\" height=\"100\" class=\"mw-file-element\"/></a></span></td>\n<td><b>Tip:</b> <pre>Plates can also be used to smith items.</pre></td></tr></tbody></table>",
+  "original": "An unclassed table with a 100px item icon; the tip text is in a <pre>, so it shows in the site's pre style (monospace, pale green box).",
+  "coverage": "partial",
+  "notes": "Picked up only by the generic pre rule, so the tip looks like a code block. There is no class to hook a proper callout style onto. Selecting it would need :has() (table:has(> tbody > tr > td > b + pre))."
+ },
+ {
+  "id": "template-tree-table",
+  "name": "Tree table (tt-table)",
+  "category": "Wiki templates",
+  "pages": [
+   "/Modding:Setting_up_your_Development_Environment"
+  ],
+  "selectors": [
+   "table#treeviewtable.table.table-bordered.tt-table",
+   "div.tt[data-tt-id][data-tt-parent]",
+   ".tt-table tr.level0..level3 (JS)",
+   ".tt-table div.tt div.content (JS)",
+   ".tt-table div.tt div.tail (JS)",
+   ".tt-parent"
+  ],
+  "variants": [
+   "folder/file tree rows",
+   "nested levels with brown shades"
+  ],
+  "markup": "<table id=\"treeviewtable\" class=\"table table-bordered tt-table\" style=\"table-layout: fixed\">\n  <tbody><tr style=\"\"><th width=\"300\" align=\"left\">Name</th><th width=\"600\" align=\"left\">Description</th></tr>\n  <tr><td><div class=\"tt\" data-tt-id=\"root\">mytestmod</div></td><td></td></tr>\n  <tr><td scope=\"row\"><div class=\"tt\" data-tt-id=\"p&#95;vscode\" data-tt-parent=\"root\">.vscode</div></td><td>If you checked --IncludeVSCode…</td></tr>",
+  "original": "Common.css: rows shaded in rgba(120,90,60,.2-.7) by level, with node labels as white-on-brown gradient chips (.content). It is laid out by a site script.",
+  "coverage": "partial",
+  "notes": "The JS adds level classes and .content/.tail divs, which were not captured. The 'table table-bordered' classes have no CSS here. style.css only fixes .content text colour in dark mode."
+ },
+ {
+  "id": "image-figure",
+  "name": "Images and thumbnails (figure)",
+  "category": "Media",
+  "pages": [
+   "/Clay",
+   "/Smithing",
+   "/Modding:Quick_Start_Tutorial",
+   "/Modding:Setting_up_your_Development_Environment",
+   "/Category:Creatures"
+  ],
+  "selectors": [
+   "figure[typeof='mw:File']",
+   "figure[typeof='mw:File/Thumb']",
+   "figure[typeof='mw:File/Frame']",
+   "figure.mw-halign-left",
+   "figure.mw-halign-right",
+   "figure.mw-halign-center",
+   "figure.mw-default-size",
+   "figcaption",
+   "a.mw-file-description",
+   "img.mw-file-element",
+   "span[typeof='mw:File'] (inline icon)",
+   "span.mw-valign-middle"
+  ],
+  "variants": [
+   "frameless floated image (caption hidden)",
+   "thumb with caption and magnify icon",
+   "frame",
+   "centred",
+   "inline 25px/50px item icons (Icon_link, tables)",
+   "full-width via span.nondumbimagesizing"
+  ],
+  "markup": "<figure typeof=\"mw:File/Thumb\"><a href=\"/File:Smithing_Action.gif\" class=\"mw-file-description\"><img src=\"/images/c/c3/Smithing_Action.gif\" decoding=\"async\" loading=\"lazy\" width=\"200\" height=\"325\" class=\"mw-file-element\"/></a><figcaption>Seraph smithing.</figcaption></figure>\n<figure class=\"mw-halign-right\" typeof=\"mw:File\"><a href=\"/File:Claydeposits.png\" class=\"mw-file-description\" title=\"A blue clay deposit…\"><img … width=\"300\" height=\"169\" class=\"mw-file-element\"/></a><figcaption>A blue clay deposit, viewed from the side</figcaption></figure>",
+  "original": "Timeless thumbs: a #f8f9fa frame with a #eaecf0 border and thick bottom edge, the image bordered #eaecf0, a 95% caption under it, and a magnify-ltr.svg icon. Plain mw:File figures hide their figcaption. Site CSS sets .thumbinner to rgba(0,0,0,.1).",
+  "coverage": "none",
+  "notes": "style.css targets the legacy .thumbinner/.thumbcaption, which MW 1.43 no longer outputs, so figure[typeof~=mw:File/Thumb] and figcaption are unstyled (they stay light grey in dark mode). The MultimediaViewer lightbox (mmv.bootstrap) is loaded for File links but was not captured. Transparent item PNGs are designed for a light background."
+ },
+ {
+  "id": "gallery",
+  "name": "Gallery",
+  "category": "Media",
+  "pages": [
+   "/Main_Page",
+   "/Copper",
+   "/Modding:Code_Mods_Portal",
+   "/Modding:Setting_up_your_Development_Environment"
+  ],
+  "selectors": [
+   "ul.gallery",
+   "ul.mw-gallery-nolines",
+   "ul.mw-gallery-packed-hover",
+   "li.gallerybox",
+   "div.thumb",
+   "div.gallerytext",
+   "div.gallerytextwrapper"
+  ],
+  "variants": [
+   "nolines (no frame, centred caption; main-page modding tiles)",
+   "packed-hover (caption overlay on hover)",
+   "traditional with frame"
+  ],
+  "markup": "<ul class=\"gallery mw-gallery-nolines\" style=\"text-align: center;\">\n\t<li class=\"gallerybox\" style=\"width: 225px\">\n\t\t<div class=\"thumb\" style=\"width: 220px;\"><span typeof=\"mw:File\"><a href=\"/Modding:Quick_Start_Tutorial\"><img src=\"…/200px-Sign.png\" width=\"200\" height=\"200\" class=\"mw-file-element\"/></a></span></div>\n\t\t<div class=\"gallerytext\"><b><a href=\"/Special:MyLanguage/Modding:Quick_Start_Tutorial\"><big> Modding Quick Start Tutorial</big></a></b></div>\n\t</li>…</ul>",
+  "original": "Timeless framed thumbs: #f8f9fa with a #eaecf0 border. The nolines variant removes the frame. Packed-hover shows a rgba(255,255,255,.65) bold caption overlay on hover.",
+  "coverage": "partial",
+  "notes": "style.css gives every .gallerybox .thumb a background and border, including nolines and packed galleries that are meant to be frameless. The white packed-hover overlay is not adapted for dark mode. Widths are inline styles."
+ },
+ {
+  "id": "youtube-embed",
+  "name": "YouTube embed (lazy)",
+  "category": "Media",
+  "pages": [
+   "/Mechanical_Power",
+   "/Anvil",
+   "/Smithing",
+   "/Farming"
+  ],
+  "selectors": [
+   "div.ext-YouTube-video.ext-YouTube-video--lazy[data-ytid]",
+   "div.ext-YouTube-video > img"
+  ],
+  "variants": [
+   "thumbnail placeholder (before click)",
+   "iframe after click (JS)",
+   "grid of videos inside a table"
+  ],
+  "markup": "<div style=\"width: 240px; height:240px;\" class=\"ext-YouTube-video ext-YouTube-video--lazy\" data-ytid=\"6dvmc71enYA\"><img width=\"240\" height=\"240\" src=\"//img.youtube.com/vi/6dvmc71enYA/default.jpg\" /><!-- <iframe data-extension=\"youtube\" … src=\"//www.youtube-nocookie.com/embed/6dvmc71enYA?autoplay=1\"></iframe> --></div>",
+  "original": "Fixed-size box with a low-res YouTube thumbnail. ext.youtube.lazyload swaps in the iframe on click and adds a play overlay.",
+  "coverage": "none",
+  "notes": "The play-button overlay comes from the JS module and was not captured. The thumbnail is 120x90 'default.jpg' stretched to 240-400px, so it looks blurry."
+ },
+ {
+  "id": "file-description-page",
+  "name": "File description page",
+  "category": "Containers",
+  "pages": [
+   "/File:Releaseimage.webp"
+  ],
+  "selectors": [
+   "ul#filetoc",
+   "div.fullImageLink#file",
+   ".mw-filepage-resolutioninfo",
+   ".mw-filepage-other-resolutions",
+   ".fileInfo",
+   ".mime-type",
+   "a.internal",
+   "table.wikitable.filehistory",
+   "td.filehistory-selected",
+   "ul.mw-imagepage-linkstoimage",
+   "li.mw-imagepage-linkstoimage-ns0",
+   "a.mw-userlink",
+   "span.mw-usertoollinks"
+  ],
+  "variants": [
+   "file TOC tabs",
+   "preview image",
+   "file history table",
+   "file usage list"
+  ],
+  "markup": "<ul id=\"filetoc\" role=\"navigation\"><li><a href=\"#file\">File</a></li>\n<li><a href=\"#filehistory\">File history</a></li>\n<li><a href=\"#filelinks\">File usage</a></li></ul><div class=\"fullImageLink\" id=\"file\"><a href=\"/images/5/5a/Releaseimage.webp\"><img alt=\"File:Releaseimage.webp\" src=\"…/800px-Releaseimage.webp.png\" width=\"800\" height=\"424\"/></a><div class=\"mw-filepage-resolutioninfo\">…</div></div>",
+  "original": "#filetoc is a Timeless box (#f8f9fa, thick bottom border) with inline links. The history is a wikitable, and usage is a bullet list.",
+  "coverage": "partial",
+  "notes": "The #filetoc box and the wikitable are themed. Resolution info, user links and the linkstoimage list are not."
+ },
+ {
+  "id": "catlinks",
+  "name": "Category bar",
+  "category": "Navigation",
+  "pages": [
+   "/Clay",
+   "/Anvil",
+   "/Category:Creatures"
+  ],
+  "selectors": [
+   "#catlinks.catlinks",
+   ".catlinks-allhidden",
+   "#mw-normal-catlinks.mw-normal-catlinks",
+   ".catlinks ul",
+   ".catlinks li",
+   ".catlinks li a.mw-redirect"
+  ],
+  "variants": [
+   "with categories",
+   "hidden (.catlinks-allhidden on pages without visible categories)"
+  ],
+  "markup": "<div id=\"content-bottom-stuff\"><div id=\"catlinks\" class=\"catlinks\" data-mw=\"interface\"><div id=\"mw-normal-catlinks\" class=\"mw-normal-catlinks\"><a href=\"/Special:Categories\" title=\"Special:Categories\">Categories</a>: <ul><li><a href=\"/Category:Blocks\" title=\"Category:Blocks\">Blocks</a></li><li><a href=\"/Category:Items\" title=\"Category:Items\">Items</a></li></ul></div></div></div>",
+  "original": "Inline pipe-separated list (1px #a2a9b1 left borders). Common.css gives it a translucent pale background with a #95c269 border. Timeless hides it at wide widths in favour of the sidebar card.",
+  "coverage": "full",
+  "notes": "It lives in #content-bottom-stuff outside #mw-content, so it is a separate card below the content card."
+ },
+ {
+  "id": "category-page-listing",
+  "name": "Category page listing and CategoryTree",
+  "category": "Lists",
+  "pages": [
+   "/Category:Creatures",
+   "/Category:Wiki_editing"
+  ],
+  "selectors": [
+   ".mw-category-generated",
+   "#mw-subcategories",
+   "#mw-pages",
+   ".mw-category",
+   ".mw-category.mw-category-columns",
+   ".mw-category-group",
+   ".mw-category-group h3",
+   ".CategoryTreeSection",
+   ".CategoryTreeItem",
+   ".CategoryTreeBullet",
+   "a.CategoryTreeToggle[aria-expanded]",
+   ".CategoryTreeEmptyBullet",
+   ".CategoryTreeChildren",
+   "bdi"
+  ],
+  "variants": [
+   "subcategory list with expand toggles",
+   "page list in CSS columns grouped by letter",
+   "counts '(1 C, 12 P)'"
+  ],
+  "markup": "<div class=\"mw-category-generated\"><div id=\"mw-subcategories\"><h2>Subcategories</h2><p>This category has the following 3 subcategories…</p><div class=\"mw-category\"><div class=\"mw-category-group\"><h3>A</h3><ul><li><div class=\"CategoryTreeSection\"><div class=\"CategoryTreeItem\"><span class=\"CategoryTreeBullet\"><a class=\"CategoryTreeToggle\" data-ct-title=\"Animals\" aria-expanded=\"false\"></a> </span> <bdi dir=\"ltr\"><a href=\"/Category:Animals\">Animals</a></bdi> <span>(1 C, 12 P)</span></div><div class=\"CategoryTreeChildren\" style=\"display:none\"></div></div></li></ul></div></div></div></div>",
+  "original": "MediaWiki default: letter h3 groups in CSS columns. The CategoryTree toggle is an arrow icon from ext.categoryTree.styles.",
+  "coverage": "none",
+  "notes": "The h2/h3 here sit outside .mw-parser-output, so the heading rules in style.css that target .mw-parser-output h2 do not apply. Only the generic .mw-body h2 colour and font apply. The toggle arrow is an image or icon to check in dark mode."
+ },
+ {
+  "id": "translation-language-bar",
+  "name": "Translation language bar",
+  "category": "Navigation",
+  "pages": [
+   "/Clay",
+   "/Main_Page",
+   "/Clay/de",
+   "/Farming/uk",
+   "/Category:Creatures"
+  ],
+  "selectors": [
+   ".mw-pt-languages.noprint.navigation-not-searchable",
+   ".mw-pt-languages-label",
+   "ul.mw-pt-languages-list",
+   "a.mw-pt-progress",
+   ".mw-pt-progress--low",
+   ".mw-pt-progress--med",
+   ".mw-pt-progress--high",
+   ".mw-pt-progress--complete",
+   "span.mw-pt-languages-selected",
+   "span.mw-pt-languages-ui"
+  ],
+  "variants": [
+   "current language (bold span)",
+   "source language (.mw-pt-languages-ui)",
+   "progress dot low/med/high/complete",
+   "long list (23 languages on Main_Page)"
+  ],
+  "markup": "<div class=\"mw-pt-languages noprint navigation-not-searchable\" lang=\"en\" dir=\"ltr\"><div class=\"mw-pt-languages-label\">Other languages:</div><ul class=\"mw-pt-languages-list\"><li><a href=\"/Clay/de\" class=\"mw-pt-progress mw-pt-progress--low\" title=\"Ton (1% translated)\" lang=\"de\" dir=\"ltr\">Deutsch</a></li>\n<li><span class=\"mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete\" lang=\"en\" dir=\"ltr\">English</span></li>\n<li><a href=\"/Clay/ru\" class=\"mw-pt-progress mw-pt-progress--complete\" title=\"Глина (100% translated)\" lang=\"ru\" dir=\"ltr\">русский</a></li></ul></div>",
+  "original": "Table-like strip with a bold 'Other languages:' label cell, #f9f9f9 background (site CSS: rgba(255,255,255,.6)) and a bottom border. Each language has a small circular progress pie (::after conic-gradient #36c on #fff).",
+  "coverage": "partial",
+  "notes": "style.css themes the container and label but not the ::after progress pies, which keep a #36c blue / #fff white conic-gradient. Recolour them with the accent and surface tokens. The percentage is only in the title attribute."
+ },
+ {
+  "id": "translation-header",
+  "name": "Translation status header",
+  "category": "Feedback",
+  "pages": [
+   "/Clay",
+   "/Clay/de",
+   "/Main_Page/uk",
+   "/Main_Page/de",
+   "/Getting_started/fr"
+  ],
+  "selectors": [
+   "div.mw-pt-translate-header.noprint",
+   "div.mw-pt-translate-header.nomobile",
+   ".mw-pt-translate-header .plainlinks a.external"
+  ],
+  "variants": [
+   "source page: 'This page contains changes which are not marked for translation.'",
+   "translation: 'This page is a translated version of the page X and the translation is N% complete.'",
+   "second header with the fuzzy legend"
+  ],
+  "markup": "<div class=\"mw-pt-translate-header noprint\" dir=\"ltr\" lang=\"en\">This page is a <span class=\"plainlinks\"><a rel=\"nofollow\" class=\"external text\" href=\"https://wiki.vintagestory.at/index.php?title=Special:Translate&amp;group=page-Clay&amp;action=page&amp;filter=&amp;language=de\">translated version</a></span> of the page <a href=\"/Clay\" title=\"Clay\">Clay</a> and the translation is 1% complete.</div>",
+  "original": "Small centred text above the content with a 1px #a2a9b1 bottom border, joined to the language bar (margin-top -1px).",
+  "coverage": "none",
+  "notes": "It sits outside .mw-parser-output, before the language bar. Its link (Special:Translate) requires login for guests."
+ },
+ {
+  "id": "translate-fuzzy",
+  "name": "Outdated translation marker",
+  "category": "Feedback",
+  "pages": [
+   "/Main_Page/de"
+  ],
+  "selectors": [
+   "span.mw-translate-fuzzy",
+   ".mw-pt-translate-header > .mw-translate-fuzzy"
+  ],
+  "variants": [
+   "legend in header ('Outdated translations are marked like this.')",
+   "inline outdated text inside content (e.g. inside <i> in news panel)"
+  ],
+  "markup": "<div class=\"mw-pt-translate-header\" dir=\"ltr\" lang=\"en\"><span class=\"mw-translate-fuzzy\">Outdated translations are marked like this.</span></div>\n<i><span class=\"mw-translate-fuzzy\">Fischen, Mechanismen, Metallverarbeitung und mehr!</span></i>",
+  "original": "Pink #fdd background with #333 text (Translate extension).",
+  "coverage": "full",
+  "notes": "Seen as an inline <span> here; style.css adds padding and a left border, which is fine inline but wraps oddly across lines. Units can also be block-level <div class=mw-translate-fuzzy>, which was not seen. Seven occurrences on /Main_Page/de."
+ },
+ {
+  "id": "untranslated-fallback",
+  "name": "Untranslated fallback segments",
+  "category": "Content",
+  "pages": [
+   "/Clay/de",
+   "/Clay/ru",
+   "/Main_Page/de"
+  ],
+  "selectors": [
+   "span.mw-content-ltr[lang='en'][dir='ltr'] inside .mw-parser-output[lang!='en']"
+  ],
+  "variants": [
+   "English source text shown on a translated page"
+  ],
+  "markup": "<span lang=\"en\" dir=\"ltr\" class=\"mw-content-ltr\"><b>Clay</b> is a terrain block variant created during world generation. Harvesting clay is essential to progress from the stone age to the copper age.</span>",
+  "original": "Not visually distinguished.",
+  "coverage": "none",
+  "notes": "105 such spans on /Clay/de (1% translated). It is an optional styling hook, for example a subtle dotted underline or a muted colour to show 'not yet translated'. Nothing is required."
+ },
+ {
+  "id": "special-search-form",
+  "name": "Special:Search form (OOUI)",
+  "category": "Forms",
+  "pages": [
+   "/index.php?title=Special:Search&search=clay&fulltext=1"
+  ],
+  "selectors": [
+   ".mw-search-form-wrapper",
+   "form#search",
+   "#mw-search-top-table",
+   ".oo-ui-actionFieldLayout",
+   "#searchText.mw-widget-searchInputWidget.oo-ui-textInputWidget",
+   "input.oo-ui-inputWidget-input",
+   ".oo-ui-icon-search",
+   ".oo-ui-buttonInputWidget.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive",
+   "button.oo-ui-buttonElement-button",
+   ".results-info"
+  ],
+  "variants": [
+   "text field with search icon + primary 'Search' button",
+   "results count 'Results 1 – 42 of 743'"
+  ],
+  "markup": "<div class=\"mw-search-form-wrapper\"><form id=\"search\"><div id=\"mw-search-top-table\"><div class=\"oo-ui-actionFieldLayout\">…<div id=\"searchText\" class=\"oo-ui-textInputWidget mw-widget-searchInputWidget\"><input type=\"search\" name=\"search\" value=\"clay\" class=\"oo-ui-inputWidget-input\" /><span class=\"oo-ui-iconElement-icon oo-ui-icon-search\"></span></div>…<span class=\"oo-ui-buttonElement-framed oo-ui-flaggedElement-progressive oo-ui-flaggedElement-primary oo-ui-buttonInputWidget\"><button class=\"oo-ui-inputWidget-input oo-ui-buttonElement-button\">Search</button></span></div></div></form></div>",
+  "original": "OOUI WikimediaUI: a 2px-radius white input with a grey search icon, and a blue #36c progressive primary button. Timeless sets padding 0.35em.",
+  "coverage": "partial",
+  "notes": "Infused by JavaScript (data-ooui) into a SearchInputWidget with its own suggestion menu (OOUI .oo-ui-menuSelectWidget, not captured). The input and button are covered by the OOUI selectors in style.css. The .oo-ui-icon-search SVG is not inverted for dark mode. The button carries .oo-ui-inputWidget-input, so the input rule (surface background, border) and the button rule (accent background) both match it. Check which one wins."
+ },
+ {
+  "id": "search-profile-tabs",
+  "name": "Search profile tabs",
+  "category": "Navigation",
+  "pages": [
+   "/index.php?title=Special:Search&search=clay&fulltext=1"
+  ],
+  "selectors": [
+   ".mw-search-profile-tabs",
+   ".search-types",
+   ".search-types ul",
+   ".search-types li.current",
+   ".search-types li.normal"
+  ],
+  "variants": [
+   "current",
+   "normal"
+  ],
+  "markup": "<div class=\"mw-search-profile-tabs\"><div class=\"search-types\"><ul><li class=\"current\"><a href=\"…&amp;profile=default…\" title=\"Search in (Main)\">Content pages</a></li><li class=\"normal\"><a href=\"…&amp;profile=images…\">Multimedia</a></li><li class=\"normal\"><a href=\"…&amp;profile=translation…\">Translations</a></li><li class=\"normal\"><a href=\"…&amp;profile=all…\">Everything</a></li><li class=\"normal\"><a href=\"…&amp;profile=advanced…\">Advanced</a></li></ul></div><div style=\"clear:both\"></div></div>",
+  "original": "Timeless box (#f8f9fa, #eaecf0 border with thick bottom edge, 0.5em padding) holding floated link tabs. The current tab is plain #222 text.",
+  "coverage": "none",
+  "notes": "A natural candidate for the shared tab contract (muted, hover background, accent-soft + 2px underline on .current). It includes a 'Translations' profile from the Translate extension."
+ },
+ {
+  "id": "search-results",
+  "name": "Search results list",
+  "category": "Lists",
+  "pages": [
+   "/index.php?title=Special:Search&search=clay&fulltext=1",
+   "/index.php?title=Special:Search&search=disambiguation&fulltext=1"
+  ],
+  "selectors": [
+   ".searchresults",
+   ".mw-search-results-info",
+   "p.mw-search-exists",
+   "p.mw-search-createlink",
+   ".mw-search-results-container",
+   ".mw-search-results-container > h2",
+   "ul.mw-search-results",
+   "li.mw-search-result.mw-search-result-ns-0",
+   ".mw-search-result-heading",
+   ".searchresult",
+   "span.searchmatch",
+   ".mw-search-result-data",
+   ".mw-search-visualclear"
+  ],
+  "variants": [
+   "'There is a page named X' notice",
+   "'Page title matches' / 'Page text matches' sections",
+   "snippet with bold matches",
+   "meta line (size, words, date)",
+   "single-result and no-exact-page states"
+  ],
+  "markup": "<div class=\"mw-search-results-container\"><h2>Page title matches</h2><ul class=\"mw-search-results\"><li class=\"mw-search-result mw-search-result-ns-0\"><div class=\"mw-search-result-heading\"><a href=\"/Clay\" title=\"Clay\" data-serp-pos=\"0\">Clay</a></div><div class=\"searchresult\">…is a terrain block variant… Harvesting <span class=\"searchmatch\">clay</span> is essential…</div> <div class=\"mw-search-result-data\">22 KB (3,124 words) - 19:47, 10 November 2026</div></li>…</ul></div>",
+  "original": "Unbulleted list with 24px gaps, a 114% title link, bold .searchmatch and a grey 93% meta line. The container is 7/12 width at >=640px.",
+  "coverage": "none",
+  "notes": "Snippets contain raw wikitext such as `&lt;/translate&gt;`, `|Name=` and `'''`, so they look noisy. .searchmatch could use an accent-soft highlight. Translated subpages (Clay/it, Clay/de, …) flood the results."
+ },
+ {
+  "id": "pager",
+  "name": "Pager / list navigation",
+  "category": "Navigation",
+  "pages": [
+   "/index.php?title=Special:Search&search=clay&fulltext=1",
+   "/Special:AllPages"
+  ],
+  "selectors": [
+   ".mw-search-pager-top",
+   ".mw-search-pager-bottom",
+   ".mw-pager-navigation-bar",
+   ".mw-prevlink",
+   ".mw-nextlink",
+   ".mw-numlink",
+   ".mw-allpages-nav"
+  ],
+  "variants": [
+   "disabled prev (span)",
+   "active next (a)",
+   "page-size links 20/50/100/250/500",
+   "AllPages 'Next page (X)' link"
+  ],
+  "markup": "<div class=\"mw-pager-navigation-bar\">View (<span class=\"mw-prevlink\">previous 20</span>  |  <a href=\"…offset=20…\" rel=\"next\" class=\"mw-nextlink\">next 20</a>) (<span class=\"mw-numlink\">20</span> | <a href=\"…limit=50…\" class=\"mw-numlink\">50</a> | <a href=\"…limit=100…\" class=\"mw-numlink\">100</a> | …)</div>\n<div class=\"mw-allpages-nav\"><a href=\"/index.php?title=Special:AllPages&amp;from=Anvil%2F48%2Fpt-br\">Next page (Anvil/48/pt-br)</a></div>",
+  "original": "Plain inline text links with brackets and pipes.",
+  "coverage": "none",
+  "notes": "The parentheses and pipes are text nodes, so the pager can't be turned into buttons with CSS alone, but links can be padded or pill-styled."
+ },
+ {
+  "id": "special-page-lists",
+  "name": "Special page lists (AllPages, PrefixIndex, SpecialPages)",
+  "category": "Lists",
+  "pages": [
+   "/Special:AllPages",
+   "/Special:PrefixIndex/Clay",
+   "/Special:SpecialPages"
+  ],
+  "selectors": [
+   ".mw-allpages-body",
+   "ul.mw-allpages-chunk",
+   "a.allpagesredirect",
+   ".mw-prefixindex-body",
+   "ul.mw-prefixindex-list",
+   "h2.mw-specialpagesgroup",
+   ".mw-specialpages-list ul",
+   ".mw-htmlform-submit-buttons"
+  ],
+  "variants": [
+   "multi-column page list",
+   "redirect entries (italic .allpagesredirect)",
+   "grouped special-page links with TOC"
+  ],
+  "markup": "<div class=\"mw-allpages-body\"><ul class=\"mw-allpages-chunk\"><li><a href=\"/0.9.5\" title=\"0.9.5\">0.9.5</a></li>\n<li><a href=\"/0.9.5/de\" title=\"0.9.5/de\">0.9.5/de</a></li>…</ul></div>\n<h2 class=\"mw-specialpagesgroup\" id=\"mw-specialpagesgroup-maintenance\">Maintenance reports</h2>\n<div class=\"mw-specialpages-list\"><ul><li><a href=\"/Special:BrokenRedirects\">Broken redirects</a></li>…</ul></div>",
+  "original": "MediaWiki default: AllPages and PrefixIndex lists in CSS columns, redirects in italics.",
+  "coverage": "none",
+  "notes": "h2.mw-specialpagesgroup sits outside .mw-parser-output, so the h2 underline and size in style.css don't apply. Many of the listed special pages (RecentChanges, LanguageStats, WhatLinksHere, …) require login for guests."
+ },
+ {
+  "id": "ooui-htmlform",
+  "name": "OOUI HTMLForm (special-page filters)",
+  "category": "Forms",
+  "pages": [
+   "/Special:AllPages",
+   "/Special:PrefixIndex/Clay"
+  ],
+  "selectors": [
+   ".mw-htmlform-ooui-wrapper.oo-ui-panelLayout.oo-ui-panelLayout-padded.oo-ui-panelLayout-framed",
+   "form.mw-htmlform.mw-htmlform-ooui.oo-ui-formLayout",
+   "fieldset.oo-ui-fieldsetLayout",
+   "legend.oo-ui-fieldsetLayout-header",
+   ".oo-ui-fieldLayout.oo-ui-fieldLayout-align-top",
+   ".oo-ui-fieldLayout-align-inline",
+   "label.oo-ui-labelElement-label",
+   ".oo-ui-textInputWidget input.oo-ui-inputWidget-input",
+   ".oo-ui-dropdownInputWidget select.oo-ui-inputWidget-input.oo-ui-indicator-down",
+   ".oo-ui-checkboxInputWidget",
+   ".oo-ui-checkboxInputWidget-checkIcon.oo-ui-icon-check",
+   ".oo-ui-buttonInputWidget.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive"
+  ],
+  "variants": [
+   "text inputs",
+   "namespace dropdown (native select styled by OOUI)",
+   "checkboxes ('Hide redirects')",
+   "primary Go button",
+   "framed panel with legend"
+  ],
+  "markup": "<div class=\"mw-htmlform-ooui-wrapper oo-ui-panelLayout oo-ui-panelLayout-padded oo-ui-panelLayout-framed\"><form class=\"mw-htmlform mw-htmlform-ooui oo-ui-formLayout\"><fieldset class=\"oo-ui-fieldsetLayout\"><legend class=\"oo-ui-fieldsetLayout-header\"><span class=\"oo-ui-labelElement-label\">All pages</span></legend><div class=\"oo-ui-fieldLayout oo-ui-fieldLayout-align-top\"><label class=\"oo-ui-labelElement-label\">Display pages starting at:</label><div class=\"oo-ui-textInputWidget\"><input type=\"text\" name=\"from\" class=\"oo-ui-inputWidget-input\" /></div></div>…</fieldset></form></div>",
+  "original": "WikimediaUI OOUI: a framed panel (1px #a2a9b1, 2px radius, white), 2px-radius inputs, a native select with an indicator arrow, 20px checkbox squares (blue when checked), and a blue primary button.",
+  "coverage": "partial",
+  "notes": "Inputs, the select and the button are themed through .oo-ui-inputWidget-input and .oo-ui-buttonElement-button. The framed panel background and border, the legend, and the checkbox square and checkmark icon are not, so in dark mode the checkbox stays white with a blue check and the panel stays white. The select's down-arrow is a background image that may be lost under the !important background shorthand."
+ },
+ {
+  "id": "codex-form",
+  "name": "Codex form (login) and Codex checkbox",
+  "category": "Forms",
+  "pages": [
+   "/Special:UserLogin",
+   "/Main_Page"
+  ],
+  "selectors": [
+   "form.mw-htmlform.mw-htmlform-codex",
+   ".mw-ui-container",
+   "#userloginForm",
+   ".cdx-field",
+   ".cdx-field__control",
+   ".cdx-label",
+   "label.cdx-label__label",
+   ".cdx-label__label__text",
+   ".cdx-text-input",
+   "input.cdx-text-input__input",
+   ".cdx-checkbox",
+   ".cdx-checkbox--inline",
+   "input.cdx-checkbox__input",
+   "span.cdx-checkbox__icon",
+   "label.cdx-checkbox__label",
+   "button.cdx-button.cdx-button--weight-primary.cdx-button--action-progressive",
+   "a.cdx-button.cdx-button--fake-button",
+   ".mw-form-related-link-container"
+  ],
+  "variants": [
+   "text and password fields",
+   "'Keep me logged in' checkbox",
+   "primary progressive button",
+   "fake-button link ('Join Vintage Story Wiki')",
+   "help links"
+  ],
+  "markup": "<form class=\"mw-htmlform mw-htmlform-codex\"><div class=\"cdx-field\"><div class=\"cdx-label\"><label class=\"cdx-label__label\"><span class=\"cdx-label__label__text\">Username</span></label></div><div class=\"cdx-field__control\"><div class=\"cdx-text-input\"><input class=\"cdx-text-input__input\"></div></div></div><div class=\"cdx-checkbox\"><input type=\"checkbox\" class=\"cdx-checkbox__input\" /><span class=\"cdx-checkbox__icon\"> </span><label class=\"cdx-checkbox__label\">Keep me logged in</label></div><button class=\"cdx-button cdx-button--weight-primary cdx-button--action-progressive\">Log in</button></form>",
+  "original": "Codex: 2px-radius inputs with #a2a9b1 borders, a blue #36c focus ring, and a 16px custom checkbox drawn by .cdx-checkbox__icon. The primary progressive button is solid #36c blue.",
+  "coverage": "partial",
+  "notes": "Text inputs and buttons are themed. .cdx-checkbox__icon (the visible box; the real input is opacity 0) is not, so the checkbox keeps Codex blue and white. The same Codex checkbox is used by the main-page InputBox. Logged-in and create-account flows were not inspected."
+ },
+ {
+  "id": "inputbox",
+  "name": "InputBox (main-page search widget)",
+  "category": "Forms",
+  "pages": [
+   "/Main_Page",
+   "/Main_Page/uk"
+  ],
+  "selectors": [
+   ".mw-inputbox-centered",
+   "form.searchbox.mw-inputbox-form-inline",
+   ".cdx-text-input",
+   "input.mw-searchInput.searchboxInput.cdx-text-input__input",
+   ".cdx-checkbox.cdx-checkbox--inline",
+   "input.cdx-button[type=submit]"
+  ],
+  "variants": [
+   "inline field + namespace checkboxes (Main / Modding) + submit"
+  ],
+  "markup": "<div class=\"mw-inputbox-centered\" style=\"\"><form name=\"searchbox\" class=\"searchbox mw-inputbox-form-inline\" action=\"/Special:Search\"><div class=\"cdx-text-input\"><input class=\"mw-searchInput searchboxInput cdx-text-input__input\" name=\"search\" size=\"40\" /></div> <span class=\"cdx-checkbox cdx-checkbox--inline\"><input type=\"checkbox\" name=\"ns0\" class=\"cdx-checkbox__input\" /><span class=\"cdx-checkbox__icon\"></span><label class=\"cdx-checkbox__label\">Main</label></span> … <input type=\"submit\" name=\"fulltext\" value=\"&lt;translate&gt; Search Modding&lt;/translate&gt;\" class=\"cdx-button\" /></form></div>",
+  "original": "Codex text input, inline Codex checkboxes and a default (neutral) Codex button, centred inside the main-page modding panel.",
+  "coverage": "partial",
+  "notes": "The submit is a neutral .cdx-button, so it gets the ghost style; .mw-body input[type=submit] would make it accent, but the :not() chain has higher specificity. Its value shows a literal '&lt;translate&gt; Search Modding&lt;/translate&gt;'. Checkbox icons are not themed."
+ },
+ {
+  "id": "view-source-page",
+  "name": "View source / permission error",
+  "category": "Feedback",
+  "pages": [
+   "/index.php?title=Clay&action=edit",
+   "/index.php?title=Clay&action=history"
+  ],
+  "selectors": [
+   "div.permissions-errors",
+   "div.mw-permissionerror-badaccess-groups",
+   "textarea#wpTextbox1.mw-editfont-monospace[readonly]",
+   "div.templatesUsed",
+   "div.mw-templatesUsedExplanation"
+  ],
+  "variants": [
+   "'You do not have permission to edit this page' + read-only source",
+   "history: permission error without textarea",
+   "templates-used list with '(view source)' links"
+  ],
+  "markup": "<div class=\"permissions-errors\"><div class=\"mw-permissionerror-badaccess-groups\">The action you have requested is limited to users in one of the groups: Confirmedusers, editor.</div></div><hr /><p>You can view and copy the source of this page.</p><textarea readonly=\"\" id=\"wpTextbox1\" cols=\"80\" rows=\"25\" class=\"mw-editfont-monospace\" name=\"wpTextbox1\">&lt;languages/>…</textarea><div class=\"templatesUsed\"><div class=\"mw-templatesUsedExplanation\"><p>Templates used on this page:</p></div><ul><li><a href=\"/Template:Block\">Template:Block</a> (<a href=\"…\">view source</a>)</li>…</ul></div>",
+  "original": "The error is plain text with no box. The textarea is a browser-default monospace (Menlo) field, 25 rows.",
+  "coverage": "partial",
+  "notes": "The textarea is themed by `.mw-body textarea`. .permissions-errors has no styling, so it could use the shared warning/error callout. History and diff are not available to guests at all (permission error or 403)."
+ },
+ {
+  "id": "system-messages",
+  "name": "System notices (login required, missing page, redirect)",
+  "category": "Feedback",
+  "pages": [
+   "/Special:RecentChanges",
+   "/Zzz_Nonexistent_Page_Vse",
+   "/Clay/uk",
+   "/index.php?title=Version_History&redirect=no"
+  ],
+  "selectors": [
+   "#mw-content-text (bare text 'Please log in to view other pages.')",
+   "p#mw-returnto",
+   "div.noarticletext.mw-content-ltr",
+   "div.redirectMsg",
+   "ul.redirectText"
+  ],
+  "variants": [
+   "login required (guest-restricted special pages)",
+   "missing page (HTTP 404, 'There is currently no text in this page')",
+   "redirect page viewed with redirect=no",
+   "'Access denied' (diff/oldid, 403, empty body)"
+  ],
+  "markup": "<div class=\"noarticletext mw-content-ltr\" dir=\"ltr\" lang=\"en\">\n<p>There is currently no text in this page. You can <a href=\"/Special:Search/Zzz_Nonexistent_Page_Vse\">search for this page title</a> in other pages, or <span class=\"plainlinks\"><a rel=\"nofollow\" class=\"external text\" href=\"…Special:Log&amp;page=…\">search the related logs</a></span>, but you do not have permission to create this page.</p></div>\n<div class=\"redirectMsg\"><p>Redirect to:</p><ul class=\"redirectText\"><li><a href=\"/Version_history\" title=\"Version history\">Version history</a></li></ul></div>",
+  "original": "Unboxed body text. The redirect page gets the MediaWiki redirect-arrow styling from mediawiki.action.view.redirectPage. The missing page shows the red tab state.",
+  "coverage": "none",
+  "notes": "These are good candidates for a shared empty-state or notice component. Several restricted URLs show 'Login required' with an empty h1-less body (Retrieved from Special:Badtitle)."
+ },
+ {
+  "id": "vse-heading-link",
+  "name": "Copy-link button on headings (extension)",
+  "category": "Buttons",
+  "pages": [
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "button.vse-heading-link[data-vse-injected]",
+   ".vse-icon"
+  ],
+  "variants": [
+   "hidden until heading hover",
+   "focus-visible",
+   "hover (surface-3 background, accent icon)"
+  ],
+  "markup": "<h2><span class=\"mw-headline\" id=\"Obtaining\">Obtaining</span><button type=\"button\" class=\"vse-heading-link\" data-vse-injected=\"\" title=\"Copy link\" aria-label=\"Copy link\"><svg class=\"vse-icon\">…</svg></button></h2>",
+  "original": "Not present on the original site; guests have no section edit links either.",
+  "coverage": "full",
+  "notes": "It appears only inside .mw-parser-output h2-h4, so it is absent on category, special-page and TOC headings. A click shows .vse-toast."
+ },
+ {
+  "id": "vse-floating-controls",
+  "name": "Floating controls: back-to-top, theme FAB, toast (extension)",
+  "category": "Buttons",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "button.vse-back-to-top",
+   ".vse-back-to-top.vse-visible",
+   "button.vse-theme-toggle.vse-theme-fab",
+   "div.vse-toast",
+   ".vse-toast.vse-visible"
+  ],
+  "variants": [
+   "back-to-top hidden or visible (after 600px scroll)",
+   "back-to-top hover (accent)",
+   "theme toggle bottom-left",
+   "toast bottom-centre 1.8s"
+  ],
+  "markup": "<button class=\"vse-theme-toggle vse-theme-fab\" type=\"button\">…</button>\n<button class=\"vse-back-to-top\" type=\"button\">…</button>\n<div class=\"vse-toast vse-visible\">Copied</div>",
+  "original": "Not present on the original site.",
+  "coverage": "full",
+  "notes": "These use fixed positioning at bottom-left, bottom-right and bottom-centre. Check overlap with the Timeless mobile menus and #menus-cover (z-index 1000 vs header 200)."
+ },
+ {
+  "id": "vse-nav-icons",
+  "name": "Lucide icons on sidebar links and tabs (extension)",
+  "category": "Navigation",
+  "pages": [
+   "/Main_Page",
+   "/Clay",
+   "/Farming"
+  ],
+  "selectors": [
+   "[data-vse-has-icon]",
+   ".vse-icon",
+   ".vse-icon-trailing",
+   "#n-* > a > svg.vse-icon",
+   "#ca-view/#ca-viewsource/#ca-history/#ca-talk > a > svg.vse-icon"
+  ],
+  "variants": [
+   "leading icon",
+   "trailing external-link marker on external sidebar links",
+   "muted, accent on hover"
+  ],
+  "markup": "<li id=\"n-discord\" class=\"mw-list-item\"><a href=\"https://discord.gg/CkJjdrB\" rel=\"nofollow\" data-vse-has-icon=\"\"><svg class=\"vse-icon\">…</svg><span>Discord</span><svg class=\"vse-icon vse-icon-trailing\">…</svg></a></li>",
+  "original": "Timeless itself uses grey SVG background icons only on the page tabs.",
+  "coverage": "full",
+  "notes": "The icon map covers #n-mainpage-description, recentchanges, randompage, website, discord, forum, devlog, vsmoddb, #ca-view, #ca-edit, #ca-ve-edit, #ca-viewsource, #ca-history and #ca-talk. The community-portal and tool links (#n-noticeboard, #t-*) get no icon. #ca-nstab-main (Page tab) has no icon, while Timeless's own page-grey.svg background may still show (see page-tabs)."
+ }
+]

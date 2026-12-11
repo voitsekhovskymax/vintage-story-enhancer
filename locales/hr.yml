@@ -1,0 +1,219 @@
+extName: Vintage Story Enhancer
+extDescription: Neslužbena poboljšanja sučelja (UI/UX) za vintagestory.at - baza modova, wiki i korisničko područje.
+
+theme:
+  toggle: Promijeni temu
+  auto: "Tema: prema sustavu"
+  light: "Tema: svijetla"
+  dark: "Tema: tamna"
+  autoShort: Sustav
+  lightShort: Svijetla
+  darkShort: Tamna
+
+common:
+  backToTop: Na vrh
+  searchHint: Pritisni / za pretraživanje
+  copied: Poveznica kopirana
+  copyLink: Kopiraj poveznicu na ovaj odjeljak
+
+mods:
+  searchPlaceholder: Pretraži modove...  (pritisni /)
+  filters: Filtri
+  collapse: Sažmi
+  reset: Poništi
+  resetTitle: Očisti sve filtre
+  sortToggle: Klikni za obrnuti redoslijed
+  activeFilters: Aktivni filtri
+  tagsMore: +$1 više
+  tagsLess: Prikaži manje
+  gvMatch: Za $1
+  gvBranch: Za $1, nije označeno za $2
+  gvBranchTitle: Najvjerojatnije radi
+  gvOther: Nije za $1
+  gvOtherShort: Nije $1
+  gvLatestFor: "Najnovija za $1:"
+  gvOnly: Samo za $1
+  fuUpdated: Ažurirano
+  fuUpdatedTitle: Novo izdanje od tvog zadnjeg otvaranja ovog moda
+  fuWas: "ranije $1"
+  fuWhatsNew: Što je novo
+  fuMarkAll: Označi sve kao viđeno
+  mlCopy: Kopiraj popis modova
+  mlCopyShort: Kopiraj
+  mlCommands: Naredbe za server
+  mlCommandsHint: Retci /moddb install za chat na serveru
+  mlReadable: Čitljiv popis
+  mlReadableHint: Nazivi, verzije i poveznice
+  mlResolving: Provjeravam modove $1 od $2...
+  mlNoVersion: Najnovija verzija igre nije poznata, pokušaj kasnije
+  mlCopied: "Kopirano modova: $1"
+  mlCopiedSome: Kopirano $1 od $2 modova; ostali nemaju izdanje za $3
+  mlCopyFailed: Kopiranje u međuspremnik nije uspjelo
+  packTitle: Testni paket
+  packOpen: Otvori testni paket
+  packAdd: Dodaj u testni paket
+  packIn: U testnom paketu
+  packRemove: Ukloni iz testnog paketa
+  packClose: Zatvori
+  packEmpty: Tvoj testni paket je prazan. Dodaj modove gumbom + na karticama modova ili na stranici moda.
+  packChecking: Provjeravam...
+  packNoReleases: Još nema izdanja
+  packLoadFailed: Ovaj mod nije moguće učitati
+  packClear: Isprazni
+  packClearConfirm: Ukloniti sve modove ($1)?
+  packClearYes: Isprazni sve
+  packClearNo: Odustani
+  gvOnlyTitle: Prikaži samo modove izdane za najnoviju stabilnu verziju igre ($1)
+  hideMod: Sakrij ovaj mod
+  hideUnhide: Ponovno prikaži ovaj mod
+  hideUnhideAuthor: Sakriveno zajedno s autorom. Klikni da ponovno prikažeš modove autora
+  hideAuthor: Sakrij sve modove autora $1
+  hideAuthorUndo: Ponovno prikaži modove autora $1
+  hideShow: "Sakriveno: $1 · Prikaži"
+  hideHideAgain: Ponovno sakrij ($1)
+
+www:
+  searchPlaceholder: Pretraži...  (pritisni /)
+
+wiki:
+  searchPlaceholder: Pretraži wiki  (pritisni /)
+  wlAvailable: "Ova stranica dostupna je na jeziku: $1."
+  wlAvailablePct: "Ova stranica dostupna je na jeziku: $1 (prevedeno $2 %)."
+  wlOpen: Otvori
+  wlAlways: Uvijek otvaraj
+  wlAlwaysTitle: Automatski otvaraj prijevode na ovom jeziku kad su gotovi barem 90 %
+  wlDismiss: Ne za ovu stranicu
+
+qs:
+  title: Brzo pretraživanje
+  placeholder: Pretraži wiki, modove i forum
+  hint: "↑ ↓ kretanje · Enter otvori · Ctrl/⌘+Enter nova kartica · Esc zatvori"
+  groupLinks: Idi na
+  groupWiki: Wiki
+  groupMods: Baza modova
+  groupMore: Pretraži sve
+  loading: Pretražujem...
+  none: Ništa nije pronađeno
+  searchWiki: Pretraži wiki za „$1“
+  searchMods: Svi modovi za upit „$1“
+  searchForum: Pretraži forum za „$1“
+  linkMods: Baza modova
+  linkWiki: Glavna stranica wikija
+  linkForum: Forum
+  linkVersions: Povijest verzija igre
+  linkAccount: Korisničko područje
+
+popup:
+  title: Vintage Story Enhancer
+  subtitle: Poboljšanja za vintagestory.at
+  appearance: Izgled
+  sites: Web-mjesta
+  features: Značajke
+  siteWww: Glavna stranica i forum
+  siteMods: Baza modova
+  siteWiki: Wiki
+  siteAccount: Korisničko područje
+  featShortcuts: Tipkovnički prečaci (/ za pretraživanje)
+  featBackToTop: Gumb „Na vrh“
+  featHeadingLinks: Gumbi za kopiranje poveznica uz naslove na wikiju
+  featNavIcons: Ikone u navigaciji
+  featGameVersion: Savjeti o verziji igre u bazi modova
+  featWikiPreviews: Pregledi poveznica na wikiju
+  featModLists: "Popisi modova: kopiranje praćenih, testni paket"
+  featFollowedUpdates: Označi ažurirane praćene modove
+  featHideMods: Skrivanje modova i autora u bazi modova
+  featStickyTables: Prikvačena zaglavlja u dugim tablicama na wikiju
+  featWikiLanguage: Nudi stranice wikija na tvom jeziku
+  featQuickSearch: "Brzo pretraživanje: Ctrl+K / ⌘K"
+  featGameUpdates: Obavijesti o novim verzijama igre
+  featNotifyBadge: Nepročitane obavijesti na gumbu na alatnoj traci
+  wikiLangSet: "Jezik: $1"
+  wikiLangAuto: "Jezik: $1, otvara se automatski"
+  wikiLangReset: Poništi
+  gameUpdateTitle: Izašao je Vintage Story $1
+  gameUpdateOpen: Što je novo
+  gameUpdateDismiss: U redu
+  notifications: Obavijesti
+  notifyForum: Obavijesti s foruma
+  notifyInbox: Poruke na forumu
+  notifyMods: Obavijesti iz baze modova
+  notifyHint: Brojevi dolaze sa stranica koje otvoriš; proširenje ih nikad ne provjerava samo.
+  hidden: Sakriveno u bazi modova
+  hiddenAuthor: "svi modovi autora $1"
+  hiddenRemove: Ponovno prikaži
+  statsLabel: Anonimna statistika korištenja
+  statsSub: Koje se značajke koriste. Bez stranica, imena i pretraga.
+  privacy: Privatnost i statistika
+  statsDetails: Detalji
+  latestStable: "Najnovija stabilna verzija igre: $1"
+  reloadHint: Promjene na web-mjestima primjenjuju se nakon ponovnog učitavanja stranice.
+  open: Otvori
+  version: Verzija $1
+
+privacy:
+  title: Privatnost i statistika
+  welcomeTitle: Vintage Story Enhancer je instaliran
+  welcomeBody: Otvori vintagestory.at, bazu modova ili wiki i poboljšanja će se uključiti sama. Sve postavke nalaze se iza gumba proširenja na alatnoj traci.
+  askTitle: Želiš li pomoći poboljšati Vintage Story Enhancer?
+  askBody: Uz tvoje dopuštenje proširenje šalje anonimnu statistiku korištenja, na primjer koje se značajke koriste i koliko često. Nikad ono što čitaš, tražiš ili pišeš. To možeš promijeniti bilo kada ovdje ili u skočnom prozoru proširenja.
+  allow: Dopusti statistiku
+  deny: Ne, hvala
+  answered: Hvala! To možeš bilo kada promijeniti ispod.
+  toggle: Šalji anonimnu statistiku korištenja
+  statusOn: "Uključeno: šalju se anonimni događaji."
+  statusOff: "Isključeno: ništa se ne šalje."
+  notConfigured: Ova verzija nema postavljen poslužitelj za statistiku, pa se ništa ne šalje čak ni kad je statistika uključena.
+  howTitle: Kako to radi
+  how1: "Statistika ide u Umami ($1), analitičku uslugu usmjerenu na privatnost: bez kolačića, bez oglasnih profila, bez korisničkog ID-a."
+  how2: Događaje šalje pozadinska skripta proširenja, koja uklanja adrese i naslove stranica prije nego što išta napusti tvoj preglednik.
+  how3: Statistika ostaje isključena dok je ne dopustiš. Isključivanjem se slanje odmah zaustavlja.
+  how4: Sve ostalo (postavke, sakriveni modovi, testni paket, viđene verzije modova, jezik wikija) ostaje u pohrani proširenja tvog preglednika.
+  neverTitle: Nikad se ne šalje
+  never1: Adrese i naslovi stranica te ono što tražiš
+  never2: Nazivi modova, korisnička imena, tvoj račun ni e-adresa
+  never3: Ništa što upisuješ na web-mjestima
+  never4: Trajni korisnički ID
+  alwaysTitle: Šalje se uz svaki događaj
+  sentVersion: Verzija proširenja
+  sentBrowser: Preglednik i njegova verzija
+  sentOs: Operacijski sustav i vrsta procesora
+  sentLanguage: Jezik preglednika
+  sentUrl: Samo koje web-mjesto, nikad koja stranica
+  eventsTitle: Svi događaji
+  eventsIntro: Ovo je potpuni popis. Proširenje ne može poslati događaj kojeg ovdje nema.
+  colEvent: Događaj
+  colWhen: Kada
+  colData: Podaci
+  areaExtension: Proširenje
+  areaSearch: Brzo pretraživanje
+  areaUpdates: Ažuriranja i obavijesti
+  areaMods: Baza modova
+  areaWiki: Wiki
+
+ev:
+  analytics_enabled: Uključiš anonimnu statistiku (šalje se jednom, odmah nakon tvog pristanka).
+  extension_updated: Proširenje je ažurirano na novu verziju.
+  popup_opened: Otvoriš skočni prozor proširenja.
+  setting_changed: Promijeniš postavku u skočnom prozoru.
+  site_active: Otvoriš jedno od web-mjesta s aktivnim proširenjem (najviše jednom dnevno po web-mjestu).
+  theme_toggled: Koristiš gumb za temu na web-mjestu.
+  search_shortcut_used: Pritisneš / za skok u okvir za pretraživanje na web-mjestu.
+  back_to_top_clicked: Koristiš gumb „Na vrh“.
+  quick_search_opened: Otvoriš brzo pretraživanje (Ctrl/Cmd+K).
+  quick_search_result_opened: Otvoriš rezultat brzog pretraživanja.
+  game_update_detected: Pozadinska provjera pronašla je novu stabilnu verziju igre.
+  game_update_opened: Otvoriš obavijest o novoj verziji igre u skočnom prozoru.
+  notifications_opened: Otvoriš obavijesti ili poruke iz skočnog prozora.
+  gv_filter_toggled: Koristiš oznaku „Samo za 1.22.x“ na popisu modova.
+  gv_latest_download_clicked: Koristiš gumb za preuzimanje „Najnovija za 1.22.x“ na stranici moda.
+  followed_whats_new_clicked: Otvoriš „Što je novo“ kod ažuriranog praćenog moda.
+  followed_mark_all_seen: Pritisneš „Označi sve kao viđeno“ u praćenim modovima.
+  mod_list_copied: Kopiraš popis modova.
+  test_pack_changed: Dodaš ili ukloniš modove u testnom paketu.
+  test_pack_opened: Otvoriš ploču testnog paketa.
+  mod_hidden: Sakriješ ili ponovno prikažeš mod ili autora.
+  hidden_shown_toggled: Prikažeš ili sakriješ sakrivene modove na popisu.
+  wiki_preview_shown: Prikazana je kartica s pregledom poveznice (najviše jednom po stranici).
+  heading_link_copied: Kopiraš poveznicu na naslov na wikiju.
+  wiki_translation_prompt: Odgovoriš na traku „Ova stranica dostupna je na tvom jeziku“.
+  wiki_translation_redirected: Stranica se automatski otvorila na tvom jeziku.

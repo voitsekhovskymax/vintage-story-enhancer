@@ -1,0 +1,1755 @@
+/* =========================================================
+   mods.vintagestory.at - style guide implementation (light + dark)
+   Scoped to html[data-vse-site="mods"] at build time; tokens live in shared/tokens.css.
+   Sections follow the style guide categories: Foundation, Header & navigation,
+   Containers, Buttons, Navigation, Content, Tables, Content cards, Forms,
+   Feedback, Media.
+   Layering: never lower a site z-index, never move or clip menus / Chosen drops.
+   ========================================================= */
+
+/* =========================================================
+   Foundation: page shell, colour, type
+   ========================================================= */
+html, body {
+  background: var(--vse-bg) !important;
+  background-image: none !important;
+  color: var(--vse-text) !important;
+  font-family: var(--vse-font) !important;
+}
+/* The site scrolls <body> (html has overflow:hidden); keep that model. */
+body { font-size: var(--vse-fs-body); line-height: 1.5; transition: background-color .15s, color .15s; }
+a { color: var(--vse-link); text-underline-offset: 2px; }
+a:visited { color: var(--vse-link); }
+a:hover { color: var(--vse-link); text-decoration: underline; }
+abbr[title] { text-decoration: underline dotted var(--vse-text-muted); text-underline-offset: 3px; cursor: help; }
+:focus-visible { outline: 2px solid var(--vse-accent); outline-offset: 2px; }
+
+div.content {
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 16px 24px 0 !important;
+}
+
+/* =========================================================
+   Header & navigation
+   ========================================================= */
+
+/* ---------- Logo ---------- */
+a.logo { display: inline-block; height: auto; margin: 4px 0 12px; }
+a.logo img { width: auto !important; max-height: 48px; padding: 0 !important; }
+:root[data-vse-theme="dark"] a.logo img { filter: brightness(1.15); }
+
+/* ---------- Main navigation (nav#main-nav) ---------- */
+#main-nav {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px !important;
+  font-size: var(--vse-fs-ui) !important;
+  background: var(--vse-surface) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border);
+  border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow);
+  margin-bottom: 16px;
+}
+#main-nav > a,
+#main-nav > span.submenu > :first-child {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  height: var(--vse-control-h);
+  min-width: 0 !important;
+  padding: 0 14px !important;
+  background: transparent !important;
+  color: var(--vse-text) !important;
+  border: 0 !important;
+  border-radius: var(--vse-radius-sm) !important;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font);
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+#main-nav > span.submenu { background: transparent !important; padding: 0 !important; min-width: 0 !important; }
+#main-nav > a:not(.active):hover,
+#main-nav > span.submenu:hover > :first-child { background: var(--vse-hover-bg) !important; text-decoration: none !important; }
+#main-nav > a.active,
+#main-nav > a.active:hover {
+  background: var(--vse-accent) !important;
+  color: var(--vse-on-accent) !important;
+}
+#main-nav > a.active img { filter: none; }
+#main-nav > .flex-spacer { flex: 1 1 auto; padding: 0 !important; margin: 0 !important; background: none !important; }
+#main-nav img { height: 14px; width: 14px; margin-right: 0; filter: var(--vse-icon-filter-rev); }
+:root[data-vse-theme="dark"] #main-nav img { filter: none; }
+/* External link (wiki): site icon via ::before is dark-on-light; replaced by an FA icon when navIcons is on. */
+#main-nav > a.external::before { filter: var(--vse-icon-filter) !important; height: 14px; width: 14px; margin-right: 0; }
+#main-nav > a.vse-external::before { display: none !important; }
+#main-nav > a.vse-external > .vse-icon:last-child { font-size: 12px !important; color: var(--vse-text-muted); }
+
+/* Guest "Log in" link: ghost button */
+#main-nav > a[href="/login"] {
+  border: 1px solid var(--vse-border-strong) !important;
+  margin-left: 4px;
+}
+
+/* Logged-in dropdowns (notifications, account, settings) - GUESS, markup not seen.
+   Site already positions them (absolute, top:100%, z 9999); we only paint them. */
+#main-nav > .submenu > nav {
+  z-index: var(--vse-z-menu) !important;
+  min-width: 200px;
+  padding: 4px !important;
+  background: var(--vse-surface) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+  font-size: var(--vse-fs-ui);
+}
+#main-nav > .submenu > nav > * {
+  display: block;
+  padding: 8px 12px !important;
+  border-radius: var(--vse-radius-2xs);
+  background: transparent !important;
+  color: var(--vse-text) !important;
+  text-decoration: none !important;
+}
+#main-nav > .submenu > nav > *:hover { background: var(--vse-hover-bg) !important; }
+/* Notification counter: 16px danger pill in the top-right corner */
+#main-nav .notificationcount {
+  top: -4px !important; right: -4px !important;
+  min-width: 16px; height: 16px; padding: 0 5px !important;
+  border-radius: 999px !important;
+  background: var(--vse-danger) !important; color: #fff !important;
+  font: 700 10px/16px var(--vse-font) !important;
+  text-align: center;
+}
+body.readonly .strikethrough-when-readonly { color: var(--vse-text-muted) !important; }
+
+/* Theme toggle (extension) sits in the nav like an icon button */
+/* Ghost icon button like the other nav items; the site paints every #main-nav child (white 20% + padding). */
+#main-nav > .vse-theme-toggle {
+  flex: 0 0 var(--vse-control-h) !important; margin: 0 0 0 4px !important;
+  width: var(--vse-control-h) !important; height: var(--vse-control-h) !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  border-radius: var(--vse-radius-sm) !important; color: var(--vse-text) !important;
+}
+#main-nav > .vse-theme-toggle:hover { background: var(--vse-hover-bg) !important; }
+/* the site gives every nav child min-width:10ch (theme button 74px wide, bell 50px) */
+#main-nav > * { min-width: 0 !important; }
+/* <=1050px the site hides the user name (text-indent) and draws an icon as a block ::after below it, so the icon
+   sat low in a 60px-tall item. Same icon-only idea, drawn inside the trigger and centred. */
+@media (max-width: 1050px) {
+  #main-nav > #account-menu { text-indent: 0 !important; line-height: normal !important; }
+  #main-nav > #account-menu::after { display: none !important; }
+  #main-nav > #account-menu > :first-child { font-size: 0 !important; width: var(--vse-control-h); justify-content: center; padding: 0 !important; }
+  #main-nav > #account-menu > :first-child::before { content: "\f007"; font: normal 17px/1 "VSE FontAwesome", FontAwesome; }
+  #main-nav > #account-menu > nav { font-size: var(--vse-fs-ui); }
+}
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: 1320px;
+  margin: 48px auto 0 !important;
+  padding: 28px 16px 40px !important;
+  background: transparent !important;
+  color: var(--vse-text-muted) !important;
+  border-top: 1px solid var(--vse-border);
+  font-size: var(--vse-fs-ui);
+}
+footer > ul {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  gap: 8px 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+footer li { margin: 0 !important; }
+footer a { color: var(--vse-text-muted) !important; text-decoration: none; }
+footer a:hover { color: var(--vse-accent) !important; text-decoration: underline; }
+/* Copyright line (first item) on its own row below the links */
+footer > ul > li:first-child { order: 99; flex-basis: 100%; margin-top: 8px !important; font-size: var(--vse-fs-sm); }
+
+/* =========================================================
+   Containers
+   ========================================================= */
+
+/* ---------- Content panel ---------- */
+main.innercontent {
+  background: var(--vse-surface) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border);
+  border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow);
+  padding: 20px !important;
+}
+main.innercontent h1, main.innercontent h2, main.innercontent h3,
+main.innercontent h4, main.innercontent h5 { color: var(--vse-text); }
+main.innercontent h2 { font-size: var(--vse-fs-h2); font-weight: 700; line-height: 1.25; }
+main.innercontent h3 { font-size: var(--vse-fs-h3); font-weight: 650; line-height: 1.3; }
+main hr { border: 0; border-top: 1px solid var(--vse-border); margin: 24px 0; }
+main code, main pre { background: var(--vse-surface-3) !important; color: var(--vse-text) !important; font-family: var(--vse-font-mono) !important; border-radius: var(--vse-radius-2xs); }
+main code { padding: 1px 5px; font-size: .9em; }
+main pre { padding: 10px 12px; border: 1px solid var(--vse-border); }
+main pre code { padding: 0; background: transparent !important; }
+
+/* ---------- Infobox (label / value rows) ---------- */
+main dl.infobox {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  column-gap: 20px; row-gap: 0 !important;
+  align-content: start;
+  padding: 6px 16px; margin: 0 0 16px;
+  background: var(--vse-surface-2); color: var(--vse-text);
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius);
+}
+/* The site floats the infobox next to the 800px gallery at its max-content width, which our
+   card padding no longer leaves room for: cap it to the space beside the gallery when there is
+   enough, otherwise put it under the gallery. */
+main .tab-content.description { container-type: inline-size; }
+@container (min-width: 1100px) { main .tab-content.description > dl.infobox { max-width: calc(100cqw - 820px); } }
+@container (max-width: 1099.98px) { main .tab-content.description > dl.infobox { float: none !important; clear: both; max-width: 640px; } }
+main dl.infobox > dt, main dl.infobox > dd { margin: 0; min-width: 0; padding: 9px 0; border-top: 1px solid var(--vse-border); }
+main dl.infobox > :first-child, main dl.infobox > :first-child + * { border-top: 0; }
+main dl.infobox > .vse-dl-label { font-size: var(--vse-fs-sm); font-weight: 600; color: var(--vse-text-muted) !important; }
+main dl.infobox > .vse-dl-value { font-size: var(--vse-fs-ui); font-weight: 500; color: var(--vse-text); }
+main dl.infobox > dd.full-width { grid-column: 1 / -1; padding: 12px 0; line-height: 1.5; }
+main dl.infobox > dd.full-width:empty { display: none; }
+main dl.infobox > dd.full-width > strong { display: block; margin-bottom: 8px; font-size: var(--vse-fs-sm); font-weight: 600; color: var(--vse-text-muted); }
+main dl.infobox > dd.full-width > br { display: none; }
+main dl.infobox > dd.full-width > .button { margin: 0 8px 8px 0; }
+main dl.infobox a.username { font-weight: 600; text-decoration: none; }
+main dl.infobox a.username:hover { text-decoration: underline; }
+
+/* ---------- Collapsible: spoiler, crash report ---------- */
+main .spoiler {
+  margin: 12px 0 !important;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  box-shadow: none !important;
+}
+main .spoiler-toggle {
+  display: flex; align-items: center; gap: 8px;
+  min-height: var(--vse-control-h);
+  padding: 0 14px !important;
+  background: transparent !important;
+  color: var(--vse-text) !important;
+  font: 600 var(--vse-fs-ui)/1.3 var(--vse-font) !important;
+  border-radius: var(--vse-radius-sm);
+  transition: background .15s;
+}
+main .spoiler-toggle:hover { background: var(--vse-hover-bg) !important; }
+main .spoiler-toggle::before {
+  content: "\f054" !important;
+  font: normal 12px/1 "VSE FontAwesome", FontAwesome !important;
+  color: var(--vse-text-muted);
+  vertical-align: middle !important;
+  transition: transform .15s;
+}
+main .spoiler-toggle.expanded::before { transform: rotate(90deg); }
+main .spoiler-text {
+  padding: 12px 14px !important;
+  background: transparent !important;
+  color: var(--vse-text) !important;
+  border-top: 1px solid var(--vse-border) !important;
+}
+main .spoiler.crash-report .spoiler-toggle.expanded ~ * {
+  font: 13px/1.5 var(--vse-font-mono) !important;
+  background: var(--vse-surface-3) !important;
+  border-radius: 0 0 var(--vse-radius-sm) var(--vse-radius-sm);
+}
+
+/* ---------- Dialog: download consent ---------- */
+dialog {
+  z-index: var(--vse-z-dialog);
+  width: min(520px, calc(100vw - 32px));
+  max-width: 520px !important;
+  padding: 0 !important;
+  background: var(--vse-surface) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow-hover);
+  font-size: var(--vse-fs-ui);
+  line-height: 1.55;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .45) !important; }
+dialog h1 {
+  margin: 0 0 12px !important;
+  padding: 16px 20px 12px !important;
+  background: var(--vse-surface) !important;
+  border-bottom: 1px solid var(--vse-border);
+  font-size: 16px !important; font-weight: 650; text-align: left !important;
+}
+dialog h1::after { display: none !important; }
+dialog .with-buttons-bottom > *:not(.buttons):not(h1) { margin-left: 20px !important; margin-right: 20px !important; }
+dialog .with-buttons-bottom > .buttons {
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+  padding: 12px 20px !important;
+  background: var(--vse-surface) !important;
+  border-top: 1px solid var(--vse-border) !important;
+}
+dialog .with-buttons-bottom > .buttons > * { min-height: 0 !important; margin: 0 !important; }
+dialog .with-buttons-bottom > .buttons > .btn-submit { order: 2; }
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+
+/* ---------- Primary: Search, Download, dialog Proceed ---------- */
+.button, button[type="submit"], input[type="submit"] {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+  height: var(--vse-control-h); min-width: 0 !important;
+  padding: 0 18px !important;
+  background: var(--vse-accent) !important; background-image: none !important;
+  color: var(--vse-on-accent) !important;
+  border: 1px solid transparent !important; border-radius: var(--vse-radius-sm) !important;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font) !important;
+  text-decoration: none !important; text-shadow: none !important;
+  white-space: nowrap; box-shadow: none !important; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.button:not(:disabled):hover, button[type="submit"]:not(:disabled):hover, input[type="submit"]:not(:disabled):hover,
+.button:not(:disabled):active, button[type="submit"]:not(:disabled):active {
+  background: var(--vse-accent-hover) !important;
+  color: var(--vse-on-accent) !important;
+}
+.button:disabled, button[type="submit"]:disabled { opacity: .5; cursor: not-allowed; }
+.button.shine::before, .button.shine::after { display: none !important; }
+.button abbr { text-decoration: none; cursor: inherit; }
+
+/* Download with the site's white PNG icon (::before) */
+.button.ico-button { position: relative; padding: 0 16px 0 38px !important; }
+.button.ico-button::before { left: 14px !important; width: 16px !important; }
+:root[data-vse-theme="dark"] .button.ico-button.mod-dl::before { filter: invert(1); }
+
+/* ---------- Ghost: 1-click install, changelog Show, Cancel, mod actions ---------- */
+.button.one-click-dl,
+.button.cl-trigger,
+dialog .with-buttons-bottom > .buttons > .button:not(.btn-submit),
+.vse-actions-bar > a, .vse-actions-bar > button, .vse-actions-bar form > button,
+.vse-actions-bar > .button, .vse-actions-bar input[type="submit"] {
+  background: transparent !important;
+  color: var(--vse-text) !important;
+  border-color: var(--vse-border-strong) !important;
+  font-weight: 500 !important;
+}
+.button.one-click-dl:not(:disabled):hover,
+.button.cl-trigger:not(:disabled):hover,
+dialog .with-buttons-bottom > .buttons > .button:not(.btn-submit):hover,
+.vse-actions-bar > a:hover, .vse-actions-bar > button:hover, .vse-actions-bar form > button:hover,
+.vse-actions-bar > .button:hover, .vse-actions-bar input[type="submit"]:hover {
+  background: var(--vse-hover-bg) !important;
+  color: var(--vse-text) !important;
+}
+.vse-actions-bar .vse-danger:hover { color: var(--vse-danger) !important; border-color: var(--vse-danger) !important; background: transparent !important; }
+/* ---------- Danger: Delete Mod / Delete Release, Report confirm (.btndelete) - outline ---------- */
+.button.btndelete, button.btndelete {
+  background: transparent !important;
+  color: var(--vse-danger) !important;
+  border-color: var(--vse-danger) !important;
+}
+.button.btndelete:not(:disabled):hover, button.btndelete:not(:disabled):hover {
+  background: color-mix(in srgb, var(--vse-danger) 12%, transparent) !important;
+  color: var(--vse-danger) !important;
+}
+/* Small ghost (32px) for the changelog toggle inside table rows */
+.button.cl-trigger { height: var(--vse-control-h-sm); padding: 0 12px !important; font-size: var(--vse-fs-sm) !important; }
+dialog .with-buttons-bottom > .buttons > .button { min-width: 0 !important; }
+
+/* ---------- Mod action row (Follow / Unfollow / Report) - GUESS, logged-in only ---------- */
+main .vse-actions-bar {
+  float: none !important; clear: both;
+  display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;
+  margin: 0 0 14px !important;
+}
+main .vse-actions-bar:empty { display: none !important; }
+main .vse-actions-bar form { display: inline-flex; margin: 0; }
+main .vse-actions-bar > a, main .vse-actions-bar > button, main .vse-actions-bar form > button,
+main .vse-actions-bar > .button, main .vse-actions-bar input[type="submit"] {
+  display: inline-flex !important; align-items: center; gap: 6px;
+  height: var(--vse-control-h-sm); padding: 0 12px !important; margin: 0 !important;
+  border: 1px solid var(--vse-border-strong) !important; border-radius: var(--vse-radius-sm) !important;
+  font: 500 var(--vse-fs-sm)/1 var(--vse-font) !important; text-decoration: none !important;
+  cursor: pointer;
+}
+main .interactbox .count { background: var(--vse-surface-3); color: var(--vse-text-muted); border-radius: var(--vse-radius-2xs); padding: 1px 6px; }
+main .followed-star { color: var(--vse-accent); text-shadow: none; }
+
+/* ---------- Extension buttons ---------- */
+.vse-btn-text {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: var(--vse-control-h); padding: 0 10px;
+  background: transparent; color: var(--vse-text-muted);
+  border: 0; border-radius: var(--vse-radius-sm);
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.vse-btn-text:hover { background: var(--vse-hover-bg); color: var(--vse-text); }
+
+/* =========================================================
+   Navigation
+   ========================================================= */
+
+/* ---------- Mod page heading "Mods / Name" ---------- */
+main .edit-asset > h2 { font-size: var(--vse-fs-title) !important; font-weight: 700; line-height: 1.2; margin: 0 0 16px !important; color: var(--vse-text); }
+main .edit-asset > h2 a { color: var(--vse-text-muted); text-decoration: none; font-weight: 500; }
+main .edit-asset > h2 a:hover { color: var(--vse-accent); text-decoration: underline; }
+
+/* ---------- Tabs: Description / Files / external links ---------- */
+main .tab-trigger { position: absolute; opacity: 0; pointer-events: none; }
+main ul.tabs {
+  display: flex !important; flex-wrap: wrap; gap: 2px;
+  width: auto !important; height: auto !important;
+  margin: 0 0 20px !important; padding: 0 !important;
+  border: 0 !important; border-bottom: 1px solid var(--vse-border) !important;
+  list-style: none;
+}
+main .mod-draft ul.tabs, main .mod-locked ul.tabs { border-bottom-style: dashed !important; }
+main ul.tabs > li {
+  flex: 0 0 auto !important; height: auto !important; line-height: normal !important;
+  margin: 0 !important; padding: 0 !important; list-style: none;
+  background: none !important; border: 0 !important;
+}
+main ul.tabs > li > label,
+main ul.tabs > li > a {
+  display: inline-flex !important; align-items: center; gap: 8px;
+  height: auto !important; line-height: 1.2 !important;
+  padding: 10px 16px !important; margin-bottom: -1px;
+  border: 0 !important; border-bottom: 3px solid transparent !important;
+  border-radius: var(--vse-radius-sm) var(--vse-radius-sm) 0 0 !important;
+  background: transparent !important;
+  color: var(--vse-text-muted) !important;
+  font: 600 var(--vse-fs-ui)/1.2 var(--vse-font) !important;
+  text-decoration: none !important;
+  cursor: pointer; user-select: none;
+  transition: background .15s, color .15s;
+}
+main ul.tabs > li > label:hover,
+main ul.tabs > li > a:hover { background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; }
+#tab-description:checked ~ ul.tabs > li:nth-child(1) > label,
+#tab-files:checked ~ ul.tabs > li:nth-child(2) > label {
+  color: var(--vse-text) !important;
+  background: var(--vse-accent-soft) !important;
+  border-bottom-color: var(--vse-tab-indicator) !important;
+}
+main .tab-trigger:focus-visible ~ ul.tabs { outline: 2px solid var(--vse-accent); outline-offset: 2px; border-radius: var(--vse-radius-sm); }
+main ul.tabs > li > a.external::before { margin-right: 0 !important; }
+
+/* ---------- Segmented control: sort bar + comment order ---------- */
+div.sort { margin: 0 0 12px !important; }
+div.sort small {
+  display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-size: var(--vse-fs-sm) !important; color: var(--vse-text-muted);
+}
+.vse-seg {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 3px;
+  background: var(--vse-surface);
+  border: 1px solid var(--vse-border-strong);
+  border-radius: var(--vse-radius-sm);
+}
+.vse-seg > span { margin: 0 !important; }
+div.sort small span > a,
+.vse-seg a {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: var(--vse-control-h-sm); padding: 0 12px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vse-text-muted) !important;
+  font: 600 var(--vse-fs-sm)/1 var(--vse-font);
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+div.sort small span > a:hover,
+.vse-seg a:hover { background: var(--vse-hover-bg); color: var(--vse-text) !important; }
+div.sort small span > a.vse-active,
+.vse-seg a.vse-active { background: var(--vse-accent-soft); color: var(--vse-text) !important; }
+.vse-seg a.vse-active .vse-icon { color: var(--vse-accent); }
+.vse-sep { display: none !important; }
+
+/* Comments header with the two toggle groups */
+main h3:has(> a[name="comments"]) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  margin: 32px 0 16px !important; padding-bottom: 12px;
+  border-bottom: 1px solid var(--vse-border);
+  font-size: var(--vse-fs-h3) !important; font-weight: 650;
+}
+main h3:has(> a[name="comments"]) > span {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-size: var(--vse-fs-sm) !important; font-weight: 500; color: var(--vse-text-muted);
+}
+
+/* =========================================================
+   Content
+   ========================================================= */
+
+/* ---------- Description typography ---------- */
+main .tab-content.description { font-size: var(--vse-fs-prose); line-height: 1.65; }
+main .tab-content.description p { margin: 0 0 12px; }
+main .tab-content.description h2 {
+  font-size: var(--vse-fs-h2); margin: 24px 0 12px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--vse-border);
+}
+main .tab-content.description h3 { font-size: var(--vse-fs-h3); margin: 20px 0 10px; }
+main .edit-asset h3 { border-bottom-color: var(--vse-border) !important; line-height: 1.3 !important; }
+main .tab-content.description h4 { font-size: var(--vse-fs-body); margin: 16px 0 8px; }
+main .tab-content.description ul, main .tab-content.description ol { padding-left: 24px; margin: 0 0 12px; }
+main .tab-content.description li { margin-left: 0; }
+main .tab-content.description li::marker { color: var(--vse-text-muted); }
+/* Not the gallery: its stage images rely on the site's height:100% + object-fit:contain. */
+main .tab-content.description img:not(.gallery img) { max-width: 100%; height: auto; border-radius: var(--vse-radius-sm); }
+main .tab-content.description iframe { max-width: 100%; border-radius: var(--vse-radius-sm); }
+main aside { color: var(--vse-text-muted); font-size: var(--vse-fs-sm); }
+main > p { color: var(--vse-text-muted); font-size: var(--vse-fs-ui); }
+
+/* ---------- Links: external with brand icon ---------- */
+a.external::before { width: 16px !important; height: 16px !important; margin-right: 6px !important; vertical-align: -3px !important; }
+/* externallink.png and the GitHub mark are black: lighten them in dark mode */
+:root[data-vse-theme="dark"] main a.external:not([href*="gitlab.com"]):not([href*="patreon.com"]):not([href*="ko-fi.com"]):not([href*="discord.gg"]):not([href*="discord.com"])::before { filter: invert(1) brightness(.9); }
+
+/* ---------- Quote ---------- */
+main blockquote {
+  margin: 12px 0; padding: 10px 14px;
+  background: var(--vse-surface-2); color: var(--vse-text);
+  border: 0; border-left: 3px solid var(--vse-accent);
+  border-radius: 0 var(--vse-radius-sm) var(--vse-radius-sm) 0;
+  font-style: normal;
+}
+
+/* ---------- @mention ---------- */
+a.mention, a.mention.username {
+  padding: 0 6px !important; border-radius: var(--vse-radius-2xs) !important;
+  background: var(--vse-accent-soft) !important;
+  color: var(--vse-link) !important; font-weight: 600; text-decoration: none;
+}
+a.mention:hover { text-decoration: underline; }
+
+/* ---------- Tags ---------- */
+main .tags { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px !important; margin: 0 !important; }
+main a.tag, main .tags #more-tags-trigger ~ label, main .vse-tag-more {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px !important; margin: 0 !important;
+  background: var(--vse-surface-3) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: 999px !important;
+  font: 500 var(--vse-fs-sm)/1 var(--vse-font) !important;
+  text-decoration: none !important; white-space: nowrap;
+  opacity: 1 !important; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+main a.tag:hover, main .tags #more-tags-trigger ~ label:hover, main .vse-tag-more:hover {
+  background: var(--vse-hover-bg) !important; border-color: var(--vse-border-strong) !important; color: var(--vse-text) !important;
+}
+main .tags #more-tags-trigger ~ label, main .vse-tag-more {
+  background: transparent !important; color: var(--vse-text-muted) !important;
+  border-style: dashed !important; border-color: var(--vse-border-strong) !important;
+}
+/* Tag voting (logged-in) keeps its +/- parts inside the pill */
+main .tags.votable .tag > a { color: inherit !important; border-right-color: var(--vse-border) !important; }
+/* Folding done by the extension when the site does not fold */
+main .tags:not(.vse-tags-open) > .vse-tag-folded { display: none !important; }
+
+/* ---------- Badges ---------- */
+.vse-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 6px; margin-left: 2px;
+  border-radius: 999px; background: var(--vse-accent); color: var(--vse-on-accent);
+  font: 700 11px/1 var(--vse-font);
+}
+.vse-status {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 7px;
+  border-radius: var(--vse-radius-2xs);
+  font: 600 12px/1 var(--vse-font); white-space: nowrap;
+  background: var(--vse-surface-3); color: var(--vse-text-muted);
+}
+.vse-status.vse-danger { background: color-mix(in srgb, var(--vse-danger) 14%, transparent); color: var(--vse-danger); text-decoration: none; }
+
+/* Game version badge (span.tag in the releases table): neutral; newest row: success */
+main span.tag {
+  display: inline-flex; align-items: center;
+  height: 20px; padding: 0 7px !important;
+  background: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important;
+  border: 0 !important; border-radius: var(--vse-radius-2xs) !important;
+  font: 600 12px/1 var(--vse-font) !important; opacity: 1 !important;
+}
+main .release-table tbody > tr[data-assetid]:first-child:not(.retracted, [data-vse-gv]) span.tag {
+  background: color-mix(in srgb, var(--vse-success) 14%, transparent) !important;
+  color: var(--vse-success) !important;
+}
+
+/* "New!" ribbon -> accent badge in the card corner */
+main :is(.mods, #preview-box-card) .mod .ribbon-tr {
+  z-index: 2;
+  top: 10px !important; right: 10px !important; left: auto !important;
+  width: auto !important; height: 20px; padding: 0 7px !important;
+  display: inline-flex; align-items: center;
+  transform: none !important;
+  background: var(--vse-accent) !important; color: var(--vse-on-accent) !important;
+  border-radius: var(--vse-radius-2xs);
+  font: 600 12px/1 var(--vse-font);
+  box-shadow: var(--vse-shadow);
+}
+
+/* User flair (text comes from ::before) */
+.flair::before {
+  display: inline-flex; align-items: center;
+  height: 20px; padding: 0 7px !important;
+  border: 0 !important; border-radius: var(--vse-radius-2xs) !important;
+  font: 600 12px/1 var(--vse-font);
+  background: var(--vse-surface-3) !important; color: var(--vse-text-muted) !important;
+}
+.flair-author::before { background: var(--vse-accent-soft) !important; color: var(--vse-accent) !important; }
+.flair-moderator::before { background: color-mix(in srgb, var(--vse-info) 14%, transparent) !important; color: var(--vse-info) !important; }
+.flair-admin::before { background: color-mix(in srgb, var(--vse-success) 14%, transparent) !important; color: var(--vse-success) !important; }
+.comment .flair { vertical-align: middle; }
+
+/* ---------- Comments ---------- */
+main .comments, main .comments .convo { gap: 12px !important; }
+main .comments .convo { border: 0 !important; border-radius: 0 !important; }
+/* One indent per level (24px) + a 2px thread line; site margins and the old .rsp indent are reset. */
+main .comments .convo > * { margin: 0 !important; }
+main .comments .convo > :not(:first-child) { position: relative; margin-left: 24px !important; }
+main .comments .convo > :not(:first-child)::before {
+  content: ""; position: absolute; left: -14px; top: 0; bottom: -12px; width: 2px;
+  background: var(--vse-border); pointer-events: none;
+}
+main .comments .convo > :last-child::before { bottom: 0; }
+main .comments .editbox.comment {
+  position: relative; width: auto !important; margin: 0;
+  padding: 14px 16px !important;
+  background: var(--vse-surface) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius) !important;
+  box-shadow: none !important;
+}
+main .comments .editbox.comment:target { border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft) !important; }
+main .comments .comment .title { margin: 0 0 8px; font-size: var(--vse-fs-sm); font-weight: 400; color: var(--vse-text-muted); }
+main .comments .comment .title > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+main .comments .comment .title a { color: var(--vse-text); font-size: var(--vse-fs-ui); font-weight: 650; text-decoration: none; }
+main .comments .comment .title a:hover { color: var(--vse-accent); text-decoration: underline; }
+main .comments .comment .title a[href^="#cmt-"] { color: var(--vse-text-muted); font-weight: 400; }
+main .comments .comment .title a[href^="#cmt-"]:hover { color: var(--vse-accent); }
+main .comments .comment .title > span > span { color: var(--vse-text-muted); font-weight: 400; }
+main .comments .comment .title .buttons a, main .comments .comment .title .buttons button { color: var(--vse-text-muted) !important; font-weight: 500; font-size: var(--vse-fs-sm); }
+/* Reply reference: only in flat mode (the site hides it when threaded) */
+main .comments:not(.threaded) .comment > a.reference {
+  display: block; margin: 0 0 10px; padding: 6px 12px;
+  background: var(--vse-surface-2); color: var(--vse-text-muted) !important;
+  border-left: 3px solid var(--vse-accent);
+  border-radius: 0 var(--vse-radius-sm) var(--vse-radius-sm) 0;
+  font-size: var(--vse-fs-sm); text-decoration: none !important;
+}
+main .comments:not(.threaded) .comment > a.reference:hover { color: var(--vse-text) !important; }
+main .comments .comment .body { font-size: var(--vse-fs-prose); line-height: 1.65; overflow-wrap: anywhere; background: transparent !important; }
+main .comments .comment .body p { margin: 0 0 8px; }
+main .comments .comment .body p:last-child { margin-bottom: 0; }
+main .comments .comment .body img { border-radius: var(--vse-radius-sm); }
+main .comment.deleted .ribbon-tr { background: var(--vse-danger) !important; color: #fff !important; }
+
+/* =========================================================
+   Tables: releases, latest comments
+   ========================================================= */
+main div[style*="overflow-x"]:has(> table.stdtable) {
+  border: 1px solid var(--vse-border); border-radius: var(--vse-radius-sm);
+}
+main table.stdtable {
+  width: 100%;
+  border: 0 !important; border-collapse: separate !important; border-spacing: 0;
+  background: transparent;
+  color: var(--vse-text); font-size: var(--vse-fs-ui);
+}
+main table.stdtable:not(.release-table) {
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm);
+}
+main table.stdtable thead th {
+  padding: 8px 12px !important;
+  background: var(--vse-surface-3) !important; color: var(--vse-text) !important;
+  border: 0 !important; border-bottom: 1px solid var(--vse-border) !important;
+  font: 650 var(--vse-fs-sm)/1.3 var(--vse-font);
+}
+main table.stdtable thead th:first-child { border-top-left-radius: var(--vse-radius-sm); }
+main table.stdtable thead th:last-child { border-top-right-radius: var(--vse-radius-sm); }
+/* The site paints stripes on <tr> (and pink on .retracted, with !important): move them to <td>. */
+main table.stdtable tbody tr,
+main table.stdtable tbody tr:hover,
+main .release-table tbody tr.retracted { background: transparent !important; }
+main table.stdtable tbody td:not(.collapsable) {
+  padding: 8px 12px !important;
+  background: transparent;
+  border: 0 !important; border-bottom: 1px solid var(--vse-border) !important;
+  transition: background .15s;
+}
+main table.stdtable tbody tr:last-child > td { border-bottom: 0 !important; }
+main table.stdtable:not(.release-table) tbody tr:nth-child(even) > td { background: var(--vse-surface-2); }
+main table.stdtable:not(.release-table) tbody tr:hover > td { background: var(--vse-hover-bg); }
+/* Releases: every release row is followed by its (collapsed) changelog row, so stripe per pair. */
+main .release-table tbody > tr[data-assetid]:nth-child(4n+3) > td { background: var(--vse-surface-2); }
+main .release-table tbody > tr[data-assetid]:hover > td { background: var(--vse-hover-bg); }
+main .release-table td.collapsable { padding: 0 !important; border: 0 !important; background: transparent; }
+main .release-table td.collapsable > input:checked + div { border-bottom: 1px solid var(--vse-border); }
+main .release-table .release-changelog { padding: 12px 14px !important; text-align: left; background: var(--vse-surface-2); font-size: var(--vse-fs-ui); line-height: 1.6; }
+main .release-table .release-changelog h4 { font-size: var(--vse-fs-sm); color: var(--vse-text-muted); margin: 0 0 4px; }
+main .release-table .button { height: var(--vse-control-h-sm); font-size: var(--vse-fs-sm) !important; }
+@media (max-width: 767px) {
+  main .release-table td.collapsable.cl-changelog { background: var(--vse-surface) !important; box-shadow: var(--vse-shadow-hover); border-radius: var(--vse-radius-sm); }
+}
+/* Retracted release: muted, struck through, danger badge - no pink */
+main .release-table tr.retracted > td { color: var(--vse-text-muted) !important; }
+main .release-table tr.retracted > td[colspan] { text-decoration: none; }
+main table.latestcomments .textCol > div { cursor: pointer; }
+
+/* =========================================================
+   Content cards: mod grid
+   ========================================================= */
+main .mods {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  gap: 16px !important;
+}
+main .mods > h3 { margin: 8px 0 0 !important; font-size: var(--vse-fs-h3); }
+main :is(.mods, #preview-box-card) .mod {
+  position: relative;
+  display: flex !important; flex-direction: column;
+  width: auto !important; height: auto !important; aspect-ratio: auto !important;
+  margin: 0 !important;
+  background: var(--vse-surface) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow) !important;
+  overflow: hidden;
+  transition: box-shadow .15s, border-color .15s;
+}
+main :is(.mods, #preview-box-card) .mod:hover {
+  box-shadow: var(--vse-shadow-hover) !important;
+  border-color: var(--vse-border-strong) !important;
+}
+main :is(.mods, #preview-box-card) .mod.draft { border-style: dashed !important; }
+main :is(.mods, #preview-box-card) .mod > a:first-child { display: block; flex: 0 0 auto !important; background: var(--vse-surface-3); }
+main :is(.mods, #preview-box-card) .mod > a:first-child img {
+  display: block;
+  width: 100% !important; height: auto !important; max-height: none !important;
+  aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 0 !important;
+}
+main :is(.mods, #preview-box-card) .mod.legacy > a:first-child img { object-fit: contain; }
+main :is(.mods, #preview-box-card) .mod .moddesc {
+  position: static !important; inset: auto !important;
+  flex: 1; display: flex; flex-direction: column;
+  width: auto !important; height: auto !important;
+  padding: 12px 14px !important;
+  background: transparent !important; text-shadow: none !important;
+  color: var(--vse-text) !important;
+}
+body.opaque-desc main :is(.mods, #preview-box-card) .mod .moddesc { background: transparent !important; }
+main :is(.mods, #preview-box-card) .mod .moddesc > a { order: 1; margin-bottom: 10px; color: inherit !important; text-decoration: none !important; }
+/* Followed-mod cards: <a><strong>Title</strong><br>by Author</a>, then "Latest version: <a>…</a>"
+   (grouped into .vse-latest by index.ts so it can sit under the title). */
+main :is(.mods, #preview-box-card) .mod .moddesc > br { display: none; }
+main :is(.mods, #preview-box-card) .mod .moddesc > a:has(> strong) { margin-bottom: 6px; font-size: var(--vse-fs-sm); color: var(--vse-text-muted) !important; }
+main :is(.mods, #preview-box-card) .mod .moddesc > a:has(> strong) > br { display: none; }
+main :is(.mods, #preview-box-card) .mod .moddesc > a > strong { display: block; margin-bottom: 2px; font: 650 15px/1.3 var(--vse-font); color: var(--vse-text); }
+main :is(.mods, #preview-box-card) .mod .moddesc > .vse-latest { order: 1; margin-bottom: 10px; font-size: var(--vse-fs-sm); line-height: 1.45; color: var(--vse-text-muted); }
+main :is(.mods, #preview-box-card) .mod .moddesc > .vse-latest br { display: none; }
+main :is(.mods, #preview-box-card) .mod .moddesc > .vse-latest a { color: var(--vse-text) !important; font-weight: 500; text-decoration: none !important; }
+main :is(.mods, #preview-box-card) .mod .moddesc > .vse-latest a:hover { text-decoration: underline !important; }
+main :is(.mods, #preview-box-card) .mod .moddesc h4 {
+  margin: 0 0 4px !important;
+  font: 650 15px/1.3 var(--vse-font); color: var(--vse-text) !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+main :is(.mods, #preview-box-card) .mod .moddesc > a p {
+  margin: 0 !important;
+  font-size: var(--vse-fs-sm); line-height: 1.45; color: var(--vse-text-muted) !important;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats {
+  order: 2; float: none !important;
+  display: flex; gap: 14px;
+  margin: auto 0 0 !important; padding-top: 10px;
+  border-top: 1px solid var(--vse-border);
+  font-size: var(--vse-fs-sm); color: var(--vse-text-muted) !important;
+}
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats br { display: none; }
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0;
+  color: var(--vse-text-muted) !important; text-decoration: none !important; background: none !important;
+}
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats a:hover { color: var(--vse-text) !important; }
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats img { width: 14px; height: 14px; margin: 0; filter: var(--vse-icon-filter); opacity: .8; }
+main :is(.mods, #preview-box-card) .mod.legacy { opacity: .9; }
+
+/* =========================================================
+   Forms
+   ========================================================= */
+
+/* ---------- Text input ---------- */
+main input[type="text"], main input[type="search"], main input[type="number"],
+main input[type="email"], main input[type="password"], main input[type="date"], main input[type="url"],
+main textarea, main select {
+  box-sizing: border-box;
+  background: var(--vse-surface) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  box-shadow: none !important;
+  font: 15px/1.4 var(--vse-font);
+  transition: border-color .15s, box-shadow .15s;
+}
+main input[type="text"], main input[type="search"], main input[type="number"],
+main input[type="email"], main input[type="password"], main input[type="date"], main input[type="url"], main select {
+  height: var(--vse-control-h); padding: 0 12px !important;
+}
+main textarea { padding: 10px 12px !important; min-height: calc(4 * 1.4em + 22px); }
+main input:focus, main textarea:focus, main select:focus {
+  outline: none !important;
+  border-color: var(--vse-accent) !important;
+  box-shadow: 0 0 0 3px var(--vse-accent-soft) !important;
+}
+main input::placeholder, main textarea::placeholder { color: var(--vse-text-muted); opacity: 1; }
+main input[type="checkbox"], main input[type="radio"] { accent-color: var(--vse-accent); }
+
+/* ---------- Filter panel (GET form on lists; edit forms are also .flex-list but POST) ---------- */
+main form.flex-list[method="get" i] {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  margin: 0 0 16px !important;
+  background: var(--vse-surface-2);
+  border: 1px solid var(--vse-border);
+  border-radius: var(--vse-radius);
+}
+main form.flex-list[method="get" i] > span {
+  display: flex !important; flex-direction: column; gap: 6px;
+  min-width: 0; width: auto !important; margin: 0 !important;
+}
+main form.flex-list[method="get" i] > span:has(input[name="text"]) { grid-column: span 2; }
+/* Labels come from data-label via ::before (site positions them absolutely) */
+main form.flex-list[method="get" i] > span[data-label]::before {
+  position: static !important; top: auto !important; left: auto !important;
+  margin: 0 !important;
+  font: 600 var(--vse-fs-sm)/1.2 var(--vse-font) !important;
+  color: var(--vse-text) !important;
+}
+main form.flex-list[method="get" i] input[type="text"] { width: 100% !important; }
+/* Action row: Search (primary), Collapse (text), Reset (ghost) */
+main form.flex-list[method="get" i] > span.vse-actions {
+  grid-column: 1 / -1;
+  flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 8px !important;
+  padding-top: 12px; border-top: 1px solid var(--vse-border);
+}
+main form.flex-list[method="get" i] > span.vse-actions::before { display: none !important; }
+main form.flex-list[method="get" i] > span.vse-actions > .vse-btn-ghost { order: 3; }
+main form.flex-list[method="get" i] > span.vse-actions > .vse-btn-text { order: 2; }
+main form.flex-list[method="get" i].vse-collapsed > span:not(:has(input[name="text"])):not(.vse-actions) { display: none !important; }
+main form.flex-list[method="get" i].vse-collapsed > span.vse-actions { grid-column: auto; padding-top: 0; border-top: 0; }
+#warn-missing-data { margin: -6px 0 12px !important; color: var(--vse-text-muted); font-size: var(--vse-fs-sm); }
+#warn-missing-data small { font-size: inherit; }
+
+/* ---------- Edit forms (mod / release editing): POST .flex-list of .editbox fields ----------
+   The site lays fields out with flex-wrap + ch widths; keep that, restyle the boxes as
+   plain label-over-control fields per the style guide. */
+main form.flex-list:not([method="get" i]) { gap: 16px 16px !important; align-items: flex-start; }
+main .editbox:not(.comment) {
+  background: transparent !important;
+  border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important;
+  color: var(--vse-text);
+  max-width: 100%;
+}
+main .editbox:not(.comment) > label:first-child {
+  display: block; margin: 0 0 6px !important;
+  font: 600 var(--vse-fs-sm) / 1.3 var(--vse-font);
+  color: var(--vse-text) !important;
+}
+main .editbox:not(.comment) abbr[title] { text-decoration: underline dotted var(--vse-text-muted); text-underline-offset: 3px; cursor: help; }
+main .editbox:not(.comment) > small { display: block; margin: -2px 0 8px; font-size: var(--vse-fs-sm); line-height: 1.45; color: var(--vse-text-muted); }
+main .editbox .text-error { color: var(--vse-danger) !important; }
+main .editbox.mandatory {
+  padding: 10px 12px !important;
+  background: color-mix(in srgb, var(--vse-danger) 8%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--vse-danger) 40%, transparent) !important;
+  border-radius: var(--vse-radius-xs) !important;
+}
+main .editbox:not(.comment) input:not([type="checkbox"]):not([type="radio"]):not(.chosen-search-input),
+main .editbox:not(.comment) select.no-chosen { width: 100%; }
+/* section headings inside the form */
+main form.flex-list:not([method="get" i]) > h3.flex-fill {
+  margin: 16px 0 0 !important; padding: 0 0 8px;
+  border-bottom: 1px solid var(--vse-border);
+  font: 650 var(--vse-fs-h3) / 1.3 var(--vse-font);
+  color: var(--vse-text);
+}
+main form.flex-list:not([method="get" i]) > h3.flex-fill small { font-size: var(--vse-fs-sm); font-weight: 500; color: var(--vse-text-muted); }
+
+/* URL alias: "https://mods.vintagestory.at/" prefix + bare input, styled as one control */
+main .prefixed-input {
+  display: inline-flex !important; align-items: center;
+  height: var(--vse-control-h) !important; max-width: 100%;
+  padding: 0 12px !important;
+  background: var(--vse-surface-2) !important;
+  border: 1px solid var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-xs) !important;
+  color: var(--vse-text-muted);
+  overflow: hidden;
+}
+main .prefixed-input:focus-within { border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft); }
+main .prefixed-input::before { font-size: var(--vse-fs-ui) !important; color: var(--vse-text-muted); }
+main .prefixed-input input {
+  height: 100% !important; min-width: 6ch; flex: 1;
+  padding: 0 !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: transparent !important;
+  font-size: var(--vse-fs-ui) !important; color: var(--vse-text) !important;
+}
+
+/* Previews: the mod card reuses the card rules (:is(.mods, #preview-box-card) .mod); the
+   external (social) embed is a mock link card. */
+main #preview-box-embed > div {
+  padding: 12px !important;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-left: 4px solid var(--vse-accent) !important;
+  border-radius: var(--vse-radius-sm);
+}
+main #preview-box-embed > div > h4 { margin: 0 0 4px !important; font: 650 var(--vse-fs-body) / 1.3 var(--vse-font); color: var(--vse-link) !important; }
+main #preview-box-embed > div > div { margin-bottom: 8px; color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+main #preview-box-embed > div > img { display: block; max-width: 100%; border-radius: var(--vse-radius-xs); }
+
+/* Uploaded files / screenshots list (mod + release editing): reorderable tiles */
+main ol.files { gap: 8px !important; padding: 0 !important; }
+main ol.files > li.file {
+  min-width: 260px;
+  padding: 8px 40px 8px 8px !important;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm);
+  cursor: grab;
+}
+main ol.files > li.file:hover { border-color: var(--vse-border-strong) !important; }
+main ol.files > li.file > a:first-of-type { color: var(--vse-text) !important; align-items: center; }
+main ol.files > li.file img { border-radius: var(--vse-radius-2xs); background: var(--vse-surface-3); }
+main ol.files > li.file .details .filename { margin: 0 0 2px !important; font: 600 var(--vse-fs-sm) / 1.3 var(--vse-font); color: var(--vse-text) !important; word-break: break-all; }
+main ol.files > li.file .details small { font-size: 12px !important; color: var(--vse-text-muted) !important; }
+main ol.files > li.file .delete, main ol.files > li.file .download {
+  display: flex !important; align-items: center; justify-content: center;
+  width: 26px !important; height: 26px !important; padding: 0 !important;
+  border-radius: var(--vse-radius-2xs);
+  color: var(--vse-text-muted) !important; text-decoration: none !important;
+  background: transparent !important; filter: none !important;
+}
+main ol.files > li.file .delete, main ol.files > li.file .download { border: 0 !important; font-size: 0 !important; line-height: 1 !important; }
+main ol.files > li.file .delete::before, main ol.files > li.file .download::before {
+  content: "\f00d" !important; font: normal 13px/1 "VSE FontAwesome", FontAwesome !important;
+}
+main ol.files > li.file .download::before { content: "\f019" !important; }
+main ol.files > li.file .download { top: 6px !important; right: 6px !important; }
+main ol.files > li.file .delete { bottom: 6px !important; right: 6px !important; }
+main ol.files > li.file .download:hover { background: var(--vse-hover-bg) !important; color: var(--vse-text) !important; }
+main ol.files > li.file .delete:hover { background: color-mix(in srgb, var(--vse-danger) 12%, transparent) !important; color: var(--vse-danger) !important; }
+
+/* sticky Save bar at the bottom of edit pages */
+main.with-buttons-bottom > .buttons {
+  background: var(--vse-surface) !important;
+  border-top: 1px solid var(--vse-border) !important;
+  padding: 16px 0 !important;
+  margin-top: 24px !important;
+}
+
+/* ---------- Toggle switch (label.toggle > input[type=checkbox]), account settings ----------
+   The site animates the knob with transform; keep that, only repaint. */
+main label.toggle {
+  width: 44px !important; height: 24px !important;
+  background: var(--vse-surface-3) !important;
+  border: 1px solid var(--vse-border-strong) !important;
+  border-radius: 999px !important;
+  transition: background .15s, border-color .15s;
+}
+main label.toggle > input[type="checkbox"] {
+  left: 3px !important; top: 3px !important;
+  width: 16px !important; height: 16px !important;
+  margin: 0 !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 999px !important;
+  background: var(--vse-text-muted) !important;
+}
+main label.toggle > input[type="checkbox"]:checked { transform: translateX(20px) !important; background: var(--vse-on-accent) !important; }
+main label.toggle:has(> input:checked) { background: var(--vse-accent) !important; border-color: var(--vse-accent) !important; }
+main label.toggle:has(> input:focus-visible) { box-shadow: 0 0 0 3px var(--vse-accent-soft); }
+main label:has(> label.toggle) { display: inline-flex; align-items: center; gap: 10px; }
+
+/* Range slider (account settings: low-effort tolerance) */
+main input[type="range"] { accent-color: var(--vse-accent); height: auto !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+main #gen-ai .slider-wrapper::before, main #gen-ai .slider-wrapper::after { color: var(--vse-text-muted); }
+
+/* Followed-mods notification table (account settings) */
+main #followed-mods-settings {
+  border-collapse: separate !important; border-spacing: 0;
+  min-width: 420px;
+  padding: 0 !important;
+  background: var(--vse-surface) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  overflow: hidden;
+}
+main #followed-mods-settings th {
+  padding: 10px 14px !important;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text-muted) !important;
+  font: 600 var(--vse-fs-sm) / 1.3 var(--vse-font);
+  text-align: left;
+  border-bottom: 1px solid var(--vse-border);
+}
+main #followed-mods-settings td { padding: 8px 14px !important; border-bottom: 1px solid var(--vse-border); color: var(--vse-text); }
+main #followed-mods-settings tr:last-child > td { border-bottom: 0; }
+main #followed-mods-settings tr > *:nth-child(n+2) { text-align: center; }
+main #followed-mods-settings td a { color: var(--vse-link) !important; }
+
+/* Moderation requests (ticket list) and its empty state */
+main .ticket-list > * {
+  padding: 14px 16px !important;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm);
+}
+main .ticket-list > a:hover { background: var(--vse-hover-bg) !important; }
+main .ticket-list > * h3 { margin: 0 0 4px !important; font: 650 var(--vse-fs-body) / 1.3 var(--vse-font); color: var(--vse-text) !important; }
+main .ticket-list > * > div { color: var(--vse-text-muted); font-size: var(--vse-fs-ui); }
+main .ticket-list > *.closed { opacity: .75; }
+
+/* User profile bio: the site keeps line breaks with <pre>; show it as prose in a card */
+main.innercontent > pre {
+  margin: 0 0 24px !important;
+  padding: 12px 16px !important;
+  font: 400 var(--vse-fs-body) / 1.55 var(--vse-font) !important;
+  white-space: pre-wrap; word-break: break-word;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm);
+}
+main.innercontent > pre > i:only-child { font-size: var(--vse-fs-ui) !important; color: var(--vse-text-muted); }
+
+/* ---------- Game-version picker (release editing): <details.version-selector> with a
+   <summary.button> trigger and an absolutely positioned tree panel. Paint only; z-index raised
+   to the menu layer (site: 100), position untouched. */
+main details.version-selector {
+  min-height: var(--vse-control-h);
+  background: var(--vse-surface-2) !important;
+  border: 1px solid var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-xs);
+  color: var(--vse-text);
+}
+main details.version-selector[open] { border-color: var(--vse-accent) !important; box-shadow: 0 0 0 3px var(--vse-accent-soft); }
+main details.version-selector > summary.button {
+  display: flex !important; align-items: center; justify-content: space-between;
+  width: 100%; height: calc(var(--vse-control-h) - 2px) !important; min-height: 0 !important;
+  margin: 0 !important; padding: 0 12px !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  color: var(--vse-text) !important; font: 400 15px / 1 var(--vse-font) !important;
+  cursor: pointer;
+}
+main details.version-selector > summary.button::after {
+  content: "\f107"; font: normal 14px/1 "VSE FontAwesome", FontAwesome; color: var(--vse-text-muted);
+  transition: transform .15s;
+}
+main details.version-selector[open] > summary.button::after { transform: rotate(180deg); }
+main details.version-selector > summary.button:hover { background: var(--vse-hover-bg) !important; }
+main details.version-selector > :last-child:not(summary) {
+  z-index: var(--vse-z-menu) !important;
+  margin-top: 4px;
+  background: var(--vse-surface) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm);
+  box-shadow: var(--vse-shadow-hover);
+  color: var(--vse-text);
+  font-size: var(--vse-fs-ui);
+}
+main details.version-selector > :last-child > h4 {
+  background: var(--vse-surface-2) !important;
+  border-bottom-color: var(--vse-border) !important;
+  color: var(--vse-text-muted);
+  font: 600 var(--vse-fs-sm) / 1.8 var(--vse-font);
+}
+main details.version-selector > :last-child .count-label { margin: 0; color: var(--vse-text-muted); font-size: var(--vse-fs-sm); }
+main details.version-selector > :last-child div.h { border-color: var(--vse-border) !important; }
+main details.version-selector > :last-child div.h:hover:not(:has(.h:hover)) { background: var(--vse-hover-bg) !important; }
+main details.version-selector > :last-child div span { background: var(--vse-surface); }
+main details.version-selector input[type="checkbox"] { accent-color: var(--vse-accent); }
+
+/* ---------- File input ---------- */
+main input[type="file"] {
+  height: auto !important; max-width: 100%;
+  padding: 5px !important;
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text-muted) !important;
+  border: 1px dashed var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-xs) !important;
+  font: 400 var(--vse-fs-ui) / 1.4 var(--vse-font);
+  cursor: pointer;
+}
+main input[type="file"]::file-selector-button {
+  height: var(--vse-control-h-sm); margin-right: 12px; padding: 0 14px;
+  background: transparent; color: var(--vse-text);
+  border: 1px solid var(--vse-border-strong); border-radius: var(--vse-radius-2xs);
+  font: 600 var(--vse-fs-ui) / 1 var(--vse-font);
+  cursor: pointer;
+}
+main input[type="file"]:hover::file-selector-button { background: var(--vse-hover-bg); }
+
+/* ---------- Chosen (select + multi-select) ----------
+   Never touch position/top/left/clip of .chosen-drop: Chosen shows it via clip-path. */
+.chosen-container { width: 100% !important; font: 15px/1.4 var(--vse-font) !important; }
+.chosen-container-single .chosen-single,
+.chosen-container-multi .chosen-choices {
+  box-sizing: border-box;
+  min-height: var(--vse-control-h); height: auto !important;
+  display: flex !important; align-items: center; flex-wrap: wrap; gap: 4px;
+  padding: 4px 34px 4px 12px !important;
+  background: var(--vse-surface) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  box-shadow: none !important;
+  line-height: 1.4 !important;
+  cursor: pointer;
+}
+.chosen-container-multi .chosen-choices { padding: 6px 8px !important; cursor: text; }
+.chosen-container-single .chosen-single span { color: var(--vse-text) !important; margin: 0 !important; }
+.chosen-container-single .chosen-default span,
+.chosen-container .chosen-default { color: var(--vse-text-muted) !important; }
+/* Chevron instead of the sprite */
+.chosen-container-single .chosen-single div { width: 32px !important; top: 0 !important; height: 100% !important; }
+.chosen-container-single .chosen-single div b { position: absolute; inset: 0; background: none !important; }
+.chosen-container-single .chosen-single div b::after {
+  content: "\f078";
+  position: absolute; top: 50%; left: 50%;
+  font: normal 12px/1 "VSE FontAwesome", FontAwesome;
+  color: var(--vse-text-muted);
+  transform: translate(-50%, -50%);
+  transition: transform .15s;
+}
+.chosen-with-drop .chosen-single div b::after { transform: translate(-50%, -50%) rotate(180deg); }
+.chosen-container-active .chosen-single,
+.chosen-container-active .chosen-choices,
+.chosen-container-active.chosen-with-drop .chosen-single {
+  border-color: var(--vse-accent) !important;
+  box-shadow: 0 0 0 3px var(--vse-accent-soft) !important;
+  background: var(--vse-surface) !important; background-image: none !important;
+}
+.chosen-container-multi .chosen-choices li.search-field { flex: 1; min-width: 80px; }
+.chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+  width: 100% !important; height: 26px !important; margin: 0 !important; padding: 0 4px !important;
+  color: var(--vse-text) !important; font-family: inherit !important;
+  border: 0 !important; box-shadow: none !important; background: transparent !important;
+}
+/* Chips */
+.chosen-container-multi .chosen-choices li.search-choice {
+  display: inline-flex; align-items: center;
+  height: 26px; margin: 0 !important;
+  padding: 0 26px 0 10px !important;
+  background: var(--vse-accent-soft) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+  border: 0 !important; border-radius: 999px !important;
+  box-shadow: none !important;
+  font: 500 var(--vse-fs-sm)/1 var(--vse-font) !important;
+}
+.chosen-container-multi .chosen-choices li.search-choice .search-choice-close {
+  top: 50% !important; right: 7px !important; transform: translateY(-50%);
+  width: 14px !important; height: 14px !important;
+  background: none !important;
+}
+.chosen-container-multi .chosen-choices li.search-choice .search-choice-close::before {
+  content: "\f00d"; display: block; text-align: center;
+  font: normal 12px/14px "VSE FontAwesome", FontAwesome;
+  color: var(--vse-text-muted);
+}
+.chosen-container-multi .chosen-choices li.search-choice .search-choice-close:hover::before { color: var(--vse-danger); }
+/* Drop list (menu) */
+.chosen-container .chosen-drop {
+  z-index: var(--vse-z-menu) !important;
+  margin-top: 4px !important;
+  padding: 4px;
+  background: var(--vse-surface) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+}
+.chosen-container .chosen-search { padding: 4px 4px 6px !important; }
+.chosen-container .chosen-search input[type="text"] {
+  height: 36px !important; padding: 0 10px !important;
+  background: var(--vse-surface-2) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+  border: 1px solid var(--vse-border-strong) !important; border-radius: var(--vse-radius-xs) !important;
+}
+.chosen-container .chosen-results {
+  color: var(--vse-text) !important;
+  margin: 0 !important; padding: 0 !important;
+  max-height: 300px !important;
+}
+.chosen-container .chosen-results li {
+  padding: 8px 10px !important; border-radius: var(--vse-radius-2xs);
+  font-size: var(--vse-fs-ui); line-height: 1.3 !important;
+}
+.chosen-container .chosen-results li.highlighted {
+  background: var(--vse-hover-bg) !important; background-image: none !important;
+  color: var(--vse-text) !important;
+}
+.chosen-container .chosen-results li.result-selected { font-weight: 600; color: var(--vse-accent) !important; }
+.chosen-container .chosen-results li.no-results { background: transparent !important; color: var(--vse-text-muted) !important; }
+.chosen-container .chosen-results li.group-result { color: var(--vse-text-muted) !important; font-size: 12px; font-weight: 600; }
+
+/* =========================================================
+   Feedback
+   ========================================================= */
+
+/* ---------- Alerts: flash messages (#message-container) ---------- */
+#message-container { background: transparent !important; gap: 8px !important; }
+#message-container:not(:empty) { padding: 0 0 12px !important; border-bottom: 0 !important; }
+#message-container > *,
+.showmod-draftnotice {
+  position: relative;
+  padding: 12px 40px 12px 42px !important;
+  border: 1px solid color-mix(in srgb, var(--vse-info) 35%, transparent) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  background: color-mix(in srgb, var(--vse-info) 12%, transparent) !important;
+  color: var(--vse-text) !important;
+  font-size: var(--vse-fs-ui); line-height: 1.45;
+}
+#message-container > *::before,
+.showmod-draftnotice::before {
+  content: "\f05a" !important;
+  position: absolute; left: 14px !important; top: 12px !important; transform: none !important;
+  font: normal 18px/1.1 "VSE FontAwesome", FontAwesome !important;
+  color: var(--vse-info);
+}
+#message-container > .bg-success { background: color-mix(in srgb, var(--vse-success) 12%, transparent) !important; border-color: color-mix(in srgb, var(--vse-success) 35%, transparent) !important; }
+#message-container > .bg-success::before { content: "\f058" !important; color: var(--vse-success); }
+#message-container > .bg-warning { background: color-mix(in srgb, var(--vse-warning) 12%, transparent) !important; border-color: color-mix(in srgb, var(--vse-warning) 35%, transparent) !important; }
+#message-container > .bg-warning::before { content: "\f071" !important; color: var(--vse-warning); }
+#message-container > .bg-error { background: color-mix(in srgb, var(--vse-danger) 12%, transparent) !important; border-color: color-mix(in srgb, var(--vse-danger) 35%, transparent) !important; }
+#message-container > .bg-error::before { content: "\f057" !important; color: var(--vse-danger); }
+#message-container > .permanent { padding-left: 14px !important; }
+#message-container > .permanent::before { display: none; }
+#message-container > * > .dismiss {
+  top: 8px !important; right: 8px !important;
+  width: 24px; height: 24px; padding: 0 !important;
+  display: flex !important; align-items: center; justify-content: center;
+  border-radius: var(--vse-radius-2xs) !important; color: var(--vse-text-muted);
+}
+#message-container > * > .dismiss:hover { background: var(--vse-hover-bg); color: var(--vse-text); }
+#message-container > * > .dismiss::before { content: "\f00d" !important; font: normal 14px/1 "VSE FontAwesome", FontAwesome !important; }
+.text-success { color: var(--vse-success) !important; }
+.text-warning { color: var(--vse-warning) !important; }
+.text-error { color: var(--vse-danger) !important; }
+.text-info { color: var(--vse-info) !important; }
+.text-weak { color: var(--vse-text-muted) !important; }
+
+/* Draft notice: info alert in the flow (site floats it top-right) */
+.showmod-draftnotice {
+  position: relative !important; inset: auto !important;
+  margin: 0 0 16px; padding-right: 14px !important;
+  text-align: left !important;
+}
+.showmod-draftnotice h2 { margin: 0 0 2px !important; font-size: var(--vse-fs-ui) !important; font-weight: 650; }
+.showmod-draftnotice small { display: block; font-size: var(--vse-fs-ui); color: var(--vse-text-muted); }
+
+/* Outdated version warning (inline colour #b00 in an <abbr>) */
+abbr[style*="color:#b00"], abbr[style*="color: #b00"] {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 7px;
+  border-radius: var(--vse-radius-2xs);
+  background: color-mix(in srgb, var(--vse-warning) 14%, transparent);
+  color: var(--vse-warning) !important;
+  font: 600 12px/1 var(--vse-font);
+  text-decoration: none;
+}
+i.ico.alert::before { content: "\f071" !important; font: normal 12px/1 "VSE FontAwesome", FontAwesome !important; }
+
+/* ---------- Empty state + 404 / 401 pages (classes set by the content script) ---------- */
+.vse-empty, main.vse-status-page {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 48px 16px !important;
+  text-align: center;
+}
+.vse-empty > .vse-icon, main.vse-status-page > .vse-icon { color: var(--vse-text-muted); opacity: .7; }
+.vse-empty { color: var(--vse-text); font: 650 var(--vse-fs-h3)/1.3 var(--vse-font); }
+main.vse-status-page h2 { margin: 0 !important; font-size: var(--vse-fs-h3) !important; font-weight: 650; max-width: 420px; }
+main.vse-status-page p { margin: 0; color: var(--vse-text-muted); font-size: var(--vse-fs-ui); max-width: 420px; }
+main.vse-status-page p:empty { display: none; }
+main.vse-status-page a[href^="javascript:"] {
+  display: inline-flex; align-items: center; height: var(--vse-control-h); padding: 0 18px; margin-top: 6px;
+  background: var(--vse-accent); color: var(--vse-on-accent) !important;
+  border-radius: var(--vse-radius-sm); font: 600 var(--vse-fs-ui)/1 var(--vse-font); text-decoration: none !important;
+  transition: background .15s;
+}
+main.vse-status-page a[href^="javascript:"]:hover { background: var(--vse-accent-hover); }
+
+/* ---------- Loading: infinite-scroll trigger ---------- */
+#scroll-trigger {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; margin-top: 16px !important;
+  color: var(--vse-text-muted); font-size: var(--vse-fs-ui);
+}
+#scroll-trigger::before {
+  content: ""; width: 20px; height: 20px; box-sizing: border-box;
+  border: 2px solid var(--vse-accent-soft); border-top-color: var(--vse-accent); border-radius: 50%;
+  animation: vse-spin .8s linear infinite;
+}
+#scroll-trigger:has(button)::before { display: none; }
+#scroll-trigger button {
+  height: var(--vse-control-h); padding: 0 14px;
+  background: transparent; color: var(--vse-text);
+  border: 1px solid var(--vse-border-strong); border-radius: var(--vse-radius-sm);
+  font: 500 var(--vse-fs-ui)/1 var(--vse-font); cursor: pointer;
+}
+#scroll-trigger button:hover { background: var(--vse-hover-bg); }
+@keyframes vse-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #scroll-trigger::before { animation: none; } }
+
+/* =========================================================
+   Media: gallery
+   ========================================================= */
+main .gallery { margin-bottom: 16px; }
+main .gallery > .viewport { border-radius: var(--vse-radius); overflow: hidden; }
+main .gallery > .viewport > .stage { background: var(--vse-surface-3) !important; }
+main .gallery > .viewport > .stage > * > img { width: 100% !important; height: 100% !important; max-width: none; object-fit: contain !important; border-radius: 0; }
+main .gallery.is-fullscreen > .viewport { border-radius: 0; }
+main .gallery.is-fullscreen > .viewport > .stage { background: transparent !important; }
+/* Prev / next: 40x40 floating buttons over the (half-width) click zones */
+main .gallery > .viewport > .arr::after {
+  content: "\f053" !important;
+  display: flex; align-items: center; justify-content: center;
+  width: 40px !important; height: 40px !important; margin: 0 !important;
+  border: 1px solid var(--vse-border) !important; border-radius: var(--vse-radius-sm);
+  background: color-mix(in srgb, var(--vse-surface) 90%, transparent);
+  color: var(--vse-text);
+  font: normal 14px/1 "VSE FontAwesome", FontAwesome;
+  box-shadow: var(--vse-shadow);
+  filter: none !important;
+  transform: translateY(-50%) !important;
+}
+main .gallery > .viewport > .arr.prev::after { left: 12px !important; }
+main .gallery > .viewport > .arr.next::after { content: "\f054" !important; right: 12px !important; }
+main .gallery > .viewport > .arr:hover::after { background: var(--vse-surface); }
+/* Thumbnails: the site moves the indicator in fixed 66px steps (64px + 2px gap), so size stays 64px. */
+main .gallery nav { margin-top: 8px !important; }
+main .gallery nav > * > * { border-radius: var(--vse-radius-xs) !important; overflow: hidden; }
+main .gallery nav > * > *.indicator {
+  border: 2px solid var(--vse-accent) !important;
+  border-radius: var(--vse-radius-xs) !important;
+  box-shadow: inset 0 0 0 1px var(--vse-surface);
+}
+
+/* =========================================================
+   Rich-text editor: TinyMCE 5.10 (oxide skin)
+   The toolbar, menus and dialogs live in this document; the editing area is an
+   iframe themed from index.ts (styleEditorFrames). Menus and dialogs sit in
+   .tox-tinymce-aux at the end of <body>: colours only, never position/z-index.
+   ========================================================= */
+.tox.tox-tinymce {
+  border: 1px solid var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  margin-bottom: 12px;
+}
+.tox .tox-editor-header { border-bottom: 1px solid var(--vse-border) !important; box-shadow: none !important; }
+.tox .tox-menubar,
+.tox .tox-toolbar-overlord,
+.tox .tox-toolbar,
+.tox .tox-toolbar__primary,
+.tox .tox-toolbar__overflow { background: var(--vse-surface-2) !important; }
+.tox .tox-menubar + .tox-toolbar,
+.tox .tox-menubar + .tox-toolbar-overlord .tox-toolbar__primary,
+.tox-tinymce .tox-editor-header .tox-toolbar-overlord .tox-toolbar__primary { border-top-color: var(--vse-border) !important; }
+.tox:not([dir=rtl]) .tox-toolbar__group:not(:last-of-type) { border-right-color: var(--vse-border) !important; }
+.tox .tox-edit-area__iframe { background: var(--vse-surface) !important; }
+
+/* toolbar + menubar buttons: ghost; hover = hover-bg, on = accent-soft */
+.tox .tox-tbtn, .tox .tox-mbtn, .tox .tox-split-button {
+  color: var(--vse-text) !important;
+  border-radius: var(--vse-radius-2xs) !important;
+}
+.tox .tox-tbtn svg, .tox .tox-mbtn svg, .tox .tox-split-button svg,
+.tox .tox-collection__item-caret svg, .tox .tox-listbox__select-chevron svg,
+.tox .tox-dialog__body-content svg, .tox .tox-button--naked svg,
+.tox .tox-statusbar__resize-handle svg { fill: currentColor !important; }
+.tox .tox-tbtn__select-chevron, .tox .tox-split-button__chevron { color: var(--vse-text-muted) !important; }
+.tox .tox-tbtn__select-chevron svg, .tox .tox-split-button__chevron svg { fill: currentColor !important; }
+.tox .tox-tbtn:hover, .tox .tox-tbtn:focus,
+.tox .tox-mbtn:hover:not(:disabled):not(.tox-mbtn--active), .tox .tox-mbtn:focus:not(:disabled),
+.tox .tox-split-button:focus {
+  background: var(--vse-hover-bg) !important;
+  color: var(--vse-text) !important;
+}
+.tox .tox-split-button:hover { box-shadow: inset 0 0 0 1px var(--vse-border) !important; }
+.tox .tox-tbtn:active, .tox .tox-tbtn--enabled, .tox .tox-tbtn--enabled:hover, .tox .tox-mbtn--active {
+  background: var(--vse-accent-soft) !important;
+  color: var(--vse-text) !important;
+}
+.tox .tox-tbtn--disabled, .tox .tox-tbtn--disabled:hover, .tox .tox-tbtn:disabled, .tox .tox-tbtn:disabled:hover,
+.tox .tox-mbtn[disabled] { background: transparent !important; color: var(--vse-text-muted) !important; opacity: .55; }
+
+/* status bar */
+.tox .tox-statusbar {
+  background: var(--vse-surface-2) !important;
+  border-top: 1px solid var(--vse-border) !important;
+  color: var(--vse-text-muted) !important;
+}
+.tox .tox-statusbar a, .tox .tox-statusbar__path-item, .tox .tox-statusbar__wordcount,
+.tox .tox-statusbar__branding a { color: var(--vse-text-muted) !important; }
+.tox .tox-statusbar__resize-handle { color: var(--vse-text-muted); }
+
+/* dropdown menus, floating toolbars, context popups */
+.tox .tox-menu, .tox .tox-collection--horizontal, .tox .tox-pop__dialog,
+.tox.tox-tinymce-aux .tox-toolbar__overflow {
+  background: var(--vse-surface) !important;
+  border: 1px solid var(--vse-border) !important;
+  border-radius: var(--vse-radius-sm) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+}
+.tox .tox-collection--list .tox-collection__group { border-color: var(--vse-border) !important; }
+.tox:not([dir=rtl]) .tox-collection--horizontal .tox-collection__group:not(:last-of-type) { border-right-color: var(--vse-border) !important; }
+.tox .tox-collection__group-heading { background: var(--vse-surface-2) !important; color: var(--vse-text-muted) !important; }
+.tox .tox-collection__item { color: var(--vse-text) !important; border-radius: var(--vse-radius-2xs); }
+.tox .tox-collection--list .tox-collection__item--enabled { background: transparent !important; font-weight: 600; }
+.tox .tox-collection--list .tox-collection__item--active,
+.tox .tox-collection--toolbar .tox-collection__item--active,
+.tox .tox-collection--grid .tox-collection__item--active:not(.tox-collection__item--state-disabled) {
+  background: var(--vse-hover-bg) !important;
+  color: var(--vse-text) !important;
+}
+.tox .tox-collection--toolbar .tox-collection__item--enabled,
+.tox .tox-collection--grid .tox-collection__item--enabled { background: var(--vse-accent-soft) !important; color: var(--vse-text) !important; }
+.tox .tox-collection__item-accessory, .tox .tox-collection__item--state-disabled { color: var(--vse-text-muted) !important; }
+.tox .tox-pop.tox-pop--bottom::after { border-top-color: var(--vse-surface) !important; }
+.tox .tox-pop.tox-pop--bottom::before { border-top-color: var(--vse-border) !important; }
+.tox .tox-pop.tox-pop--top::after { border-bottom-color: var(--vse-surface) !important; }
+.tox .tox-pop.tox-pop--top::before { border-bottom-color: var(--vse-border) !important; }
+.tox .tox-pop.tox-pop--left::after { border-right-color: var(--vse-surface) !important; }
+.tox .tox-pop.tox-pop--left::before { border-right-color: var(--vse-border) !important; }
+.tox .tox-pop.tox-pop--right::after { border-left-color: var(--vse-surface) !important; }
+.tox .tox-pop.tox-pop--right::before { border-left-color: var(--vse-border) !important; }
+
+/* dialogs (insert link / image / code) */
+.tox .tox-dialog-wrap__backdrop { background: color-mix(in srgb, var(--vse-bg) 70%, transparent) !important; }
+.tox .tox-dialog-wrap__backdrop--opaque { background: var(--vse-bg) !important; }
+.tox .tox-dialog {
+  background: var(--vse-surface) !important;
+  border-color: var(--vse-border) !important;
+  border-radius: var(--vse-radius) !important;
+  box-shadow: var(--vse-shadow-hover) !important;
+}
+.tox .tox-dialog__header, .tox .tox-dialog__footer { background: var(--vse-surface) !important; color: var(--vse-text) !important; }
+.tox .tox-dialog__footer { border-top-color: var(--vse-border) !important; }
+.tox .tox-dialog__body, .tox .tox-dialog__body-content .tox-form__group h1,
+.tox .tox-dialog__body-content .tox-form__group h2 { color: var(--vse-text) !important; }
+.tox .tox-dialog__body-nav-item { color: var(--vse-text-muted) !important; }
+.tox .tox-dialog__body-nav-item--active { color: var(--vse-text) !important; border-bottom: 3px solid var(--vse-tab-indicator) !important; }
+.tox .tox-dialog__body-content a { color: var(--vse-link) !important; }
+.tox .tox-dialog__table tbody tr { border-bottom-color: var(--vse-border) !important; }
+.tox .tox-label, .tox .tox-toolbar-label { color: var(--vse-text-muted) !important; font-weight: 600; }
+.tox .tox-textfield, .tox .tox-textarea, .tox .tox-toolbar-textfield,
+.tox .tox-listboxfield .tox-listbox--select, .tox .tox-selectfield select {
+  background: var(--vse-surface-2) !important;
+  color: var(--vse-text) !important;
+  border-color: var(--vse-border-strong) !important;
+  border-radius: var(--vse-radius-xs) !important;
+}
+.tox .tox-textfield:focus, .tox .tox-textarea:focus,
+.tox .tox-listboxfield .tox-listbox--select:focus, .tox .tox-selectfield select:focus {
+  border-color: var(--vse-accent) !important;
+  box-shadow: 0 0 0 3px var(--vse-accent-soft) !important;
+}
+.tox .tox-button {
+  background: var(--vse-accent) !important;
+  border-color: var(--vse-accent) !important;
+  color: var(--vse-on-accent) !important;
+  border-radius: var(--vse-radius-xs) !important;
+}
+.tox .tox-button:hover:not(:disabled), .tox .tox-button:focus:not(:disabled) {
+  background: var(--vse-accent-hover) !important; border-color: var(--vse-accent-hover) !important;
+}
+.tox .tox-button--secondary, .tox .tox-button--naked {
+  background: transparent !important;
+  border-color: var(--vse-border-strong) !important;
+  color: var(--vse-text) !important;
+}
+.tox .tox-button--naked { border-color: transparent !important; }
+.tox .tox-button--secondary:hover:not(:disabled), .tox .tox-button--secondary:focus:not(:disabled),
+.tox .tox-button--naked:hover:not(:disabled), .tox .tox-button--naked:focus:not(:disabled) {
+  background: var(--vse-hover-bg) !important;
+  border-color: var(--vse-border-strong) !important;
+  color: var(--vse-text) !important;
+}
+.tox .tox-button--naked:hover:not(:disabled), .tox .tox-button--naked:focus:not(:disabled) { border-color: transparent !important; }
+
+/* =========================================================
+   Dark theme leftovers: inline white backgrounds from authors
+   ========================================================= */
+:root[data-vse-theme="dark"] main [style*="background: white"],
+:root[data-vse-theme="dark"] main [style*="background-color: white"],
+:root[data-vse-theme="dark"] main [style*="background:#fff"],
+:root[data-vse-theme="dark"] main [style*="background-color: #fff"],
+:root[data-vse-theme="dark"] main [style*="background-color:#fff"] {
+  background: var(--vse-surface-2) !important;
+}
+:root[data-vse-theme="dark"] .fancybox-bg { color: var(--vse-text); }
+
+/* =========================================================
+   Extension icons
+   ========================================================= */
+#main-nav > a .vse-icon { color: inherit; opacity: .85; }
+#main-nav > a.active .vse-icon { opacity: 1; }
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats .vse-icon { color: var(--vse-text-muted); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 767px) {
+  div.content { padding: 10px 12px 0 !important; }
+  main.innercontent { padding: 14px !important; }
+  #main-nav > .flex-spacer { display: none; }
+  #main-nav > * { flex-grow: 0 !important; }   /* the site stretches every item (flex-grow:1): a lopsided grid */
+  #main-nav > .vse-theme-toggle { margin-left: auto !important; }   /* icon buttons stay together on the right */
+  main form.flex-list[method="get" i] { grid-template-columns: 1fr 1fr; }
+  main form.flex-list[method="get" i] > span:has(input[name="text"]) { grid-column: 1 / -1; }
+  main dl.infobox { float: none !important; }
+  main .gallery { float: none !important; margin-right: 0 !important; }
+}
+/* Home "latest comments" table: inline column widths (200/140/120px) pushed phones sideways and a 4-column
+   table cannot fit anyway. Below 560px each row becomes a small card: mod, comment, "author · date". */
+@media (max-width: 560px) {
+  main table.latestcomments, main table.latestcomments tbody, main table.latestcomments tr { display: block; width: 100% !important; }
+  main table.latestcomments thead { display: none; }
+  main table.latestcomments tr { padding: 10px 12px; border-bottom: 1px solid var(--vse-border); box-sizing: border-box; }
+  main table.latestcomments tbody tr:last-child { border-bottom: 0; }
+  main table.stdtable.latestcomments tbody td:not(.collapsable) { display: inline; padding: 0 !important; border: 0 !important; background: none !important; }
+  main table.stdtable.latestcomments tbody tr:hover { background: var(--vse-hover-bg); }
+  main table.stdtable.latestcomments tbody td:nth-child(1) { display: block; font-weight: 600; }
+  main table.stdtable.latestcomments tbody td.textCol { display: block; margin: 4px 0; }
+  main table.latestcomments td.textCol pre { white-space: pre-wrap; font: inherit !important; margin: 0; padding: 0; background: none !important; border: 0 !important; }
+  main table.latestcomments td:nth-child(3), main table.latestcomments td:nth-child(4),
+  main table.latestcomments td:nth-child(3) a, main table.latestcomments td:nth-child(4) a { color: var(--vse-text-muted) !important; font-size: var(--vse-fs-sm); }
+  main table.latestcomments td:nth-child(4)::before { content: " · "; }
+}
+@media (max-width: 450px) {
+  main .mods { grid-template-columns: 1fr !important; }
+  main form.flex-list[method="get" i] { grid-template-columns: 1fr; }
+}
+
+/* ---------- Game version hints (game-version.ts) ---------- */
+.vse-gv {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 20px; padding: 0 7px; vertical-align: middle;
+  border-radius: var(--vse-radius-2xs);
+  font: 600 12px/1 var(--vse-font); white-space: nowrap; cursor: help;
+  --vse-gv-c: var(--vse-text-muted);
+  background: color-mix(in srgb, var(--vse-gv-c) 14%, transparent); color: var(--vse-gv-c);
+}
+.vse-gv--match { --vse-gv-c: var(--vse-success); }
+.vse-gv--branch { --vse-gv-c: var(--vse-warning); }
+.vse-gv--other { --vse-gv-c: var(--vse-danger); }
+main dl.infobox dd strong + .vse-gv { display: flex; width: fit-content; margin: 8px 0 2px; }
+/* Releases: the hint replaces the "newest row is green" cue (rule above skips [data-vse-gv]). */
+main .release-table tbody > tr[data-vse-gv] .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+main .release-table tbody > tr[data-vse-gv] .vse-gv { display: flex; width: fit-content; margin: 4px auto 0; }
+main .release-table tbody > tr[data-vse-gv="other"] > td { opacity: .6; transition: opacity .15s; }
+main .release-table tbody > tr[data-vse-gv="other"]:hover > td,
+main .release-table tbody > tr[data-vse-gv="other"]:focus-within > td { opacity: 1; }
+.vse-gv-latest {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--vse-border);
+  font-size: var(--vse-fs-ui); color: var(--vse-text-muted);
+}
+.vse-gv-latest strong { color: var(--vse-text); }
+
+/* /list/mod: "Only for 1.22.x" chip above the filters */
+.vse-gv-only {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: var(--vse-control-h); padding: 0 14px; margin: 0 0 12px;
+  border: 1px solid var(--vse-border-strong); border-radius: 999px;
+  background: var(--vse-surface); color: var(--vse-text) !important;
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font); text-decoration: none !important;
+  transition: background .15s, border-color .15s;
+}
+.vse-gv-only:hover { background: var(--vse-hover-bg); }
+.vse-gv-only[aria-pressed="true"] { background: var(--vse-accent-soft); border-color: var(--vse-accent); }
+.vse-gv-only[aria-pressed="true"] .vse-icon { color: var(--vse-accent); }
+.vse-gv-only:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--vse-accent-soft); }
+
+/* ---------- Followed mods: updated since last seen (followed.ts) ---------- */
+main :is(.mods, #preview-box-card) .mod[data-vse-updated] { border-color: var(--vse-accent) !important; }
+.vse-fu-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 20px; padding: 0 7px;
+  border-radius: var(--vse-radius-2xs);
+  background: var(--vse-accent); color: var(--vse-on-accent);
+  font: 600 12px/1 var(--vse-font); box-shadow: var(--vse-shadow);
+}
+main :is(.mods, #preview-box-card) .mod .moddesc .vse-fu-line { display: block; margin-top: 2px; }
+main :is(.mods, #preview-box-card) .mod .moddesc .vse-fu-line a { color: var(--vse-link) !important; font-weight: 600; }
+.vse-fu-head { display: inline-flex; align-items: center; gap: 12px; margin-left: 10px; vertical-align: middle; font-size: var(--vse-fs-ui); font-weight: 400; }
+.vse-fu-head .vse-badge { margin: 0; }
+
+/* ---------- Mod lists: copy menu, test pack (modlists.ts) ---------- */
+.vse-copy, .vse-pack-panel { --vse-ml: 1; }
+.vse-copy [hidden], .vse-pack-panel [hidden], .vse-pack-fab[hidden] { display: none !important; }
+main .mods > h3.vse-ml-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+main .mods > h3.vse-ml-heading .vse-fu-head { margin-left: 0; }
+main .mods > h3.vse-ml-heading > .vse-copy { margin-left: auto; font-size: var(--vse-fs-ui); font-weight: 400; }
+.vse-copy { position: relative; display: inline-flex; }
+.vse-copy > .vse-btn-ghost { height: var(--vse-control-h-sm); padding: 0 12px; font-size: var(--vse-fs-ui); font-weight: 600; }
+.vse-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: var(--vse-z-menu);
+  display: flex; flex-direction: column; min-width: 260px; padding: 6px;
+  background: var(--vse-surface); border: 1px solid var(--vse-border); border-radius: var(--vse-radius-sm);
+  box-shadow: var(--vse-shadow-hover);
+}
+.vse-copy--up .vse-menu { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; }
+.vse-menu-status { padding: 8px 10px; font-size: var(--vse-fs-sm); color: var(--vse-text-muted); }
+.vse-menu-status::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -2px; box-sizing: border-box;
+  border: 2px solid var(--vse-accent-soft); border-top-color: var(--vse-accent); border-radius: 50%;
+  animation: vse-spin .8s linear infinite;
+}
+.vse-menu > button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  height: auto !important; min-height: 0 !important; margin: 0 !important;
+  padding: 8px 10px; border: 0; border-radius: var(--vse-radius-2xs);
+  background: transparent; color: var(--vse-text); text-align: left; cursor: pointer; box-shadow: none;
+  font: 600 var(--vse-fs-ui)/1.3 var(--vse-font);
+}
+.vse-menu > button small { font-weight: 400; font-size: 12px; color: var(--vse-text-muted); }
+.vse-menu > button:hover:not(:disabled), .vse-menu > button:focus-visible { background: var(--vse-hover-bg); outline: none; }
+.vse-menu > button:disabled { opacity: .45; cursor: default; }
+
+/* + toggle in the card footer */
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats .vse-pack-add {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; margin-top: -4px; margin-bottom: -4px; padding: 0;
+  border: 1px solid var(--vse-border-strong); border-radius: var(--vse-radius-2xs);
+  background: transparent; color: var(--vse-text-muted); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats .vse-pack-add:hover { background: var(--vse-hover-bg); color: var(--vse-text); }
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats .vse-pack-add[aria-pressed="true"] {
+  background: var(--vse-accent-soft); border-color: var(--vse-accent); color: var(--vse-accent);
+}
+/* Mod page: next to Follow / Report */
+.vse-pack-page {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; padding: 0;
+  border: 0; background: none; color: var(--vse-link); cursor: pointer;
+  font: inherit; text-decoration: underline; text-underline-offset: 2px;
+}
+dd > .vse-pack-page:first-child { margin-left: 0; }
+.vse-pack-page[aria-pressed="true"] { color: var(--vse-success); text-decoration: none; }
+
+/* Floating button: above back-to-top */
+.vse-pack-fab {
+  position: fixed; right: 20px; bottom: 76px; z-index: var(--vse-z-float);
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 14px 0 16px;
+  border: 1px solid var(--vse-border-strong); border-radius: 999px;
+  background: var(--vse-surface); color: var(--vse-text); box-shadow: var(--vse-shadow-hover);
+  font: 600 var(--vse-fs-ui)/1 var(--vse-font); cursor: pointer;
+  transition: background .15s;
+}
+.vse-pack-fab:hover { background: var(--vse-hover-bg); }
+.vse-pack-fab .vse-icon { color: var(--vse-accent); }
+.vse-pack-fab .vse-badge { margin: 0; }
+
+/* Side panel */
+.vse-pack-backdrop { position: fixed; inset: 0; z-index: var(--vse-z-dialog); background: rgba(0, 0, 0, .35); }
+.vse-pack-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--vse-z-dialog);
+  display: flex; flex-direction: column;
+  width: min(380px, 100vw); box-sizing: border-box;
+  background: var(--vse-surface); color: var(--vse-text);
+  border-left: 1px solid var(--vse-border); box-shadow: var(--vse-shadow-hover);
+  font: 400 var(--vse-fs-ui)/1.4 var(--vse-font);
+}
+.vse-pack-panel > .vse-pack-head { display: flex; align-items: center; gap: 8px; padding: 14px 12px 14px 20px; border-bottom: 1px solid var(--vse-border); }
+.vse-pack-panel > .vse-pack-head h2 { flex: 1; margin: 0 !important; padding: 0 !important; border: 0 !important; font: 650 var(--vse-fs-h3, 18px)/1.2 var(--vse-font) !important; color: var(--vse-text) !important; }
+.vse-pack-close { width: 36px; height: 36px; padding: 0; justify-content: center; }
+.vse-pack-list { flex: 1; overflow-y: auto; margin: 0 !important; padding: 8px 12px !important; list-style: none; }
+.vse-pack-list > li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--vse-radius-xs); }
+.vse-pack-list > li:hover { background: var(--vse-hover-bg); }
+.vse-pack-logo {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; overflow: hidden; border-radius: var(--vse-radius-2xs); background: var(--vse-surface-2); color: var(--vse-text-muted);
+}
+.vse-pack-logo img { width: 100%; height: 100%; object-fit: cover; }
+.vse-pack-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.vse-pack-body > a { color: var(--vse-text) !important; font-weight: 600; text-decoration: none !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vse-pack-body > a:hover { text-decoration: underline !important; }
+.vse-pack-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--vse-fs-sm); color: var(--vse-text-muted); }
+.vse-pack-remove { width: 32px; height: 32px; padding: 0; justify-content: center; }
+.vse-pack-empty { margin: 0; padding: 24px 20px; color: var(--vse-text-muted); }
+.vse-pack-panel > .vse-pack-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--vse-border); }
+.vse-pack-panel > .vse-pack-foot > .vse-btn-ghost { height: var(--vse-control-h-sm); margin-left: auto; }
+.vse-pack-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; font-size: var(--vse-fs-sm); }
+.vse-pack-confirm .vse-btn-ghost, .vse-pack-confirm .vse-btn-text { height: var(--vse-control-h-sm); }
+
+/* =========================================================
+   Hidden mods / authors (features.hideMods)
+   ========================================================= */
+/* :is(#preview-box-card) lifts the card rule above to id specificity: match it */
+main :is(.mods, #preview-box-card) > .mod.vse-hidden-card:not(.vse-hidden-shown) { display: none !important; }
+main .mods > .mod.vse-hidden-shown { opacity: .55; }
+main .mods > .mod.vse-hidden-shown:hover { opacity: 1; }
+.vse-hidden-bar { display: flex; margin: 0 0 12px; }
+.vse-hidden-bar[hidden] { display: none !important; }
+main .mods > h3.vse-ml-heading > .vse-hidden-bar { margin: 0 0 0 auto; font-size: var(--vse-fs-ui); font-weight: 400; }
+main .mods > h3.vse-ml-heading > .vse-copy + .vse-hidden-bar { margin-left: 0; }
+.vse-hidden-chip {
+  display: inline-flex !important; align-items: center; gap: 6px;
+  height: var(--vse-control-h-sm) !important; padding: 0 12px !important; margin: 0;
+  border: 1px solid var(--vse-border-strong); border-radius: 999px;
+  background: var(--vse-surface); color: var(--vse-text-muted);
+  font: 500 var(--vse-fs-sm)/1 var(--vse-font); cursor: pointer;
+}
+.vse-hidden-chip:hover { background: var(--vse-hover-bg); color: var(--vse-text); }
+.vse-hidden-chip[aria-pressed="true"] { background: var(--vse-accent-soft); border-color: var(--vse-accent); color: var(--vse-text); }
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats .vse-hide-card {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px !important; margin: -4px 0 -4px 6px; padding: 0;
+  border: 1px solid var(--vse-border-strong); border-radius: var(--vse-radius-2xs);
+  background: transparent; color: var(--vse-text-muted); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+main .mods .mod .moddesc p.stats > :not(.vse-pack-add) + .vse-hide-card { margin-left: auto; }
+main :is(.mods, #preview-box-card) .mod .moddesc p.stats .vse-hide-card:hover { background: var(--vse-hover-bg); color: var(--vse-text); }
+main .mods .mod .moddesc p.stats .vse-hide-card[aria-pressed="true"] { color: var(--vse-accent); border-color: var(--vse-accent); }
+/* Mod page: link-like, next to Follow and the test pack toggle */
+.vse-hide-page {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; padding: 0;
+  height: auto !important; border: 0; background: none; color: var(--vse-text-muted); cursor: pointer;
+  font: inherit; text-decoration: underline; text-underline-offset: 2px;
+}
+dd > .vse-hide-page:first-child { margin-left: 0; }
+.vse-hide-page:hover { color: var(--vse-text); }
+.vse-hide-page[aria-pressed="true"] { color: var(--vse-accent); }
+.vse-hide-author {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 22px; height: 22px !important; margin: 0 4px 0 4px; padding: 0;
+  border: 0; border-radius: var(--vse-radius-2xs); background: transparent; color: var(--vse-text-muted); cursor: pointer;
+}
+.vse-hide-author:hover { background: var(--vse-hover-bg); color: var(--vse-text); }
+.vse-hide-author[aria-pressed="true"] { color: var(--vse-accent); }
